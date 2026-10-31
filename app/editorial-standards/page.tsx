@@ -320,7 +320,7 @@ const proseH2 = {
 } as const;
 
 const proseLink = {
-  color: "var(--teal)",
+  color: "var(--teal-ink)",
   textDecoration: "underline",
   textUnderlineOffset: 3,
 } as const;

@@ -289,7 +289,7 @@ export default function ClassicalSourcesPage() {
                   fontWeight: 700,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
-                  color: "var(--teal)",
+                  color: "var(--teal-ink)",
                   marginBottom: 10,
                 }}
               >
@@ -373,7 +373,7 @@ export default function ClassicalSourcesPage() {
             See our{" "}
             <Link
               href="/editorial-standards"
-              style={{ color: "var(--teal)", textDecoration: "underline" }}
+              style={{ color: "var(--teal-ink)", textDecoration: "underline" }}
             >
               editorial standards
             </Link>{" "}

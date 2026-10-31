@@ -254,7 +254,7 @@ export default async function AuthorPage({
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.18em",
-                color: "var(--teal)",
+                color: "var(--teal-ink)",
               }}
             >
               Areas of expertise
@@ -299,7 +299,7 @@ export default async function AuthorPage({
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.18em",
-                color: "var(--teal)",
+                color: "var(--teal-ink)",
               }}
             >
               Articles by {author.name}
@@ -397,7 +397,7 @@ export default async function AuthorPage({
                           padding: "3px 10px",
                           borderRadius: 999,
                           background: "var(--cream-2)",
-                          color: "var(--teal)",
+                          color: "var(--teal-ink)",
                           fontSize: 10,
                           fontWeight: 700,
                           letterSpacing: "0.08em",

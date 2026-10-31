@@ -106,7 +106,7 @@ export function PostCard({ post, categoryLabel }: Props) {
               padding: "4px 10px",
               borderRadius: 999,
               background: "var(--cream-2)",
-              color: "var(--teal)",
+              color: "var(--teal-ink)",
               fontWeight: 700,
               fontSize: 10,
               letterSpacing: "0.08em",

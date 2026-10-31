@@ -94,7 +94,7 @@ export function AuthorCard({ author }: Props) {
             fontWeight: 700,
             letterSpacing: "0.10em",
             textTransform: "uppercase",
-            color: "var(--teal)",
+            color: "var(--teal-ink)",
           }}
         >
           {author.title_line}

@@ -111,7 +111,7 @@ export default async function TagPage({
               fontWeight: 700,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
-              color: "var(--teal)",
+              color: "var(--teal-ink)",
             }}
           >
             Tag

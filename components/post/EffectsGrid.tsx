@@ -74,7 +74,7 @@ export function EffectsGrid({
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.16em",
-            color: "var(--teal)",
+            color: "var(--teal-ink)",
           }}
         >
           {eyebrow}

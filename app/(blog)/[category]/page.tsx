@@ -173,7 +173,7 @@ export default async function CategoryPage({
               category, see the{" "}
               <a
                 href={`/${cat.slug}/complete-guide`}
-                style={{ color: "var(--teal)", fontWeight: 600 }}
+                style={{ color: "var(--teal-ink)", fontWeight: 600 }}
               >
                 {cat.label} complete guide
               </a>
@@ -196,7 +196,7 @@ export default async function CategoryPage({
                   fontWeight: 700,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
-                  color: "var(--teal)",
+                  color: "var(--teal-ink)",
                   marginBottom: 10,
                 }}
               >

@@ -32,7 +32,7 @@ export function YantraSection({ eyebrow, heading, yantra }: Props) {
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.16em",
-            color: "var(--teal)",
+            color: "var(--teal-ink)",
           }}
         >
           {eyebrow}

@@ -47,6 +47,10 @@
   --dark-2:         #012d33;
   --dark-3:         #01242a;
   --teal:           #338a95;
+  /* The teal above is a surface and gradient colour. As text on the cream bands it
+     measures 3.46 against the 4.5 the standard asks for; this is the same hue at 5.32,
+     for words. */
+  --teal-ink:       #276a72;
   --teal-light:     #4aa5b2;
   --teal-pale:      #e4f4f6;
   --cream:          #faf6ef;

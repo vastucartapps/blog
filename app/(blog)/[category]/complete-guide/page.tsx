@@ -198,7 +198,7 @@ export default async function CategoryPillarPage({
                     fontWeight: 700,
                     letterSpacing: "0.18em",
                     textTransform: "uppercase",
-                    color: "var(--teal)",
+                    color: "var(--teal-ink)",
                     marginBottom: 8,
                   }}
                 >

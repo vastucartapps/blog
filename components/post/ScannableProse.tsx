@@ -35,7 +35,7 @@ export function ScannableProse({ eyebrow, heading, lead_html, subsections }: Pro
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.18em",
-            color: "var(--teal)",
+            color: "var(--teal-ink)",
           }}
         >
           {eyebrow}

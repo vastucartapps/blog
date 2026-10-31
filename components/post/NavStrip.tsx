@@ -63,7 +63,7 @@ export function NavStrip({ pillars, bridges }: Props) {
           fontWeight: 700,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
-          color: "var(--teal)",
+          color: "var(--teal-ink)",
         }}
       >
         Continue exploring

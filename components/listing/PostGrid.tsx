@@ -220,7 +220,7 @@ function FeaturedPostCard({
               padding: "5px 12px",
               borderRadius: 999,
               background: "var(--cream-2)",
-              color: "var(--teal)",
+              color: "var(--teal-ink)",
               fontWeight: 600,
               fontSize: 10.5,
               letterSpacing: "0.05em",

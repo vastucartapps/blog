@@ -29,7 +29,7 @@ export function ProseBlock({ eyebrow, heading, html }: Props) {
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.18em",
-            color: "var(--teal)",
+            color: "var(--teal-ink)",
           }}
         >
           {eyebrow}

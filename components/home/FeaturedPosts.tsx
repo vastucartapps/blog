@@ -26,7 +26,7 @@ export function FeaturedPosts({ posts }: Props) {
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.14em",
-                color: "var(--teal)",
+                color: "var(--teal-ink)",
               }}
             >
               Latest wisdom

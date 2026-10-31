@@ -202,7 +202,7 @@ export default async function SearchPage({
                               fontWeight: 700,
                               letterSpacing: "0.1em",
                               textTransform: "uppercase",
-                              color: "var(--teal)",
+                              color: "var(--teal-ink)",
                               marginBottom: 6,
                             }}
                           >

@@ -84,7 +84,7 @@ export function HubIntro({ category, subcategory, postCount }: Props) {
         For the full topic map of {category.label}, start with the{" "}
         <Link
           href={completeGuideUrl}
-          style={{ color: "var(--teal)", fontWeight: 600 }}
+          style={{ color: "var(--teal-ink)", fontWeight: 600 }}
         >
           {category.label} complete guide
         </Link>
@@ -95,7 +95,7 @@ export function HubIntro({ category, subcategory, postCount }: Props) {
           <span key={s.slug}>
             <Link
               href={`/${category.slug}/${s.slug}`}
-              style={{ color: "var(--teal)" }}
+              style={{ color: "var(--teal-ink)" }}
             >
               {s.label}
             </Link>
@@ -119,14 +119,14 @@ export function HubIntro({ category, subcategory, postCount }: Props) {
         publication. Read the{" "}
         <Link
           href="/editorial-standards"
-          style={{ color: "var(--teal)" }}
+          style={{ color: "var(--teal-ink)" }}
         >
           editorial standards
         </Link>{" "}
         and{" "}
         <Link
           href="/classical-sources"
-          style={{ color: "var(--teal)" }}
+          style={{ color: "var(--teal-ink)" }}
         >
           classical sources
         </Link>{" "}

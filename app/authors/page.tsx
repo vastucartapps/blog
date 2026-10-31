@@ -228,7 +228,7 @@ export default function AuthorsIndexPage() {
                             alignItems: "center",
                             justifyContent: "center",
                             fontFamily: "var(--font-display)",
-                            color: "var(--teal)",
+                            color: "var(--teal-ink)",
                             fontWeight: 600,
                             fontSize: 22,
                           }}
@@ -244,7 +244,7 @@ export default function AuthorsIndexPage() {
                           fontWeight: 700,
                           letterSpacing: "0.12em",
                           textTransform: "uppercase",
-                          color: "var(--teal)",
+                          color: "var(--teal-ink)",
                         }}
                       >
                         Editorial Desk
