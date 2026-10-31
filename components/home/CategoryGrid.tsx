@@ -6,26 +6,30 @@ interface Props {
   postCounts: Record<string, number>;
 }
 
+// `ico` is printed as text on white, so these are the readable shades of each accent:
+// the originals measured 2.29 to 4.03 against the 4.5 the standard asks for, and the
+// gold was the worst, at barely half. The tints below them are backgrounds and borders,
+// where the brighter originals are exactly right and are left alone.
 const accentByColor: Record<string, { bg: string; border: string; ico: string }> = {
   saffron: {
     bg: "linear-gradient(135deg, rgba(232,132,10,0.10), rgba(232,132,10,0.02))",
     border: "rgba(232,132,10,0.30)",
-    ico: "#e8840a",
+    ico: "#a35c08",
   },
   teal: {
     bg: "linear-gradient(135deg, rgba(51,138,149,0.10), rgba(51,138,149,0.02))",
     border: "rgba(51,138,149,0.30)",
-    ico: "#338a95",
+    ico: "#2a7078",
   },
   rose: {
     bg: "linear-gradient(135deg, rgba(183,110,121,0.10), rgba(183,110,121,0.02))",
     border: "rgba(183,110,121,0.30)",
-    ico: "#b76e79",
+    ico: "#8e4d56",
   },
   gold: {
     bg: "linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.02))",
     border: "rgba(201,168,76,0.30)",
-    ico: "#c9a84c",
+    ico: "#7a6425",
   },
 };
 
