@@ -47,7 +47,7 @@ export function AstroGlossary({
           fontWeight: 700,
           textTransform: "uppercase",
           letterSpacing: "0.18em",
-          color: "var(--saffron)",
+          color: "var(--saffron-ink)",
         }}
       >
         {eyebrow}

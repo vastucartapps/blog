@@ -133,7 +133,7 @@ export function InternalLinks({ eyebrow, heading, data }: Props) {
                 <Icon
                   name="arrow-right"
                   size={16}
-                  style={{ marginLeft: "auto", flexShrink: 0, color: "var(--saffron)" }}
+                  style={{ marginLeft: "auto", flexShrink: 0, color: "var(--saffron-ink)" }}
                 />
               </Link>
             </motion.div>

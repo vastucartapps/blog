@@ -330,7 +330,7 @@ export default function ClassicalSourcesPage() {
                             fontFamily: "var(--font-verse)",
                             fontSize: 16,
                             fontWeight: 500,
-                            color: "var(--saffron)",
+                            color: "var(--saffron-ink)",
                           }}
                         >
                           {s.sanskrit}

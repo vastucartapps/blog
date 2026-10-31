@@ -151,7 +151,7 @@ function FeaturedPostCard({
             fontWeight: 700,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "var(--saffron)",
+            color: "var(--saffron-ink)",
           }}
         >
           <span
@@ -240,7 +240,7 @@ function FeaturedPostCard({
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              color: "var(--saffron)",
+              color: "var(--saffron-ink)",
               fontWeight: 600,
             }}
           >

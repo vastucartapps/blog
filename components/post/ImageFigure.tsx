@@ -130,7 +130,7 @@ function Placeholder({
           fontWeight: 700,
           letterSpacing: "0.18em",
           textTransform: "uppercase",
-          color: "var(--saffron)",
+          color: "var(--saffron-ink)",
           background: "var(--saffron-pale)",
           padding: "5px 12px",
           borderRadius: 999,

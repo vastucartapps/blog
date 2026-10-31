@@ -48,7 +48,7 @@ export function FeaturedPosts({ posts }: Props) {
             style={{
               fontSize: 13,
               fontWeight: 600,
-              color: "var(--saffron)",
+              color: "var(--saffron-ink)",
             }}
           >
             Browse all

@@ -35,7 +35,7 @@ export function TldrBlock({ label = "Quick answer", html }: Props) {
           fontWeight: 700,
           textTransform: "uppercase",
           letterSpacing: "0.18em",
-          color: "var(--saffron)",
+          color: "var(--saffron-ink)",
         }}
       >
         {label}

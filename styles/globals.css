@@ -53,6 +53,9 @@
   --cream-2:        #f3ede2;
   --cream-3:        #ede5d6;
   --saffron:        #e8840a;
+  /* The saffron above is a background and gradient colour. As text on white it measures
+     2.71:1, so anything that writes words in it uses this instead: same hue, 5.13:1. */
+  --saffron-ink:    #a35c08;
   --saffron-light:  #f5a623;
   --saffron-pale:   #fff3e0;
   --saffron-mid:    #fde8c0;
@@ -75,13 +78,15 @@
   /* ── Text on LIGHT backgrounds only */
   --on-light-1: #012d33;
   --on-light-2: #2d5a63;
-  --on-light-3: #4a7c87;
-  --on-light-4: #6b9aa3;
+  /* 4.31:1 on the page's cream, just under the 4.5 the standard asks for. */
+  --on-light-3: #3d6872;
+  /* Was 3.10:1 on white, which is not readable small. Same hue, dark enough to read. */
+  --on-light-4: #44707a;
 
   /* ── Legacy aliases — do not remove, components use these */
   --text-primary:  #012d33;
   --text-mid:      #2d5a63;
-  --text-muted:    #4a7c87;
+  --text-muted:    #3d6872;
 
   /* ── Radius */
   --radius-sm: 10px;
@@ -563,7 +568,7 @@ strong { font-weight: 600; }
 .tldr p { margin-bottom: 0.85rem; }
 .tldr p:last-child { margin-bottom: 0; }
 .geo-answer { margin-bottom: 0; }
-.geo-answer a { color: var(--saffron); text-decoration: underline; text-underline-offset: 2px; }
+.geo-answer a { color: var(--saffron-ink); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── LORA VERSE — for stotra, pull quotes */
 .verse { font-family: var(--font-verse); font-style: italic; }

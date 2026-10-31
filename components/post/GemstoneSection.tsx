@@ -213,7 +213,7 @@ export function GemstoneSection({
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: isPrimary ? "var(--saffron)" : "var(--teal)",
+                      color: isPrimary ? "var(--saffron-ink)" : "var(--teal)",
                     }}
                   >
                     <Icon name="diamond-gem" size={48} />

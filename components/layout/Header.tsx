@@ -42,7 +42,7 @@ export function Header() {
               color: "var(--on-light-1)",
             }}
           >
-            VastuCart <span style={{ color: "var(--saffron)" }}>Blog</span>
+            VastuCart <span style={{ color: "var(--saffron-ink)" }}>Blog</span>
           </span>
         </Link>
 
