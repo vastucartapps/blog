@@ -84,7 +84,11 @@ export function CTAInline({ data }: Props) {
             <Icon name="kundali" size={28} />
           </span>
           <div style={{ minWidth: 0 }}>
-            <h4
+            {/* h3, not h4: this card sits inside an h2 section of an article, and jumping
+                straight to the fourth level tells anyone moving through the page by its
+                headings that they have missed something which was never there. The size
+                is set below, so nothing looks different. */}
+            <h3
               style={{
                 margin: 0,
                 fontFamily: "var(--font-display)",
@@ -96,7 +100,7 @@ export function CTAInline({ data }: Props) {
               }}
             >
               {data.title}
-            </h4>
+            </h3>
             <p
               style={{
                 margin: "5px 0 0",
