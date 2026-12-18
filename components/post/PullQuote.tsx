@@ -11,7 +11,7 @@ const variantMap: Record<
   saffron: {
     border: "var(--saffron)",
     bg: "var(--saffron-pale)",
-    color: "#5a3a00",
+    color: "#46330f",
   },
   teal: {
     border: "var(--teal)",

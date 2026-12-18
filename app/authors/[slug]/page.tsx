@@ -85,7 +85,7 @@ export default async function AuthorPage({
               height: 520,
               borderRadius: "50%",
               background:
-                "radial-gradient(circle, rgba(232,132,10,0.20) 0%, transparent 65%)",
+                "radial-gradient(circle, rgba(138,106,47,0.20) 0%, transparent 65%)",
             }}
           />
           <span
@@ -98,7 +98,7 @@ export default async function AuthorPage({
               height: 360,
               borderRadius: "50%",
               background:
-                "radial-gradient(circle, rgba(51,138,149,0.18) 0%, transparent 65%)",
+                "radial-gradient(circle, rgba(107,58,115,0.18) 0%, transparent 65%)",
             }}
           />
           <div className="wrap-hero-lg relative z-10">
@@ -171,8 +171,8 @@ export default async function AuthorPage({
                     fontWeight: 700,
                     padding: "5px 14px",
                     borderRadius: 20,
-                    background: "rgba(232,132,10,0.15)",
-                    border: "1px solid rgba(232,132,10,0.30)",
+                    background: "rgba(138,106,47,0.15)",
+                    border: "1px solid rgba(138,106,47,0.30)",
                     color: "var(--saffron-light)",
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
@@ -355,7 +355,7 @@ export default async function AuthorPage({
                       border: "1px solid var(--border)",
                       background: "#ffffff",
                       textDecoration: "none",
-                      boxShadow: "0 14px 36px -22px rgba(1,63,71,0.20)",
+                      boxShadow: "0 14px 36px -22px rgba(52,29,56,0.20)",
                     }}
                     className="post-card"
                   >

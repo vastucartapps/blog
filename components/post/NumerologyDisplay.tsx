@@ -36,7 +36,7 @@ export function NumerologyDisplay({
           padding: "clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem)",
           borderRadius: 22,
           backgroundColor: theme.heroBg,
-          boxShadow: "0 28px 72px -32px rgba(1,63,71,0.40)",
+          boxShadow: "0 28px 72px -32px rgba(52,29,56,0.40)",
           textAlign: "center",
         }}
       >

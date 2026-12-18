@@ -12,7 +12,7 @@ export function Header() {
         position: "sticky",
         top: 0,
         zIndex: 40,
-        background: "rgba(250,246,239,0.94)",
+        background: "rgba(248,245,235,0.94)",
         backdropFilter: "blur(10px)",
         borderBottom: "1px solid var(--border)",
       }}

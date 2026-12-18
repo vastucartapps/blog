@@ -38,7 +38,7 @@ export function FeaturedHero({ src, alt, caption }: Props) {
             aspectRatio: "1060 / 1048",
             borderRadius: 18,
             overflow: "hidden",
-            boxShadow: "0 28px 80px -36px rgba(1,63,71,0.45)",
+            boxShadow: "0 28px 80px -36px rgba(52,29,56,0.45)",
             border: "1px solid var(--border)",
           }}
         >

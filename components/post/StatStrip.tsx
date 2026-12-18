@@ -29,7 +29,7 @@ export function StatStrip({ cells, category }: Props) {
         borderRadius: 16,
         border: "1px solid var(--border)",
         background: "#ffffff",
-        boxShadow: "0 18px 50px -28px rgba(1,63,71,0.25)",
+        boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
         maxWidth: "100%",
       }}
       className="stat-strip-grid"
@@ -72,17 +72,17 @@ export function StatStrip({ cells, category }: Props) {
                   margin: "0 auto 14px",
                   borderRadius: 14,
                   background: good
-                    ? "linear-gradient(135deg, #f0faf2 0%, #d6f0dc 100%)"
-                    : "linear-gradient(135deg, var(--teal-pale) 0%, #c8e7ec 100%)",
+                    ? "linear-gradient(135deg, #f6eef6 0%, #ebdbeb 100%)"
+                    : "linear-gradient(135deg, var(--teal-pale) 0%, #e5cfe5 100%)",
                   border: good
-                    ? "1px solid #b8dfc0"
+                    ? "1px solid #dbbbdc"
                     : "1px solid var(--border-mid)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: good ? "#3a9e55" : "var(--teal)",
+                  color: good ? "#924395" : "var(--teal)",
                   boxShadow:
-                    "inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px -8px rgba(1,63,71,0.20)",
+                    "inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px -8px rgba(52,29,56,0.20)",
                 }}
               >
                 <Icon name={c.icon as IconName} size={26} />
@@ -95,7 +95,7 @@ export function StatStrip({ cells, category }: Props) {
                 fontWeight: 600,
                 lineHeight: 1,
                 marginBottom: 6,
-                color: good ? "#1a6b2a" : "var(--on-light-1)",
+                color: good ? "#5a295c" : "var(--on-light-1)",
               }}
             >
               {c.value}

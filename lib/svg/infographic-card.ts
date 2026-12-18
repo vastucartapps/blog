@@ -16,18 +16,18 @@
 // ─────────────────────────────────────────────────────────────────
 
 const PALETTE = {
-  primary: "#013F47",
-  primaryDark: "#01262b",
-  saffron: "#e8840a",
-  saffronPale: "#FBE2BD",
-  gold: "#c9a84c",
-  goldPale: "#F0E0B0",
-  cream: "#faf6ef",
-  creamWarm: "#F4ECDA",
-  ink: "#0d1f24",
-  inkSoft: "#3a4f54",
+  primary: "#341d38",
+  primaryDark: "#1e0e1e",
+  saffron: "#8a6a2f",
+  saffronPale: "#efe2c6",
+  gold: "#c4a16a",
+  goldPale: "#d8bd8a",
+  cream: "#f8f5eb",
+  creamWarm: "#efe2c6",
+  ink: "#211021",
+  inkSoft: "#602c62",
   inkFaint: "#7a8a8f",
-  border: "rgba(1,63,71,0.10)",
+  border: "rgba(52,29,56,0.10)",
 } as const;
 
 import { renderPlanetSymbol, type PlanetSymbolKey } from "./planet-symbols";

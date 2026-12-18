@@ -13,18 +13,18 @@
 // ─────────────────────────────────────────────────────────────────
 
 const PALETTE = {
-  primary: "#013F47",
-  primaryDark: "#01262b",
-  saffron: "#e8840a",
-  saffronPale: "#FBE2BD",
-  gold: "#c9a84c",
-  goldPale: "#F0E0B0",
-  cream: "#faf6ef",
-  creamWarm: "#F4ECDA",
-  ink: "#0d1f24",
-  inkSoft: "#3a4f54",
+  primary: "#341d38",
+  primaryDark: "#1e0e1e",
+  saffron: "#8a6a2f",
+  saffronPale: "#efe2c6",
+  gold: "#c4a16a",
+  goldPale: "#d8bd8a",
+  cream: "#f8f5eb",
+  creamWarm: "#efe2c6",
+  ink: "#211021",
+  inkSoft: "#602c62",
   inkFaint: "#7a8a8f",
-  border: "rgba(1,63,71,0.10)",
+  border: "rgba(52,29,56,0.10)",
 } as const;
 
 import { renderPlanetSymbol, type PlanetSymbolKey } from "./planet-symbols";
@@ -38,14 +38,14 @@ const PLANET_ENGLISH: Record<string, string> = {
   guru: "Jupiter", shukra: "Venus", shani: "Saturn", rahu: "Rahu", ketu: "Ketu",
 };
 const PLANET_PRIMARY: Record<string, string> = {
-  surya: "#7a4d00", chandra: "#013F47", mangal: "#5a1414", budha: "#013F47",
-  guru: "#7a4d00", shukra: "#5a1d3e", shani: "#012a30", rahu: "#013F47",
-  ketu: "#013F47",
+  surya: "#6a4f1f", chandra: "#341d38", mangal: "#5a1414", budha: "#341d38",
+  guru: "#6a4f1f", shukra: "#5a1d3e", shani: "#211021", rahu: "#341d38",
+  ketu: "#341d38",
 };
 const PLANET_ACCENT: Record<string, string> = {
-  surya: "#e8840a", chandra: "#338a95", mangal: "#c94444", budha: "#338a95",
-  guru: "#f4b942", shukra: "#e8840a", shani: "#7a8a8f", rahu: "#7B6FB7",
-  ketu: "#9DA8AC",
+  surya: "#8a6a2f", chandra: "#6b3a73", mangal: "#c94444", budha: "#6b3a73",
+  guru: "#c4a16a", shukra: "#8a6a2f", shani: "#7a8a8f", rahu: "#b370b6",
+  ketu: "#9da8ac",
 };
 
 // Hand-drawn 40×40 icon set, mirrors infographic-card.ts.

@@ -128,7 +128,7 @@ async function processPost(jsonPath: string) {
 
     // Render canonical 1060×1048 WebP for hero / section / archives.
     await sharp(Buffer.from(svg), { density: 144 })
-      .resize(1060, 1048, { fit: "contain", background: "#F2EAD3" })
+      .resize(1060, 1048, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(webpPath);
 
@@ -136,7 +136,7 @@ async function processPost(jsonPath: string) {
     // Center-crop the square hero to a 1.91:1 ratio so the chart
     // and main labels stay within the safe area.
     await sharp(Buffer.from(svg), { density: 144 })
-      .resize(1200, 1180, { fit: "contain", background: "#F2EAD3" })
+      .resize(1200, 1180, { fit: "contain", background: "#efe2c6" })
       .extract({ left: 0, top: 275, width: 1200, height: 630 })
       .webp({ quality: 92 })
       .toFile(ogPath);

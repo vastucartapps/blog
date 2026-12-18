@@ -26,7 +26,7 @@ export function PostCard({ post, categoryLabel }: Props) {
           border: "1px solid var(--border)",
           background: "#ffffff",
           textDecoration: "none",
-          boxShadow: "0 14px 36px -22px rgba(1,63,71,0.20)",
+          boxShadow: "0 14px 36px -22px rgba(52,29,56,0.20)",
           transition: "transform .2s ease, border-color .2s ease, box-shadow .2s ease",
         }}
       >
@@ -68,7 +68,7 @@ export function PostCard({ post, categoryLabel }: Props) {
                 height: 200,
                 borderRadius: "50%",
                 background:
-                  "radial-gradient(circle, rgba(232,132,10,0.18) 0%, transparent 65%)",
+                  "radial-gradient(circle, rgba(138,106,47,0.18) 0%, transparent 65%)",
               }}
             />
             <div
@@ -76,7 +76,7 @@ export function PostCard({ post, categoryLabel }: Props) {
                 width: 92,
                 height: 92,
                 borderRadius: "50%",
-                border: "1px solid rgba(232,132,10,0.35)",
+                border: "1px solid rgba(138,106,47,0.35)",
                 background: "rgba(255,255,255,0.04)",
                 display: "flex",
                 alignItems: "center",

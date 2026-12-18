@@ -19,14 +19,14 @@ const scoreStyle: Record<
   { bg: string; border: string; color: string }
 > = {
   high: {
-    bg: "linear-gradient(180deg, #f4fbf6 0%, #e2f2e8 100%)",
-    border: "#b8dfc0",
-    color: "#1a5e28",
+    bg: "linear-gradient(180deg, #f6eef6 0%, #f0e4f0 100%)",
+    border: "#dbbbdc",
+    color: "#512553",
   },
   neutral: {
-    bg: "linear-gradient(180deg, #fff8e6 0%, #fce8b8 100%)",
-    border: "#f0d68a",
-    color: "#7a5600",
+    bg: "linear-gradient(180deg, #f6efe0 0%, #efe2c6 100%)",
+    border: "#d8bd8a",
+    color: "#6a4f1f",
   },
   low: {
     bg: "linear-gradient(180deg, #fdf3f4 0%, #f9dde0 100%)",
@@ -63,7 +63,7 @@ export function CompatibilityGrid({
           borderRadius: 18,
           border: "1px solid var(--border)",
           background: "#ffffff",
-          boxShadow: "0 18px 50px -28px rgba(1,63,71,0.25)",
+          boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
         }}
       >
         <div

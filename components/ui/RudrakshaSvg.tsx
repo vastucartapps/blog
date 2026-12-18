@@ -59,8 +59,8 @@ export function RudrakshaSvg({ mukhi, size = 96, ...rest }: Props) {
           cy="28%"
           r="40%"
         >
-          <stop offset="0%" stopColor="rgba(255,220,200,0.55)" />
-          <stop offset="100%" stopColor="rgba(255,220,200,0)" />
+          <stop offset="0%" stopColor="rgba(239,226,198,0.55)" />
+          <stop offset="100%" stopColor="rgba(239,226,198,0)" />
         </radialGradient>
       </defs>
 
@@ -84,7 +84,7 @@ export function RudrakshaSvg({ mukhi, size = 96, ...rest }: Props) {
           y1={c.y1}
           x2={c.x2}
           y2={c.y2}
-          stroke="rgba(40,18,8,0.85)"
+          stroke="rgba(70,51,15,0.85)"
           strokeWidth="1.5"
           strokeLinecap="round"
         />
@@ -96,7 +96,7 @@ export function RudrakshaSvg({ mukhi, size = 96, ...rest }: Props) {
         cy="50"
         r="42"
         fill="none"
-        stroke="rgba(40,18,8,0.55)"
+        stroke="rgba(70,51,15,0.55)"
         strokeWidth="1.2"
       />
 
@@ -107,7 +107,7 @@ export function RudrakshaSvg({ mukhi, size = 96, ...rest }: Props) {
           cx={b.cx}
           cy={b.cy}
           r={b.r}
-          fill="rgba(40,18,8,0.40)"
+          fill="rgba(70,51,15,0.40)"
         />
       ))}
 
@@ -126,7 +126,7 @@ export function RudrakshaSvg({ mukhi, size = 96, ...rest }: Props) {
           cy="50"
           r="14"
           fill="rgba(0,0,0,0.55)"
-          stroke="rgba(245,166,35,0.55)"
+          stroke="rgba(196,161,106,0.55)"
           strokeWidth="1"
         />
         <text
@@ -136,7 +136,7 @@ export function RudrakshaSvg({ mukhi, size = 96, ...rest }: Props) {
           fontFamily="Playfair Display, serif"
           fontSize="14"
           fontWeight="700"
-          fill="#f5a623"
+          fill="#c4a16a"
         >
           {mukhi}
         </text>

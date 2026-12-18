@@ -60,8 +60,8 @@ export function FAQSection({ eyebrow, heading, items }: Props) {
                 border: isOpen ? "1px solid var(--teal-light)" : "1px solid var(--border)",
                 background: "#ffffff",
                 boxShadow: isOpen
-                  ? "0 22px 56px -32px rgba(1,63,71,0.35)"
-                  : "0 12px 30px -22px rgba(1,63,71,0.18)",
+                  ? "0 22px 56px -32px rgba(52,29,56,0.35)"
+                  : "0 12px 30px -22px rgba(52,29,56,0.18)",
                 transition: "border-color .2s ease, box-shadow .2s ease",
               }}
             >
@@ -77,7 +77,7 @@ export function FAQSection({ eyebrow, heading, items }: Props) {
                   padding: "1.25rem 1.5rem",
                   textAlign: "left",
                   background: isOpen
-                    ? "linear-gradient(180deg, var(--teal-pale) 0%, #d4ecf0 100%)"
+                    ? "linear-gradient(180deg, var(--teal-pale) 0%, #ebd9eb 100%)"
                     : "linear-gradient(180deg, #ffffff 0%, var(--cream-2) 100%)",
                   borderBottom: isOpen ? "1px solid var(--teal-light)" : "none",
                   border: "none",
@@ -107,7 +107,7 @@ export function FAQSection({ eyebrow, heading, items }: Props) {
                     height: 32,
                     borderRadius: "50%",
                     background: isOpen
-                      ? "linear-gradient(180deg, var(--saffron) 0%, #d4760a 100%)"
+                      ? "linear-gradient(180deg, var(--saffron) 0%, #8a6a2f 100%)"
                       : "linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%)",
                     color: "#ffffff",
                     alignItems: "center",
@@ -116,8 +116,8 @@ export function FAQSection({ eyebrow, heading, items }: Props) {
                     fontWeight: 600,
                     flexShrink: 0,
                     boxShadow: isOpen
-                      ? "0 8px 18px -8px rgba(232,132,10,0.55)"
-                      : "0 6px 14px -6px rgba(1,36,42,0.35)",
+                      ? "0 8px 18px -8px rgba(138,106,47,0.55)"
+                      : "0 6px 14px -6px rgba(26,13,29,0.35)",
                     transition: "background .2s ease, box-shadow .2s ease",
                     lineHeight: 1,
                   }}

@@ -39,7 +39,7 @@ function buildPetalRing(n: number): string {
       `        <path d="M 0 -320 C 22 -280 36 -200 30 -150 Q 22 -118 0 -110 Q -22 -118 -30 -150 C -36 -200 -22 -280 0 -320 Z"\n` +
       `              fill="var(--accent-color)" fill-opacity="0.22"\n` +
       `              stroke="url(#goldLine)" stroke-opacity="0.7" stroke-width="1.6"/>\n` +
-      `        <circle cx="0" cy="-138" r="2.6" fill="#B8893E"/>\n` +
+      `        <circle cx="0" cy="-138" r="2.6" fill="#8a6a2f"/>\n` +
       `      </g>`,
     );
   }
@@ -89,20 +89,20 @@ export function buildNumerologyMandalaSvg(
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Vedic numerology Life Path ${N} mandala">
   <defs>
     <radialGradient id="bgCream" cx="0.5" cy="0.5" r="0.72">
-      <stop offset="0%" stop-color="#FBF6E8"/>
-      <stop offset="100%" stop-color="#ECE0C5"/>
+      <stop offset="0%" stop-color="#f6efe0"/>
+      <stop offset="100%" stop-color="#d8bd8a"/>
     </radialGradient>
     <linearGradient id="goldLine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8B6420"/>
-      <stop offset="50%" stop-color="#D9B76A"/>
-      <stop offset="100%" stop-color="#8B6420"/>
+      <stop offset="0%" stop-color="#7d5f26"/>
+      <stop offset="50%" stop-color="#c4a16a"/>
+      <stop offset="100%" stop-color="#7d5f26"/>
     </linearGradient>
     <linearGradient id="goldLineH" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8B6420"/>
-      <stop offset="50%" stop-color="#D9B76A"/>
-      <stop offset="100%" stop-color="#8B6420"/>
+      <stop offset="0%" stop-color="#7d5f26"/>
+      <stop offset="50%" stop-color="#c4a16a"/>
+      <stop offset="100%" stop-color="#7d5f26"/>
     </linearGradient>
-    <path id="lakshmi-star" d="M 0 -3 L 1 -1 L 3 0 L 1 1 L 0 3 L -1 1 L -3 0 L -1 -1 Z" fill="#D9B76A"/>
+    <path id="lakshmi-star" d="M 0 -3 L 1 -1 L 3 0 L 1 1 L 0 3 L -1 1 L -3 0 L -1 -1 Z" fill="#c4a16a"/>
     <style>
       svg { --accent-color: ${accent}; }
     </style>
@@ -110,7 +110,7 @@ export function buildNumerologyMandalaSvg(
 
   <rect x="0" y="0" width="1024" height="1024" fill="url(#bgCream)"/>
 
-  <g fill="#7D5519" opacity="0.45">
+  <g fill="#7d5f26" opacity="0.45">
     <circle cx="64"  cy="156"  r="1.4"/>
     <circle cx="958" cy="208"  r="1.9"/>
     <circle cx="78"  cy="492"  r="1.2"/>
@@ -121,7 +121,7 @@ export function buildNumerologyMandalaSvg(
     <circle cx="850" cy="982"  r="2.3"/>
   </g>
 
-  <g stroke="#B8893E" stroke-width="1" opacity="0.55" fill="none" stroke-linecap="square">
+  <g stroke="#8a6a2f" stroke-width="1" opacity="0.55" fill="none" stroke-linecap="square">
     <path d="M 70 36 L 36 36 L 36 70"/>
     <path d="M 954 36 L 988 36 L 988 70"/>
     <path d="M 70 988 L 36 988 L 36 954"/>
@@ -131,13 +131,13 @@ export function buildNumerologyMandalaSvg(
   <text x="512" y="80" text-anchor="middle"
         font-family="'Helvetica Neue', Arial, sans-serif"
         font-size="11" letter-spacing="4" font-weight="500"
-        fill="#7D5519">VEDIC NUMEROLOGY · LIFE PATH MANDALA</text>
+        fill="#7d5f26">VEDIC NUMEROLOGY · LIFE PATH MANDALA</text>
 
   <g transform="translate(512 512)">
 
-    <circle r="440" fill="none" stroke="#B8893E" stroke-width="0.8" opacity="0.5"/>
+    <circle r="440" fill="none" stroke="#8a6a2f" stroke-width="0.8" opacity="0.5"/>
 
-    <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="24" fill="#7D5519" text-anchor="middle">
+    <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="24" fill="#7d5f26" text-anchor="middle">
       <text id="rim-text-1" x="0"    y="-368">${escapeXml(planet.devanagari)}</text>
       <text id="rim-text-2" x="380"  y="9"   >${escapeXml(planet.devanagari)}</text>
       <text id="rim-text-3" x="0"    y="396" >${escapeXml(planet.devanagari)}</text>
@@ -149,14 +149,14 @@ ${petalRing}
     </g>
 
     <g transform="translate(0 -132)">
-      <circle r="32" fill="#012E34" stroke="url(#goldLine)" stroke-width="1.4"/>
+      <circle r="32" fill="#26142a" stroke="url(#goldLine)" stroke-width="1.4"/>
       <g id="planet-glyph-slot">${planetGlyph}</g>
     </g>
 
-    <circle r="100" fill="#FBF6E8" stroke="url(#goldLine)" stroke-width="3"/>
+    <circle r="100" fill="#f6efe0" stroke="url(#goldLine)" stroke-width="3"/>
     <circle r="88"  fill="none"
             stroke="var(--accent-color)" stroke-opacity="0.5" stroke-width="1.6"/>
-    <circle r="70"  fill="#FBF6E8" stroke="#B8893E" stroke-width="0.8" stroke-opacity="0.4"/>
+    <circle r="70"  fill="#f6efe0" stroke="#8a6a2f" stroke-width="0.8" stroke-opacity="0.4"/>
 
     <text id="numeral-slot" x="0" y="60"
           text-anchor="middle"
@@ -171,24 +171,24 @@ ${lakshmiRing}
 
   <g transform="translate(512 880)">
     <rect x="-160" y="-30" width="320" height="60" rx="3" ry="3"
-          fill="#FBF6E8" stroke="url(#goldLine)" stroke-width="1.6"/>
+          fill="#f6efe0" stroke="url(#goldLine)" stroke-width="1.6"/>
     <rect x="-154" y="-24" width="308" height="48" rx="2" ry="2"
-          fill="none" stroke="#B8893E" stroke-width="0.5" opacity="0.55"/>
-    <line x1="-176" y1="0" x2="-162" y2="0" stroke="#B8893E" stroke-width="0.8" opacity="0.7"/>
-    <line x1="162"  y1="0" x2="176"  y2="0" stroke="#B8893E" stroke-width="0.8" opacity="0.7"/>
-    <circle cx="-180" cy="0" r="1.5" fill="#B8893E" opacity="0.7"/>
-    <circle cx="180"  cy="0" r="1.5" fill="#B8893E" opacity="0.7"/>
+          fill="none" stroke="#8a6a2f" stroke-width="0.5" opacity="0.55"/>
+    <line x1="-176" y1="0" x2="-162" y2="0" stroke="#8a6a2f" stroke-width="0.8" opacity="0.7"/>
+    <line x1="162"  y1="0" x2="176"  y2="0" stroke="#8a6a2f" stroke-width="0.8" opacity="0.7"/>
+    <circle cx="-180" cy="0" r="1.5" fill="#8a6a2f" opacity="0.7"/>
+    <circle cx="180"  cy="0" r="1.5" fill="#8a6a2f" opacity="0.7"/>
   </g>
   <text id="cartouche-line-1" x="512" y="872"
         text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="22"
-        fill="#7D5519">Aṅka ${N}</text>
+        fill="#7d5f26">Aṅka ${N}</text>
   <text id="cartouche-line-2" x="512" y="900"
         text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="16"
-        fill="#7D5519">${escapeXml(planet.sanskrit)} · ${escapeXml(planet.english)}</text>
+        fill="#7d5f26">${escapeXml(planet.sanskrit)} · ${escapeXml(planet.english)}</text>
 </svg>
 `;
 }

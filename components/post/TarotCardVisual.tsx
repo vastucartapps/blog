@@ -39,7 +39,7 @@ export function TarotCardVisual({
           padding: "2.5rem",
           borderRadius: 22,
           backgroundColor: theme.heroBg,
-          boxShadow: "0 28px 72px -32px rgba(1,63,71,0.40)",
+          boxShadow: "0 28px 72px -32px rgba(52,29,56,0.40)",
         }}
       >
         <span

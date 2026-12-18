@@ -264,11 +264,11 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(heroSvgPath, heroSvg);
     await sharp(Buffer.from(heroSvg), { density: 144 })
-      .resize(1060, 1048, { fit: "contain", background: "#F2EAD3" })
+      .resize(1060, 1048, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(heroWebpPath);
     await sharp(Buffer.from(heroSvg), { density: 144 })
-      .resize(1200, 1180, { fit: "contain", background: "#F2EAD3" })
+      .resize(1200, 1180, { fit: "contain", background: "#efe2c6" })
       .extract({ left: 0, top: 275, width: 1200, height: 630 })
       .webp({ quality: 92 })
       .toFile(heroOgPath);
@@ -287,7 +287,7 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(careerSvgPath, careerSvg);
     await sharp(Buffer.from(careerSvg), { density: 144 })
-      .resize(1200, 800, { fit: "contain", background: "#F2EAD3" })
+      .resize(1200, 800, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(careerWebpPath);
   }
@@ -310,7 +310,7 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(remediesSvgPath, remediesSvg);
     await sharp(Buffer.from(remediesSvg), { density: 144 })
-      .resize(1200, 800, { fit: "contain", background: "#F2EAD3" })
+      .resize(1200, 800, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(remediesWebpPath);
   }
@@ -322,7 +322,7 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(stotraSvgPath, stotraSvg);
     await sharp(Buffer.from(stotraSvg), { density: 144 })
-      .resize(1060, 1048, { fit: "contain", background: "#013F47" })
+      .resize(1060, 1048, { fit: "contain", background: "#341d38" })
       .webp({ quality: 90 })
       .toFile(stotraWebpPath);
   }
@@ -337,7 +337,7 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(mandalaSvgPath, mandalaSvg);
     await sharp(Buffer.from(mandalaSvg), { density: 144 })
-      .resize(1024, 1024, { fit: "contain", background: "#F2EAD3" })
+      .resize(1024, 1024, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(mandalaWebpPath);
   }
@@ -393,25 +393,25 @@ function buildGemstoneVelvetSvg(opts: {
      role="img" aria-label="${escape(opts.gemstoneName)} on a dark velvet background">
   <defs>
     <radialGradient id="velvet" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#1a2530"/>
-      <stop offset="65%" stop-color="#0a121a"/>
+      <stop offset="0%" stop-color="#321733"/>
+      <stop offset="65%" stop-color="#180c18"/>
       <stop offset="100%" stop-color="#000"/>
     </radialGradient>
     <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B6420" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#D9B76A" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#8B6420" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#7d5f26" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#c4a16a" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7d5f26" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="1024" height="768" fill="url(#velvet)"/>
-  <circle cx="512" cy="384" r="240" fill="#1f2b35" opacity="0.5"/>
+  <circle cx="512" cy="384" r="240" fill="#391a3a" opacity="0.5"/>
   <text x="512" y="700" text-anchor="middle"
         font-family="Georgia, serif" font-size="32"
-        fill="#FBF6E8" font-style="italic">${escape(opts.gemstoneName)}</text>
+        fill="#f6efe0" font-style="italic">${escape(opts.gemstoneName)}</text>
   <line x1="320" y1="724" x2="704" y2="724" stroke="url(#goldStroke)" stroke-width="1.4"/>
   <text x="512" y="746" text-anchor="middle"
         font-family="Georgia, serif" font-size="13"
-        fill="#D9B76A" letter-spacing="2.6">JYOTISH RATNA · VASTUCART EDITORIAL</text>
+        fill="#c4a16a" letter-spacing="2.6">JYOTISH RATNA · VASTUCART EDITORIAL</text>
 </svg>
 `;
 }

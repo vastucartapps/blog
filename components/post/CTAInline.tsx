@@ -30,9 +30,9 @@ export function CTAInline({ data }: Props) {
         overflow: "hidden",
         borderRadius: 18,
         background:
-          "linear-gradient(135deg, var(--teal-pale) 0%, #d6ecef 60%, #c4e0e4 100%)",
+          "linear-gradient(135deg, var(--teal-pale) 0%, #ebdaeb 60%, #e1c6e2 100%)",
         border: "1px solid var(--border-mid)",
-        boxShadow: "0 22px 56px -32px rgba(1,63,71,0.30)",
+        boxShadow: "0 22px 56px -32px rgba(52,29,56,0.30)",
       }}
     >
       <span
@@ -44,7 +44,7 @@ export function CTAInline({ data }: Props) {
           width: 220,
           height: 220,
           borderRadius: "50%",
-          background: `radial-gradient(circle, ${data.button_variant === "teal" ? "rgba(51,138,149,0.20)" : "rgba(232,132,10,0.18)"} 0%, transparent 65%)`,
+          background: `radial-gradient(circle, ${data.button_variant === "teal" ? "rgba(107,58,115,0.20)" : "rgba(138,106,47,0.18)"} 0%, transparent 65%)`,
           pointerEvents: "none",
         }}
       />
@@ -75,7 +75,7 @@ export function CTAInline({ data }: Props) {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 16,
-              background: `linear-gradient(135deg, ${accent} 0%, #d4760a 100%)`,
+              background: `linear-gradient(135deg, ${accent} 0%, #8a6a2f 100%)`,
               color: "#ffffff",
               flexShrink: 0,
               boxShadow: `0 14px 30px -10px ${accent}80, inset 0 1px 0 rgba(255,255,255,0.30)`,
@@ -137,7 +137,7 @@ export function CTAInline({ data }: Props) {
                       alignItems: "center",
                       justifyContent: "center",
                       borderRadius: "50%",
-                      background: "#1a6b2a",
+                      background: "#5a295c",
                       color: "#ffffff",
                       fontSize: 10,
                       flexShrink: 0,

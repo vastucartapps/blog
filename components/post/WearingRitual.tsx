@@ -67,7 +67,7 @@ export function WearingRitual({
               borderRadius: 16,
               border: "1px solid var(--border)",
               background: "#ffffff",
-              boxShadow: "0 14px 36px -22px rgba(1,63,71,0.18)",
+              boxShadow: "0 14px 36px -22px rgba(52,29,56,0.18)",
             }}
           >
             <div

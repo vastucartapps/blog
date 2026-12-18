@@ -15,13 +15,13 @@
 import { renderPlanetSymbol, type PlanetSymbolKey } from "./planet-symbols";
 
 // ── Brand palette (matches hero-card.ts conventions) ───────────────
-const BG_DARK = "#013F47";
-const BG_DARK_2 = "#012F36";
-const BG_DARK_TOP = "#02545E";
-const SAFFRON = "#e8840a";
-const SAFFRON_LIGHT = "#f5a623";
-const GOLD = "#E0BF7C";
-const CREAM = "#F2EAD3";
+const BG_DARK = "#341d38";
+const BG_DARK_2 = "#26142a";
+const BG_DARK_TOP = "#4a2a4f";
+const SAFFRON = "#8a6a2f";
+const SAFFRON_LIGHT = "#c4a16a";
+const GOLD = "#d8bd8a";
+const CREAM = "#efe2c6";
 
 // ── KundaliVisual geometry (320×320 viewBox), copied verbatim ──────
 const HOUSE_POLYGONS: Record<number, string> = {
@@ -121,22 +121,22 @@ interface PlanetMeta {
 }
 
 const PLANETS: Record<string, PlanetMeta> = {
-  surya: { english: "Sun", key: "surya", accent: "#F2A04C" },
-  sun: { english: "Sun", key: "surya", accent: "#F2A04C" },
-  chandra: { english: "Moon", key: "chandra", accent: "#E8E5D4" },
-  moon: { english: "Moon", key: "chandra", accent: "#E8E5D4" },
-  mangal: { english: "Mars", key: "mangal", accent: "#E97A2B" },
-  mars: { english: "Mars", key: "mangal", accent: "#E97A2B" },
-  budha: { english: "Mercury", key: "budha", accent: "#7CC8A5" },
-  mercury: { english: "Mercury", key: "budha", accent: "#7CC8A5" },
-  guru: { english: "Jupiter", key: "guru", accent: "#F4B942" },
-  jupiter: { english: "Jupiter", key: "guru", accent: "#F4B942" },
-  shukra: { english: "Venus", key: "shukra", accent: "#F2C8D8" },
-  venus: { english: "Venus", key: "shukra", accent: "#F2C8D8" },
-  shani: { english: "Saturn", key: "shani", accent: "#9DA8AC" },
-  saturn: { english: "Saturn", key: "shani", accent: "#9DA8AC" },
-  rahu: { english: "Rahu", key: "rahu", accent: "#9B7CB7" },
-  ketu: { english: "Ketu", key: "ketu", accent: "#C5A88A" },
+  surya: { english: "Sun", key: "surya", accent: "#c4a16a" },
+  sun: { english: "Sun", key: "surya", accent: "#c4a16a" },
+  chandra: { english: "Moon", key: "chandra", accent: "#e8e5d4" },
+  moon: { english: "Moon", key: "chandra", accent: "#e8e5d4" },
+  mangal: { english: "Mars", key: "mangal", accent: "#c4a16a" },
+  mars: { english: "Mars", key: "mangal", accent: "#c4a16a" },
+  budha: { english: "Mercury", key: "budha", accent: "#be84c0" },
+  mercury: { english: "Mercury", key: "budha", accent: "#be84c0" },
+  guru: { english: "Jupiter", key: "guru", accent: "#c4a16a" },
+  jupiter: { english: "Jupiter", key: "guru", accent: "#c4a16a" },
+  shukra: { english: "Venus", key: "shukra", accent: "#f2c8d8" },
+  venus: { english: "Venus", key: "shukra", accent: "#f2c8d8" },
+  shani: { english: "Saturn", key: "shani", accent: "#9da8ac" },
+  saturn: { english: "Saturn", key: "shani", accent: "#9da8ac" },
+  rahu: { english: "Rahu", key: "rahu", accent: "#b879ba" },
+  ketu: { english: "Ketu", key: "ketu", accent: "#c5a88a" },
 };
 
 function ordinal(n: number): string {
@@ -222,7 +222,7 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
 
     // House number (small, faint) + rashi sign number beneath it.
     const houseNum = `    <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="${isActive ? 700 : 500}" fill="${isActive ? SAFFRON_LIGHT : "rgba(255,255,255,0.42)"}" letter-spacing="0.04em">${c.num}</text>`;
-    const rashi = `    <text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${isActive ? GOLD : "rgba(224,191,124,0.55)"}" font-style="italic">${signN}</text>`;
+    const rashi = `    <text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${isActive ? GOLD : "rgba(216,189,138,0.55)"}" font-style="italic">${signN}</text>`;
 
     if (!isActive) {
       return `  <g>\n${houseNum}\n${rashi}\n  </g>`;
@@ -257,8 +257,8 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
       <stop offset="100%" stop-color="${BG_DARK_2}"/>
     </linearGradient>
     <radialGradient id="kglow" cx="78%" cy="14%" r="48%">
-      <stop offset="0%" stop-color="rgba(232,132,10,0.16)"/>
-      <stop offset="100%" stop-color="rgba(232,132,10,0)"/>
+      <stop offset="0%" stop-color="rgba(138,106,47,0.16)"/>
+      <stop offset="100%" stop-color="rgba(138,106,47,0)"/>
     </radialGradient>
   </defs>
 
@@ -287,7 +287,7 @@ ${lines}
 ${houseGroups}
 
   <!-- chart caption -->
-  <text x="${CARD / 2}" y="${(CHART_OY + CHART_PX + 36).toFixed(0)}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(224,191,124,0.85)" font-style="italic" letter-spacing="1.5">${escapeXml(caption)}</text>
+  <text x="${CARD / 2}" y="${(CHART_OY + CHART_PX + 36).toFixed(0)}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(216,189,138,0.85)" font-style="italic" letter-spacing="1.5">${escapeXml(caption)}</text>
 </svg>
 `;
 }

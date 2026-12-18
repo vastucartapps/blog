@@ -28,11 +28,11 @@ export function EffectsGrid({
     {
       label: positive_label,
       items: positive,
-      bg: "linear-gradient(180deg, #f4fbf6 0%, #ecf7ef 100%)",
-      border: "#b8dfc0",
-      head: "#1a5e28",
-      dot: "#3a9e55",
-      bullet: "#3a9e55",
+      bg: "linear-gradient(180deg, #f6eef6 0%, #f6edf6 100%)",
+      border: "#dbbbdc",
+      head: "#512553",
+      dot: "#924395",
+      bullet: "#924395",
     },
     {
       label: negative_label,
@@ -46,9 +46,9 @@ export function EffectsGrid({
     {
       label: career_label,
       items: career,
-      bg: "linear-gradient(180deg, var(--saffron-pale) 0%, #fde9c4 100%)",
-      border: "rgba(232,132,10,0.30)",
-      head: "#8b4a00",
+      bg: "linear-gradient(180deg, var(--saffron-pale) 0%, #efe2c6 100%)",
+      border: "rgba(138,106,47,0.30)",
+      head: "#6a4f1f",
       dot: "var(--saffron)",
       bullet: "var(--saffron)",
     },
@@ -114,7 +114,7 @@ export function EffectsGrid({
               padding: "1.5rem 1.4rem",
               background: c.bg,
               border: `1px solid ${c.border}`,
-              boxShadow: "0 16px 36px -28px rgba(1,63,71,0.20)",
+              boxShadow: "0 16px 36px -28px rgba(52,29,56,0.20)",
             }}
           >
             <div

@@ -113,7 +113,7 @@ export function GemstoneSection({
                     alignItems: "center",
                     justifyContent: "center",
                     marginBottom: 18,
-                    boxShadow: "0 16px 38px -16px rgba(232,132,10,0.35)",
+                    boxShadow: "0 16px 38px -16px rgba(138,106,47,0.35)",
                     overflow: "hidden",
                   }}
                 >
@@ -159,8 +159,8 @@ export function GemstoneSection({
             ? "linear-gradient(135deg, var(--saffron) 0%, var(--saffron-light) 100%)"
             : "linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%)";
           const photoBg = isPrimary
-            ? "radial-gradient(circle at 50% 60%, rgba(232,132,10,0.18) 0%, rgba(232,132,10,0) 65%), linear-gradient(160deg, #fff8e7 0%, #faf0d6 100%)"
-            : "radial-gradient(circle at 50% 60%, rgba(51,138,149,0.16) 0%, rgba(51,138,149,0) 65%), linear-gradient(160deg, #f2faf6 0%, #e0f0ec 100%)";
+            ? "radial-gradient(circle at 50% 60%, rgba(138,106,47,0.18) 0%, rgba(138,106,47,0) 65%), linear-gradient(160deg, #f6efe0 0%, #efe2c6 100%)"
+            : "radial-gradient(circle at 50% 60%, rgba(107,58,115,0.16) 0%, rgba(107,58,115,0) 65%), linear-gradient(160deg, #f6eef6 0%, #efe1ef 100%)";
           const imageSrc = card.image_slug
             ? `/gemstones/${card.image_slug}.webp`
             : null;
@@ -174,7 +174,7 @@ export function GemstoneSection({
                 borderRadius: 18,
                 border: "1px solid var(--border)",
                 background: "#ffffff",
-                boxShadow: "0 18px 50px -28px rgba(1,63,71,0.25)",
+                boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
                 transition:
                   "transform .2s ease, border-color .2s ease, box-shadow .2s ease",
               }}
@@ -199,7 +199,7 @@ export function GemstoneSection({
                     style={{
                       objectFit: "contain",
                       maxHeight: 130,
-                      filter: "drop-shadow(0 14px 26px rgba(1,63,71,0.30))",
+                      filter: "drop-shadow(0 14px 26px rgba(52,29,56,0.30))",
                     }}
                   />
                 ) : (
@@ -232,7 +232,7 @@ export function GemstoneSection({
                     borderRadius: 999,
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
-                    boxShadow: "0 6px 16px -8px rgba(1,63,71,0.40)",
+                    boxShadow: "0 6px 16px -8px rgba(52,29,56,0.40)",
                   }}
                 >
                   {isPrimary ? "Primary" : "Secondary"}
@@ -301,17 +301,17 @@ export function GemstoneSection({
           gap: 12,
           padding: "1rem 1.25rem",
           borderRadius: 12,
-          border: "1px solid rgba(232,132,10,0.25)",
+          border: "1px solid rgba(138,106,47,0.25)",
           background: "var(--saffron-pale)",
         }}
       >
         <span
-          style={{ marginTop: 2, color: "#8b4a00", flexShrink: 0 }}
+          style={{ marginTop: 2, color: "#6a4f1f", flexShrink: 0 }}
           aria-hidden
         >
           <Icon name="info-circle" size={16} />
         </span>
-        <p style={{ fontSize: 12.5, lineHeight: 1.7, color: "#7a3d00", margin: 0 }}>
+        <p style={{ fontSize: 12.5, lineHeight: 1.7, color: "#6a4f1f", margin: 0 }}>
           <strong>Disclaimer:</strong> {disclaimer}
         </p>
       </div>

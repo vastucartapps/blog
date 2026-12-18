@@ -23,7 +23,7 @@ export function CTABand({ data }: Props) {
         borderRadius: 22,
         padding: "clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem)",
         textAlign: "center",
-        boxShadow: "0 28px 80px -32px rgba(1,63,71,0.45)",
+        boxShadow: "0 28px 80px -32px rgba(52,29,56,0.45)",
       }}
     >
       <span
@@ -35,7 +35,7 @@ export function CTABand({ data }: Props) {
           width: 360,
           height: 360,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(232,132,10,0.20) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(138,106,47,0.20) 0%, transparent 65%)",
         }}
       />
       <span
@@ -47,7 +47,7 @@ export function CTABand({ data }: Props) {
           width: 320,
           height: 320,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(51,138,149,0.18) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(107,58,115,0.18) 0%, transparent 65%)",
         }}
       />
       <div style={{ position: "relative", zIndex: 1 }}>

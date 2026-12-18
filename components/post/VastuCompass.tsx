@@ -85,7 +85,7 @@ export function VastuCompass({
           borderRadius: 18,
           border: "1px solid var(--border)",
           background: "#ffffff",
-          boxShadow: "0 18px 50px -28px rgba(1,63,71,0.25)",
+          boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
         }}
       >
         <svg

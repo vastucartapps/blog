@@ -5,8 +5,8 @@ type Tone = "saffron" | "teal" | "rose" | "gold" | "dark" | "green" | "hero";
 const toneStyle: Record<Tone, CSSProperties> = {
   saffron: {
     background: "var(--saffron-mid)",
-    color: "#7a3d00",
-    border: "1px solid rgba(232,132,10,0.30)",
+    color: "#6a4f1f",
+    border: "1px solid rgba(138,106,47,0.30)",
   },
   teal: {
     background: "var(--teal-pale)",
@@ -20,8 +20,8 @@ const toneStyle: Record<Tone, CSSProperties> = {
   },
   gold: {
     background: "var(--gold-pale)",
-    color: "#6a5a1a",
-    border: "1px solid rgba(201,168,76,0.35)",
+    color: "#6a4f1f",
+    border: "1px solid rgba(196,161,106,0.35)",
   },
   dark: {
     background: "var(--dark)",
@@ -29,14 +29,14 @@ const toneStyle: Record<Tone, CSSProperties> = {
     border: "1px solid var(--dark-2)",
   },
   green: {
-    background: "#f0faf2",
-    color: "#1a5e28",
-    border: "1px solid #b8dfc0",
+    background: "#f6eef6",
+    color: "#512553",
+    border: "1px solid #dbbbdc",
   },
   hero: {
-    background: "rgba(232,132,10,0.15)",
+    background: "rgba(138,106,47,0.15)",
     color: "var(--saffron-light)",
-    border: "1px solid rgba(232,132,10,0.30)",
+    border: "1px solid rgba(138,106,47,0.30)",
   },
 };
 

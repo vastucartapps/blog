@@ -37,7 +37,7 @@ export function SpreadPositions({
           borderRadius: 18,
           border: "1px solid var(--border)",
           background: "#ffffff",
-          boxShadow: "0 22px 60px -32px rgba(1,63,71,0.30)",
+          boxShadow: "0 22px 60px -32px rgba(52,29,56,0.30)",
         }}
       >
         <div className="row-table-head">

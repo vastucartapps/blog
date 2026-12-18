@@ -25,21 +25,21 @@ function variantStyle(v: Variant): React.CSSProperties {
   switch (v) {
     case "primary":
       return {
-        background: "linear-gradient(180deg, var(--saffron) 0%, #d4760a 100%)",
+        background: "linear-gradient(180deg, var(--saffron) 0%, #8a6a2f 100%)",
         color: "#ffffff",
         border: "1px solid rgba(0,0,0,0.05)",
         fontWeight: 600,
         boxShadow:
-          "0 12px 28px -10px rgba(232,132,10,0.55), inset 0 1px 0 rgba(255,255,255,0.30)",
+          "0 12px 28px -10px rgba(138,106,47,0.55), inset 0 1px 0 rgba(255,255,255,0.30)",
       };
     case "teal":
       return {
-        background: "linear-gradient(180deg, var(--teal) 0%, #267782 100%)",
+        background: "linear-gradient(180deg, var(--teal) 0%, #4a2a4f 100%)",
         color: "#ffffff",
         border: "1px solid rgba(0,0,0,0.05)",
         fontWeight: 600,
         boxShadow:
-          "0 12px 28px -10px rgba(51,138,149,0.55), inset 0 1px 0 rgba(255,255,255,0.20)",
+          "0 12px 28px -10px rgba(107,58,115,0.55), inset 0 1px 0 rgba(255,255,255,0.20)",
       };
     case "outline-dark":
       return {
@@ -61,7 +61,7 @@ function variantStyle(v: Variant): React.CSSProperties {
         color: "#ffffff",
         border: "none",
         fontWeight: 600,
-        boxShadow: "0 8px 20px -10px rgba(232,132,10,0.5)",
+        boxShadow: "0 8px 20px -10px rgba(138,106,47,0.5)",
       };
     case "ghost-sm-teal":
       return {
@@ -69,7 +69,7 @@ function variantStyle(v: Variant): React.CSSProperties {
         color: "#ffffff",
         border: "none",
         fontWeight: 600,
-        boxShadow: "0 8px 20px -10px rgba(51,138,149,0.5)",
+        boxShadow: "0 8px 20px -10px rgba(107,58,115,0.5)",
       };
   }
 }

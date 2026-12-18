@@ -34,7 +34,7 @@ export function AstroGlossary({
         background:
           "linear-gradient(135deg, var(--cream-2) 0%, var(--cream-3) 100%)",
         border: "1px solid var(--border)",
-        boxShadow: "0 12px 40px -28px rgba(1,63,71,0.20)",
+        boxShadow: "0 12px 40px -28px rgba(52,29,56,0.20)",
       }}
     >
       <div

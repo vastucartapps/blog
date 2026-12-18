@@ -17,7 +17,7 @@ export function HomeHero({ totalPosts, totalCategories }: Props) {
           width: 560,
           height: 560,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(51,138,149,0.22) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(107,58,115,0.22) 0%, transparent 65%)",
         }}
       />
       <span
@@ -29,7 +29,7 @@ export function HomeHero({ totalPosts, totalCategories }: Props) {
           width: 460,
           height: 460,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(232,132,10,0.12) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(138,106,47,0.12) 0%, transparent 65%)",
         }}
       />
 

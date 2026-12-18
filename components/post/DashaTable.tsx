@@ -12,9 +12,9 @@ interface Props {
 }
 
 const intensityColor: Record<DashaRow["intensity"], string> = {
-  "Very high": "#e8840a",
+  "Very high": "#8a6a2f",
   High: "#c94444",
-  Good: "#338a95",
+  Good: "#6b3a73",
   Moderate: "#888888",
   Low: "#a3a3a3",
 };
@@ -120,10 +120,10 @@ export function DashaTable({ eyebrow, heading, introHtml, rows }: Props) {
                         padding: "3px 9px",
                         borderRadius: 4,
                         background: "var(--saffron-mid)",
-                        color: "#7a3d00",
+                        color: "#6a4f1f",
                         fontSize: 10,
                         fontWeight: 700,
-                        border: "1px solid rgba(232,132,10,0.30)",
+                        border: "1px solid rgba(138,106,47,0.30)",
                         letterSpacing: "0.04em",
                         textTransform: "uppercase",
                       }}

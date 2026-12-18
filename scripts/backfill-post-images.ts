@@ -29,15 +29,15 @@ const POSTS_DIR = path.join(process.cwd(), "public", "posts");
 
 // ── Brand palette per planet (locked, see IMAGE_SOP.md §11.1)
 const PLANET_COLOURS: Record<string, { primary: string; accent: string; glyph: string }> = {
-  surya:    { primary: "#e8840a", accent: "#FFD27A", glyph: "☉" },
-  chandra:  { primary: "#338a95", accent: "#E0F4F7", glyph: "☽" },
-  mangal:   { primary: "#c94444", accent: "#FFB7B7", glyph: "♂" },
-  budha:    { primary: "#338a95", accent: "#9FE5C8", glyph: "☿" },
-  guru:     { primary: "#f4b942", accent: "#FFE9B0", glyph: "♃" },
-  shukra:   { primary: "#e8840a", accent: "#FFE0EC", glyph: "♀" },
-  shani:    { primary: "#013F47", accent: "#9DA8AC", glyph: "♄" },
-  rahu:     { primary: "#013F47", accent: "#7B6FB7", glyph: "☊" },
-  ketu:     { primary: "#338a95", accent: "#9DA8AC", glyph: "☋" },
+  surya:    { primary: "#8a6a2f", accent: "#d8bd8a", glyph: "☉" },
+  chandra:  { primary: "#6b3a73", accent: "#f1e6f1", glyph: "☽" },
+  mangal:   { primary: "#c94444", accent: "#ffb7b7", glyph: "♂" },
+  budha:    { primary: "#6b3a73", accent: "#d4aed6", glyph: "☿" },
+  guru:     { primary: "#c4a16a", accent: "#d8bd8a", glyph: "♃" },
+  shukra:   { primary: "#8a6a2f", accent: "#ffe0ec", glyph: "♀" },
+  shani:    { primary: "#341d38", accent: "#9da8ac", glyph: "♄" },
+  rahu:     { primary: "#341d38", accent: "#b370b6", glyph: "☊" },
+  ketu:     { primary: "#6b3a73", accent: "#9da8ac", glyph: "☋" },
 };
 
 const SIGN_GLYPHS: Record<string, string> = {
@@ -129,7 +129,7 @@ function svgHero(post: PostMeta, alt: string): string {
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${c.primary}"/>
-      <stop offset="100%" stop-color="#013F47"/>
+      <stop offset="100%" stop-color="#341d38"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.7" cy="0.4" r="0.5">
       <stop offset="0%" stop-color="${c.accent}" stop-opacity="0.6"/>
@@ -139,9 +139,9 @@ function svgHero(post: PostMeta, alt: string): string {
   <rect width="1200" height="630" fill="url(#bg)"/>
   <circle cx="850" cy="280" r="220" fill="url(#glow)"/>
   <text x="850" y="360" text-anchor="middle" font-family="serif" font-size="240" fill="${c.accent}" opacity="0.85">${c.glyph}</text>
-  <text x="850" y="500" text-anchor="middle" font-family="serif" font-size="80" fill="#faf6ef" opacity="0.7">${signGlyph}</text>
-  <text x="120" y="540" font-family="serif" font-size="180" fill="#faf6ef" opacity="0.08" font-weight="700">${houseLabel}</text>
-  <rect x="0" y="600" width="1200" height="30" fill="#013F47"/>
+  <text x="850" y="500" text-anchor="middle" font-family="serif" font-size="80" fill="#f8f5eb" opacity="0.7">${signGlyph}</text>
+  <text x="120" y="540" font-family="serif" font-size="180" fill="#f8f5eb" opacity="0.08" font-weight="700">${houseLabel}</text>
+  <rect x="0" y="600" width="1200" height="30" fill="#341d38"/>
 </svg>`;
 }
 
@@ -167,14 +167,14 @@ function svgKundali(post: PostMeta, alt: string): string {
   const [cx, cy] = HOUSE_CENTRES[house] ?? [512, 512];
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="${escapeAttr(alt)}">
-  <rect width="1024" height="1024" fill="#faf6ef"/>
-  <rect x="62" y="62" width="900" height="900" fill="none" stroke="#013F47" stroke-width="3"/>
-  <line x1="62" y1="62" x2="962" y2="962" stroke="#013F47" stroke-width="2"/>
-  <line x1="962" y1="62" x2="62" y2="962" stroke="#013F47" stroke-width="2"/>
-  <polygon points="512,62 962,512 512,962 62,512" fill="none" stroke="#013F47" stroke-width="3"/>
+  <rect width="1024" height="1024" fill="#f8f5eb"/>
+  <rect x="62" y="62" width="900" height="900" fill="none" stroke="#341d38" stroke-width="3"/>
+  <line x1="62" y1="62" x2="962" y2="962" stroke="#341d38" stroke-width="2"/>
+  <line x1="962" y1="62" x2="62" y2="962" stroke="#341d38" stroke-width="2"/>
+  <polygon points="512,62 962,512 512,962 62,512" fill="none" stroke="#341d38" stroke-width="3"/>
   <circle cx="${cx}" cy="${cy}" r="60" fill="${c.primary}" opacity="0.18"/>
   <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-family="serif" font-size="64" fill="${c.primary}">${c.glyph}</text>
-  <text x="${cx}" y="${cy - 75}" text-anchor="middle" font-family="serif" font-size="22" fill="#013F47" opacity="0.6">house ${house}</text>
+  <text x="${cx}" y="${cy - 75}" text-anchor="middle" font-family="serif" font-size="22" fill="#341d38" opacity="0.6">house ${house}</text>
 </svg>`;
 }
 
@@ -182,13 +182,13 @@ function svgGemstone(post: PostMeta, alt: string, gemSlug: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" role="img" aria-label="${escapeAttr(alt)}">
   <defs>
     <radialGradient id="velvet" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#1a2530"/>
+      <stop offset="0%" stop-color="#321733"/>
       <stop offset="100%" stop-color="#000"/>
     </radialGradient>
   </defs>
   <rect width="1024" height="768" fill="url(#velvet)"/>
   <image href="/gemstones/${gemSlug}.png" x="262" y="134" width="500" height="500" preserveAspectRatio="xMidYMid meet"/>
-  <text x="512" y="700" text-anchor="middle" font-family="serif" font-size="32" fill="#faf6ef">${escapeAttr(gemSlug.replace(/-/g, " "))}</text>
+  <text x="512" y="700" text-anchor="middle" font-family="serif" font-size="32" fill="#f8f5eb">${escapeAttr(gemSlug.replace(/-/g, " "))}</text>
 </svg>`;
 }
 
@@ -196,14 +196,14 @@ function svgStotra(post: PostMeta, alt: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" role="img" aria-label="${escapeAttr(alt)}">
   <defs>
     <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FBF5E2"/>
-      <stop offset="100%" stop-color="#E8DDB7"/>
+      <stop offset="0%" stop-color="#f6efe0"/>
+      <stop offset="100%" stop-color="#d8bd8a"/>
     </linearGradient>
   </defs>
   <rect width="1024" height="768" fill="url(#parchment)"/>
-  <rect x="40" y="40" width="944" height="688" fill="none" stroke="#c9a84c" stroke-width="6"/>
-  <text x="512" y="220" text-anchor="middle" font-family="serif" font-size="56" fill="#013F47" font-style="italic">Sanskrit verse</text>
-  <text x="512" y="320" text-anchor="middle" font-family="serif" font-size="48" fill="#013F47">on parchment</text>
+  <rect x="40" y="40" width="944" height="688" fill="none" stroke="#c4a16a" stroke-width="6"/>
+  <text x="512" y="220" text-anchor="middle" font-family="serif" font-size="56" fill="#341d38" font-style="italic">Sanskrit verse</text>
+  <text x="512" y="320" text-anchor="middle" font-family="serif" font-size="48" fill="#341d38">on parchment</text>
   <text x="512" y="500" text-anchor="middle" font-family="serif" font-style="italic" font-size="32" fill="#5a4a30">— Stotra opening line</text>
 </svg>`;
 }

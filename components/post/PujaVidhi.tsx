@@ -60,7 +60,7 @@ export function PujaVidhi({ eyebrow, heading, steps, category = "puja" }: Props)
               borderRadius: 16,
               border: "1px solid var(--border)",
               background: "#ffffff",
-              boxShadow: "0 14px 36px -22px rgba(1,63,71,0.20)",
+              boxShadow: "0 14px 36px -22px rgba(52,29,56,0.20)",
             }}
           >
             <div

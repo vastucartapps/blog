@@ -8,14 +8,14 @@ interface Props {
 
 const accentByColor: Record<string, { bg: string; border: string; ico: string }> = {
   saffron: {
-    bg: "linear-gradient(135deg, rgba(232,132,10,0.10), rgba(232,132,10,0.02))",
-    border: "rgba(232,132,10,0.30)",
-    ico: "#e8840a",
+    bg: "linear-gradient(135deg, rgba(138,106,47,0.10), rgba(138,106,47,0.02))",
+    border: "rgba(138,106,47,0.30)",
+    ico: "#8a6a2f",
   },
   teal: {
-    bg: "linear-gradient(135deg, rgba(51,138,149,0.10), rgba(51,138,149,0.02))",
-    border: "rgba(51,138,149,0.30)",
-    ico: "#338a95",
+    bg: "linear-gradient(135deg, rgba(107,58,115,0.10), rgba(107,58,115,0.02))",
+    border: "rgba(107,58,115,0.30)",
+    ico: "#6b3a73",
   },
   rose: {
     bg: "linear-gradient(135deg, rgba(183,110,121,0.10), rgba(183,110,121,0.02))",
@@ -23,9 +23,9 @@ const accentByColor: Record<string, { bg: string; border: string; ico: string }>
     ico: "#b76e79",
   },
   gold: {
-    bg: "linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.02))",
-    border: "rgba(201,168,76,0.30)",
-    ico: "#c9a84c",
+    bg: "linear-gradient(135deg, rgba(196,161,106,0.12), rgba(196,161,106,0.02))",
+    border: "rgba(196,161,106,0.30)",
+    ico: "#c4a16a",
   },
 };
 
@@ -92,7 +92,7 @@ export function CategoryGrid({ postCounts }: Props) {
                 border: "1px solid var(--border)",
                 background: "#ffffff",
                 textDecoration: "none",
-                boxShadow: "0 18px 50px -28px rgba(1,63,71,0.18)",
+                boxShadow: "0 18px 50px -28px rgba(52,29,56,0.18)",
                 transition:
                   "transform .2s ease, border-color .2s ease, box-shadow .2s ease",
               }}
@@ -136,7 +136,7 @@ export function CategoryGrid({ postCounts }: Props) {
                     alignItems: "center",
                     justifyContent: "center",
                     color: accent.ico,
-                    boxShadow: "0 12px 28px -14px rgba(1,63,71,0.30)",
+                    boxShadow: "0 12px 28px -14px rgba(52,29,56,0.30)",
                   }}
                 >
                   <Icon name={c.icon_name as IconName} size={30} />

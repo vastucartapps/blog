@@ -118,13 +118,13 @@ async function processPost(jsonPath: string) {
 
     // Square 1060×1048 for the hero/section/archives surface.
     await sharp(Buffer.from(svg), { density: 144 })
-      .resize(1060, 1048, { fit: "contain", background: "#F2EAD3" })
+      .resize(1060, 1048, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(webpPath);
 
     // 1200×630 OG/Twitter card. Centre-crop the square to 1.91:1.
     await sharp(Buffer.from(svg), { density: 144 })
-      .resize(1200, 1180, { fit: "contain", background: "#F2EAD3" })
+      .resize(1200, 1180, { fit: "contain", background: "#efe2c6" })
       .extract({ left: 0, top: 275, width: 1200, height: 630 })
       .webp({ quality: 92 })
       .toFile(ogPath);

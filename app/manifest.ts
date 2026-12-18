@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Practitioner-grade Vedic astrology and Jyotish from VastuCart. Planets, houses, nakshatras, gemstones, remedies.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fffaf3",
-    theme_color: "#013f47",
+    background_color: "#f8f5eb",
+    theme_color: "#341d38",
     icons: [
       {
         src: "/icon-192.png?v=3",

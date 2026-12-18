@@ -13,8 +13,8 @@ interface Props {
 }
 
 const variantBg: Record<ToolLink["icon_variant"], { bg: string; color: string; border: string }> = {
-  dark: { bg: "var(--dark)", color: "#93d4db", border: "var(--dark-2)" },
-  saff: { bg: "var(--saffron-pale)", color: "#8b4a00", border: "var(--saffron-mid)" },
+  dark: { bg: "var(--dark)", color: "#c9a6cf", border: "var(--dark-2)" },
+  saff: { bg: "var(--saffron-pale)", color: "#6a4f1f", border: "var(--saffron-mid)" },
   teal: { bg: "var(--teal-pale)", color: "var(--dark)", border: "var(--border-mid)" },
   rose: { bg: "var(--rose-pale)", color: "#7a2e38", border: "var(--rose-mid)" },
 };
@@ -89,7 +89,7 @@ export function InternalLinks({ eyebrow, heading, data }: Props) {
                   border: "1px solid var(--border)",
                   background: "#ffffff",
                   textDecoration: "none",
-                  boxShadow: "0 12px 32px -22px rgba(1,63,71,0.20)",
+                  boxShadow: "0 12px 32px -22px rgba(52,29,56,0.20)",
                   transition: "border-color .2s ease, transform .2s ease, box-shadow .2s ease",
                 }}
               >
