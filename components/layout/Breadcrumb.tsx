@@ -14,9 +14,9 @@ interface Props {
 }
 
 export function Breadcrumb({ items, tone = "light" }: Props) {
-  const base = tone === "dark" ? "text-white/50" : "text-ink-muted";
+  const base = tone === "dark" ? "text-white/70" : "text-ink-muted";
   const linkHover = tone === "dark" ? "hover:text-saffron-light" : "hover:text-saffron";
-  const sep = tone === "dark" ? "text-white/30" : "text-ink-faint";
+  const sep = tone === "dark" ? "text-white/70" : "text-ink-faint";
   const current = tone === "dark" ? "text-white/60" : "text-ink";
 
   return (

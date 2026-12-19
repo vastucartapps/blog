@@ -9,7 +9,7 @@ Before you write or edit a component, re-read this file.
 - Body text:    `text-on-dark-body`     = `rgba(255,255,255,0.75)`
 - Captions:     `text-on-dark-muted`    = `rgba(255,255,255,0.50)`
 - Eyebrow/meta: `text-on-dark-faint`    = `rgba(255,255,255,0.35)`
-- Accent text:  `text-saffron-light`    = `#b08d57 (champagne gold; on the darkest surfaces only, use #d7bd91 on others)`
+- Accent text:  `text-saffron-light`    = `#d7bd91`
 
 **Never** use `text-dark`, `text-dark-2`, `text-teal`, `text-text-primary` or
 `text-text-mid` as the text colour on a dark background.

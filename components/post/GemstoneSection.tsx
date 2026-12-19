@@ -156,8 +156,8 @@ export function GemstoneSection({
           }
           const isPrimary = card.role === "primary";
           const tagBg = isPrimary
-            ? "linear-gradient(135deg, var(--saffron) 0%, var(--saffron-light) 100%)"
-            : "linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%)";
+            ? "linear-gradient(135deg, #523d1f 0%, #7a5d2f 100%)"
+            : "linear-gradient(135deg, #432326 0%, #7a4a42 100%)";
           const photoBg = isPrimary
             ? "radial-gradient(circle at 50% 60%, rgba(122, 93, 47, 0.18) 0%, rgba(122, 93, 47, 0) 65%), linear-gradient(160deg, #f6efe0 0%, #efe2c6 100%)"
             : "radial-gradient(circle at 50% 60%, rgba(133, 83, 74, 0.16) 0%, rgba(133, 83, 74, 0) 65%), linear-gradient(160deg, #f8f1f0 0%, #f8f1f0 100%)";

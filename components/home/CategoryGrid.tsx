@@ -15,17 +15,17 @@ const accentByColor: Record<string, { bg: string; border: string; ico: string }>
   teal: {
     bg: "linear-gradient(135deg, rgba(133, 83, 74, 0.10), rgba(133, 83, 74, 0.02))",
     border: "rgba(133, 83, 74, 0.30)",
-    ico: "#85534a",
+    ico: "#7a4a42",
   },
   rose: {
     bg: "linear-gradient(135deg, rgba(183, 110, 121, 0.10), rgba(183, 110, 121, 0.02))",
     border: "rgba(183, 110, 121, 0.30)",
-    ico: "#b76e79",
+    ico: "#8f4b56",
   },
   gold: {
     bg: "linear-gradient(135deg, rgba(176, 141, 87, 0.12), rgba(176, 141, 87, 0.02))",
     border: "rgba(176, 141, 87, 0.30)",
-    ico: "#b08d57",
+    ico: "#664d27",
   },
 };
 

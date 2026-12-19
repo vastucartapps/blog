@@ -40,7 +40,7 @@ export interface CategoryTheme {
 export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   jyotish: {
     heroBg: "#432326",
-    accentColor: "#b08d57",
+    accentColor: "#d7bd91",
     accentPale: "#f6efe0",
     accentMid: "#efe2c6",
     accentDeep: "#7a5d2f",
