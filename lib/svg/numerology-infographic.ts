@@ -13,18 +13,18 @@
 // ─────────────────────────────────────────────────────────────────
 
 const PALETTE = {
-  primary: "#341d38",
-  primaryDark: "#1e0e1e",
-  saffron: "#8a6a2f",
+  primary: "#432326",
+  primaryDark: "#201817",
+  saffron: "#7a5d2f",
   saffronPale: "#efe2c6",
-  gold: "#c4a16a",
-  goldPale: "#d8bd8a",
-  cream: "#f8f5eb",
+  gold: "#b08d57",
+  goldPale: "#d7bd91",
+  cream: "#f5f0e7",
   creamWarm: "#efe2c6",
-  ink: "#211021",
-  inkSoft: "#602c62",
+  ink: "#201817",
+  inkSoft: "#65363a",
   inkFaint: "#7a8a8f",
-  border: "rgba(52,29,56,0.10)",
+  border: "rgba(67, 35, 38, 0.10)",
 } as const;
 
 import { renderPlanetSymbol, type PlanetSymbolKey } from "./planet-symbols";
@@ -38,13 +38,13 @@ const PLANET_ENGLISH: Record<string, string> = {
   guru: "Jupiter", shukra: "Venus", shani: "Saturn", rahu: "Rahu", ketu: "Ketu",
 };
 const PLANET_PRIMARY: Record<string, string> = {
-  surya: "#6a4f1f", chandra: "#341d38", mangal: "#5a1414", budha: "#341d38",
-  guru: "#6a4f1f", shukra: "#5a1d3e", shani: "#211021", rahu: "#341d38",
-  ketu: "#341d38",
+  surya: "#664d27", chandra: "#432326", mangal: "#5a1414", budha: "#432326",
+  guru: "#664d27", shukra: "#52292e", shani: "#201817", rahu: "#432326",
+  ketu: "#432326",
 };
 const PLANET_ACCENT: Record<string, string> = {
-  surya: "#8a6a2f", chandra: "#6b3a73", mangal: "#c94444", budha: "#6b3a73",
-  guru: "#c4a16a", shukra: "#8a6a2f", shani: "#7a8a8f", rahu: "#b370b6",
+  surya: "#7a5d2f", chandra: "#85534a", mangal: "#c94444", budha: "#85534a",
+  guru: "#b08d57", shukra: "#7a5d2f", shani: "#7a8a8f", rahu: "#b37f74",
   ketu: "#9da8ac",
 };
 

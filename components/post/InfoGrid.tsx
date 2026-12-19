@@ -72,7 +72,7 @@ export function InfoGrid({ eyebrow, heading, cards }: Props) {
               borderRadius: 18,
               border: "1px solid var(--border)",
               background: "#ffffff",
-              boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
+              boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.25)",
             }}
           >
             <div
@@ -94,8 +94,8 @@ export function InfoGrid({ eyebrow, heading, cards }: Props) {
                   justifyContent: "center",
                   borderRadius: 12,
                   background:
-                    "linear-gradient(135deg, rgba(138,106,47,0.20) 0%, rgba(138,106,47,0.06) 100%)",
-                  border: "1px solid rgba(138,106,47,0.35)",
+                    "linear-gradient(135deg, rgba(122, 93, 47, 0.20) 0%, rgba(122, 93, 47, 0.06) 100%)",
+                  border: "1px solid rgba(122, 93, 47, 0.35)",
                   color: "var(--saffron-light)",
                   flexShrink: 0,
                 }}
@@ -149,7 +149,7 @@ export function InfoGrid({ eyebrow, heading, cards }: Props) {
                       overflowWrap: "anywhere",
                       color:
                         kv.tone === "good"
-                          ? "#5a295c"
+                          ? "#65363a"
                           : kv.tone === "bad"
                             ? "#8b1a1a"
                             : "var(--on-light-1)",

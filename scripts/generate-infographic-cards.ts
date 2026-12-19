@@ -89,15 +89,15 @@ const PLANET_COLOURS: Record<
   string,
   { primary: string; accent: string }
 > = {
-  surya: { primary: "#341d38", accent: "#8a6a2f" },
-  chandra: { primary: "#341d38", accent: "#6b3a73" },
+  surya: { primary: "#432326", accent: "#7a5d2f" },
+  chandra: { primary: "#432326", accent: "#85534a" },
   mangal: { primary: "#5a1414", accent: "#c94444" },
-  budha: { primary: "#341d38", accent: "#6b3a73" },
-  guru: { primary: "#6a4f1f", accent: "#c4a16a" },
-  shukra: { primary: "#5a1d3e", accent: "#8a6a2f" },
-  shani: { primary: "#211021", accent: "#7a8a8f" },
-  rahu: { primary: "#341d38", accent: "#b370b6" },
-  ketu: { primary: "#341d38", accent: "#9da8ac" },
+  budha: { primary: "#432326", accent: "#85534a" },
+  guru: { primary: "#664d27", accent: "#b08d57" },
+  shukra: { primary: "#52292e", accent: "#7a5d2f" },
+  shani: { primary: "#201817", accent: "#7a8a8f" },
+  rahu: { primary: "#432326", accent: "#b37f74" },
+  ketu: { primary: "#432326", accent: "#9da8ac" },
 };
 
 const PLANET_DAY: Record<string, string> = {

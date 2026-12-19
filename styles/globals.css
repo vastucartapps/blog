@@ -43,28 +43,28 @@
 
 :root {
   /* ── Brand palette */
-  --dark:           #341d38;
-  --dark-2:         #26142a;
-  --dark-3:         #1a0d1d;
-  --teal:           #6b3a73;
-  --teal-light:     #8a5a92;
-  --teal-pale:      #efe4f0;
-  --cream:          #f8f5eb;
+  --dark:           #432326;
+  --dark-2:         #2c1618;
+  --dark-3:         #201817;
+  --teal:           #7a4a42;
+  --teal-light:     #cfa8a0;
+  --teal-pale:      #f1e4e1;
+  --cream:          #f5f0e7;
   --cream-2:        #f3eee3;
-  --cream-3:        #e8dfe3;
-  --saffron:        #8a6a2f;
-  --saffron-light:  #c4a16a;
+  --cream-3:        #ddd2c2;
+  --saffron:        #664d27;
+  --saffron-light:  #b08d57;
   --saffron-pale:   #f6efe0;
   --saffron-mid:    #efe2c6;
   --rose:           #b76e79;
   --rose-light:     #d4a0a8;
   --rose-pale:      #fdf0f1;
   --rose-mid:       #f5d5d9;
-  --gold:           #c4a16a;
-  --gold-light:     #d8bd8a;
+  --gold:           #b08d57;
+  --gold-light:     #d7bd91;
   --gold-pale:      #f6efe0;
-  --border:         #e0d4d9;
-  --border-mid:     #d3c4cb;
+  --border:         #ddd2c2;
+  --border-mid:     #cbbeab;
 
   /* ── Text on DARK backgrounds only */
   --on-dark-1: #ffffff;
@@ -73,15 +73,15 @@
   --on-dark-4: rgba(255, 255, 255, 0.62);
 
   /* ── Text on LIGHT backgrounds only */
-  --on-light-1: #26142a;
-  --on-light-2: #4d4350;
-  --on-light-3: #5f5362;
-  --on-light-4: #706475;
+  --on-light-1: #2c1618;
+  --on-light-2: #4f433d;
+  --on-light-3: #5f5249;
+  --on-light-4: #66584f;
 
   /* ── Legacy aliases — do not remove, components use these */
-  --text-primary:  #26142a;
-  --text-mid:      #4d4350;
-  --text-muted:    #5f5362;
+  --text-primary:  #2c1618;
+  --text-mid:      #4f433d;
+  --text-muted:    #5f5249;
 
   /* ── Radius */
   --radius-sm: 10px;
@@ -157,7 +157,7 @@ article img, main img { max-width: 100%; height: auto; }
   border-radius: 18px;
   border: 1px solid var(--border);
   background: #ffffff;
-  box-shadow: 0 22px 60px -32px rgba(52,29,56,0.30);
+  box-shadow: 0 22px 60px -32px rgba(67, 35, 38, 0.30);
   overflow: hidden;
   max-width: 100%;
 }
@@ -298,14 +298,14 @@ strong { font-weight: 600; }
 .cat-card:hover, .post-card:hover, .featured-card:hover, .gem-card:hover {
   transform: translateY(-3px);
   border-color: var(--teal-light) !important;
-  box-shadow: 0 28px 70px -22px rgba(52,29,56,0.32) !important;
+  box-shadow: 0 28px 70px -22px rgba(67, 35, 38, 0.32) !important;
 }
 .stat-cell:hover { background: var(--teal-pale); }
 .tool-card:hover {
   transform: translateY(-2px);
   border-color: var(--teal) !important;
   background: var(--teal-pale) !important;
-  box-shadow: 0 20px 44px -22px rgba(52,29,56,0.28) !important;
+  box-shadow: 0 20px 44px -22px rgba(67, 35, 38, 0.28) !important;
 }
 .sub-chip:hover {
   border-color: var(--teal) !important;
@@ -320,7 +320,7 @@ strong { font-weight: 600; }
 }
 .yantra-card:hover {
   border-color: var(--teal-light) !important;
-  box-shadow: 0 30px 80px -32px rgba(52,29,56,0.40) !important;
+  box-shadow: 0 30px 80px -32px rgba(67, 35, 38, 0.40) !important;
 }
 /* ── FOOTER LAYOUT — three explicit breakpoints, dense and balanced.
    Mobile (<640px):  brand stacked, each link section is a 2-col list so
@@ -506,16 +506,16 @@ strong { font-weight: 600; }
   .yantra-card .diamond-bg { min-height: 200px !important; padding: 1.75rem 1rem !important; }
 }
 .hero-tag-link:hover {
-  background: rgba(138,106,47,0.20) !important;
+  background: rgba(122, 93, 47, 0.20) !important;
   color: var(--saffron-light) !important;
-  border-color: rgba(138,106,47,0.40) !important;
+  border-color: rgba(122, 93, 47, 0.40) !important;
 }
 .hero-meta-link:hover { color: var(--saffron-light) !important; }
 .hero-meta-link:hover strong { color: var(--saffron-light) !important; }
 .stotra-cta:hover {
   transform: translateY(-1px);
-  background: linear-gradient(180deg, #8a6a2f 0%, #7d5f26 100%) !important;
-  box-shadow: 0 22px 48px -16px rgba(138,106,47,0.70), inset 0 1px 0 rgba(255,255,255,0.25) !important;
+  background: linear-gradient(180deg, #7a5d2f 0%, #7a5d2f 100%) !important;
+  box-shadow: 0 22px 48px -16px rgba(122, 93, 47, 0.70), inset 0 1px 0 rgba(255,255,255,0.25) !important;
 }
 
 /* Button hover micro-interactions */
@@ -524,16 +524,16 @@ strong { font-weight: 600; }
 
 .btn--primary:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, #c4a16a 0%, #8a6a2f 100%) !important;
+  background: linear-gradient(180deg, #b08d57 0%, #7a5d2f 100%) !important;
   box-shadow:
-    0 18px 42px -12px rgba(138,106,47,0.65),
+    0 18px 42px -12px rgba(122, 93, 47, 0.65),
     inset 0 1px 0 rgba(255,255,255,0.40) !important;
 }
 .btn--teal:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, #8a5a92 0%, #6b3a73 100%) !important;
+  background: linear-gradient(180deg, #9a6e69 0%, #85534a 100%) !important;
   box-shadow:
-    0 18px 42px -12px rgba(107,58,115,0.65),
+    0 18px 42px -12px rgba(133, 83, 74, 0.65),
     inset 0 1px 0 rgba(255,255,255,0.30) !important;
 }
 .btn--outline-dark:hover {

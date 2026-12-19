@@ -15,7 +15,7 @@ interface Props {
 
 const badgeTone: Record<"teal" | "saff" | "rose", { bg: string; color: string; border: string }> = {
   teal: { bg: "var(--teal-pale)", color: "var(--dark)", border: "var(--border-mid)" },
-  saff: { bg: "var(--saffron-mid)", color: "#6a4f1f", border: "rgba(138,106,47,0.30)" },
+  saff: { bg: "var(--saffron-mid)", color: "#664d27", border: "rgba(122, 93, 47, 0.30)" },
   rose: { bg: "var(--rose-pale)", color: "#7a2e38", border: "var(--rose-mid)" },
 };
 
@@ -35,7 +35,7 @@ export function AuthorCard({ author }: Props) {
         borderRadius: 22,
         background: "#ffffff",
         border: "1px solid var(--border)",
-        boxShadow: "0 22px 60px -32px rgba(52,29,56,0.25)",
+        boxShadow: "0 22px 60px -32px rgba(67, 35, 38, 0.25)",
       }}
     >
       <div
@@ -56,7 +56,7 @@ export function AuthorCard({ author }: Props) {
           fontWeight: 600,
           flexShrink: 0,
           overflow: "hidden",
-          boxShadow: "0 14px 32px -16px rgba(52,29,56,0.40)",
+          boxShadow: "0 14px 32px -16px rgba(67, 35, 38, 0.40)",
           position: "relative",
         }}
       >
@@ -169,7 +169,7 @@ export function AuthorCard({ author }: Props) {
             gap: 6,
             fontSize: 12,
             fontWeight: 700,
-            color: "var(--saffron, #c4a16a)",
+            color: "var(--saffron, #b08d57)",
             letterSpacing: "0.06em",
             textTransform: "uppercase",
             textDecoration: "none",

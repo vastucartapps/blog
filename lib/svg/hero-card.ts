@@ -24,14 +24,14 @@ const PUBLIC_DIR = path.join(process.cwd(), "public");
 // LAGNA circle uses public/zodiac-icons/{sign}.webp, which IS the
 // correct asset (zodiac sign illustration).
 const PLANETS = {
-  surya:   { english: "Sun",     sanskrit: "Surya",   glyph: "☉", accent: "#c4a16a" },
+  surya:   { english: "Sun",     sanskrit: "Surya",   glyph: "☉", accent: "#b08d57" },
   chandra: { english: "Moon",    sanskrit: "Chandra", glyph: "☽", accent: "#e8e5d4" },
-  mangal:  { english: "Mars",    sanskrit: "Mangala", glyph: "♂", accent: "#c4a16a" },
-  budha:   { english: "Mercury", sanskrit: "Budha",   glyph: "☿", accent: "#be84c0" },
-  guru:    { english: "Jupiter", sanskrit: "Guru",    glyph: "♃", accent: "#c4a16a" },
-  shukra:  { english: "Venus",   sanskrit: "Shukra",  glyph: "♀", accent: "#f2c8d8" },
+  mangal:  { english: "Mars",    sanskrit: "Mangala", glyph: "♂", accent: "#b08d57" },
+  budha:   { english: "Mercury", sanskrit: "Budha",   glyph: "☿", accent: "#cfa8a0" },
+  guru:    { english: "Jupiter", sanskrit: "Guru",    glyph: "♃", accent: "#b08d57" },
+  shukra:  { english: "Venus",   sanskrit: "Shukra",  glyph: "♀", accent: "#efe0de" },
   shani:   { english: "Saturn",  sanskrit: "Shani",   glyph: "♄", accent: "#9da8ac" },
-  rahu:    { english: "Rahu",    sanskrit: "Rahu",    glyph: "☊", accent: "#b879ba" },
+  rahu:    { english: "Rahu",    sanskrit: "Rahu",    glyph: "☊", accent: "#cfa8a0" },
   ketu:    { english: "Ketu",    sanskrit: "Ketu",    glyph: "☋", accent: "#c5a88a" },
 } as const;
 
@@ -192,35 +192,35 @@ export async function buildHeroCardSvg(data: HeroCardData): Promise<string> {
   const [bsx, bsy] = HOUSE[h].signLabel;
   const boldSignLabel =
     `    <text x="${bsx}" y="${bsy}" font-family="Georgia, serif" font-size="14"\n` +
-    `          fill="#7d5f26" font-weight="700" text-anchor="middle">${signInHouseNum}</text>`;
+    `          fill="#7a5d2f" font-weight="700" text-anchor="middle">${signInHouseNum}</text>`;
 
   // Planet marker inside the highlighted house. Inline-SVG path
   // glyph (replaces Unicode astrological char that librsvg falls
   // back to a Devanagari letter for).
   const [mx, my] = HOUSE[h].marker;
   const houseMarkerGlyph = renderPlanetSymbol(planetKey as PlanetSymbolKey, {
-    color: "#c4a16a",
+    color: "#b08d57",
     strokeWidth: 2.4,
     transform: "scale(0.32)",
   });
   const planetMarker =
     `    <g transform="translate(${mx}, ${my})">\n` +
-    `      <circle r="16" fill="#341d38" stroke="#d8bd8a" stroke-width="1.6"/>\n` +
+    `      <circle r="16" fill="#432326" stroke="#d7bd91" stroke-width="1.6"/>\n` +
     `      ${houseMarkerGlyph}\n` +
     `    </g>`;
 
   // Highlighted house fill + outline polygons.
   const highlightFill =
-    `    <polygon points="${HOUSE[h].points}" fill="#c4a16a" opacity="0.28"/>`;
+    `    <polygon points="${HOUSE[h].points}" fill="#b08d57" opacity="0.28"/>`;
   const highlightOutline =
     `    <polygon points="${HOUSE[h].points}"\n` +
-    `             fill="none" stroke="#8a6a2f" stroke-width="2.4" opacity="0.95"/>`;
+    `             fill="none" stroke="#7a5d2f" stroke-width="2.4" opacity="0.95"/>`;
 
   // Asc indicator placed just above the H1 sign-number position.
   const [a1x] = SIGN_POSITIONS[1];
   const ascText =
     `    <text x="${a1x}" y="25" font-family="Georgia, serif" font-size="9"\n` +
-    `          fill="#7d5f26" opacity="0.95" text-anchor="middle"\n` +
+    `          fill="#7a5d2f" opacity="0.95" text-anchor="middle"\n` +
     `          font-style="italic" font-weight="700" letter-spacing="1">Asc</text>`;
 
   // Caption beneath the chart.
@@ -274,7 +274,7 @@ export async function buildHeroCardSvg(data: HeroCardData): Promise<string> {
         .join("\n");
       const block =
         `      <g transform="translate(0, ${startY})">\n` +
-        `        <text font-size="14" fill="#c4a16a" y="-2">✦</text>\n` +
+        `        <text font-size="14" fill="#b08d57" y="-2">✦</text>\n` +
         linesXml +
         `\n      </g>`;
       cursor =
@@ -292,18 +292,18 @@ export async function buildHeroCardSvg(data: HeroCardData): Promise<string> {
      width="1060" height="1048" viewBox="0 0 1060 1048">
   <defs>
     <linearGradient id="bgTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%"   stop-color="#4a2a4f"/>
-      <stop offset="55%"  stop-color="#341d38"/>
-      <stop offset="100%" stop-color="#26142a"/>
+      <stop offset="0%"   stop-color="#65363a"/>
+      <stop offset="55%"  stop-color="#432326"/>
+      <stop offset="100%" stop-color="#2c1618"/>
     </linearGradient>
     <radialGradient id="bgCream" cx="50%" cy="45%" r="65%">
       <stop offset="0%"   stop-color="#f6efe0"/>
-      <stop offset="100%" stop-color="#d8bd8a"/>
+      <stop offset="100%" stop-color="#d7bd91"/>
     </radialGradient>
     <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%"   stop-color="#7d5f26" stop-opacity="0"/>
-      <stop offset="50%"  stop-color="#c4a16a" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#7d5f26" stop-opacity="0"/>
+      <stop offset="0%"   stop-color="#7a5d2f" stop-opacity="0"/>
+      <stop offset="50%"  stop-color="#b08d57" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7a5d2f" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="iconClipL"><circle cx="0" cy="0" r="64"/></clipPath>
     <clipPath id="iconClipR"><circle cx="0" cy="0" r="64"/></clipPath>
@@ -318,7 +318,7 @@ export async function buildHeroCardSvg(data: HeroCardData): Promise<string> {
   <rect width="1060" height="1048" fill="#efe2c6"/>
   <rect x="530" y="0" width="530" height="1048" fill="url(#bgCream)"/>
 
-  <g fill="#8a6a2f" opacity="0.45">
+  <g fill="#7a5d2f" opacity="0.45">
     <circle cx="610" cy="180" r="2"/>
     <circle cx="990" cy="220" r="1.6"/>
     <circle cx="640" cy="850" r="1.9"/>
@@ -329,7 +329,7 @@ export async function buildHeroCardSvg(data: HeroCardData): Promise<string> {
     <circle cx="900" cy="980" r="1.4"/>
   </g>
 
-  <g stroke="#8a6a2f" stroke-width="1" fill="none" opacity="0.55">
+  <g stroke="#7a5d2f" stroke-width="1" fill="none" opacity="0.55">
     <path d="M 560 50 L 560 80 L 590 80"/>
     <path d="M 1030 50 L 1030 80 L 1000 80"/>
     <path d="M 560 998 L 560 968 L 590 968"/>
@@ -340,17 +340,17 @@ export async function buildHeroCardSvg(data: HeroCardData): Promise<string> {
 ${highlightFill}
 
     <rect x="10" y="10" width="320" height="320"
-          fill="none" stroke="#341d38" stroke-width="1.6" opacity="0.5"/>
+          fill="none" stroke="#432326" stroke-width="1.6" opacity="0.5"/>
     <polygon points="170,10 330,170 170,330 10,170"
-             fill="none" stroke="#341d38" stroke-width="1.6" opacity="0.5"/>
-    <line x1="10"  y1="10"  x2="170" y2="170" stroke="#341d38" stroke-width="1.6" opacity="0.5"/>
-    <line x1="330" y1="10"  x2="170" y2="170" stroke="#341d38" stroke-width="1.6" opacity="0.5"/>
-    <line x1="330" y1="330" x2="170" y2="170" stroke="#341d38" stroke-width="1.6" opacity="0.5"/>
-    <line x1="10"  y1="330" x2="170" y2="170" stroke="#341d38" stroke-width="1.6" opacity="0.5"/>
+             fill="none" stroke="#432326" stroke-width="1.6" opacity="0.5"/>
+    <line x1="10"  y1="10"  x2="170" y2="170" stroke="#432326" stroke-width="1.6" opacity="0.5"/>
+    <line x1="330" y1="10"  x2="170" y2="170" stroke="#432326" stroke-width="1.6" opacity="0.5"/>
+    <line x1="330" y1="330" x2="170" y2="170" stroke="#432326" stroke-width="1.6" opacity="0.5"/>
+    <line x1="10"  y1="330" x2="170" y2="170" stroke="#432326" stroke-width="1.6" opacity="0.5"/>
 
 ${highlightOutline}
 
-    <g font-family="Georgia, 'Times New Roman', serif" fill="#341d38"
+    <g font-family="Georgia, 'Times New Roman', serif" fill="#432326"
        opacity="0.6" text-anchor="middle">
 ${signLabels}
     </g>
@@ -363,15 +363,15 @@ ${planetMarker}
   </g>
 
   <text x="795" y="820" font-family="Georgia, serif" font-size="14"
-        fill="#341d38" text-anchor="middle" opacity="0.7"
+        fill="#432326" text-anchor="middle" opacity="0.7"
         font-style="italic" letter-spacing="1.5">North Indian D-1 (Rāśi) Chart</text>
   <text x="795" y="843" font-family="Georgia, serif" font-size="12"
-        fill="#7d5f26" text-anchor="middle" opacity="0.85"
+        fill="#7a5d2f" text-anchor="middle" opacity="0.85"
         letter-spacing="2">${escapeXml(caption)}</text>
 
   <rect x="0" y="0" width="530" height="1048" fill="url(#bgTeal)"/>
 
-  <g fill="#d8bd8a" opacity="0.15">
+  <g fill="#d7bd91" opacity="0.15">
     <circle cx="80"  cy="70"  r="1.4"/>
     <circle cx="450" cy="130" r="1.6"/>
     <circle cx="490" cy="900" r="1.4"/>
@@ -384,65 +384,65 @@ ${planetMarker}
   </g>
 
   <line x1="529" y1="40" x2="529" y2="1008"
-        stroke="#8a6a2f" stroke-width="0.6" opacity="0.55"/>
+        stroke="#7a5d2f" stroke-width="0.6" opacity="0.55"/>
 
   <g transform="translate(60, 0)">
     <g transform="translate(0, 88)">
       <line x1="0" y1="0" x2="56" y2="0" stroke="url(#goldLine)" stroke-width="1"/>
-      <circle cx="69" cy="0" r="2.6" fill="#d8bd8a"/>
+      <circle cx="69" cy="0" r="2.6" fill="#d7bd91"/>
       <line x1="82" y1="0" x2="124" y2="0" stroke="url(#goldLine)" stroke-width="1"/>
     </g>
 
     <text x="0" y="124" font-family="'Helvetica Neue', Arial, sans-serif"
-          font-size="12" fill="#d8bd8a" letter-spacing="3.6" font-weight="500">${eyebrow}</text>
+          font-size="12" fill="#d7bd91" letter-spacing="3.6" font-weight="500">${eyebrow}</text>
 
     <text x="0" y="232" font-family="Georgia, 'Times New Roman', serif"
-          font-size="92" fill="#c4a16a" font-style="italic" font-weight="500">${planetNameDisplay}</text>
+          font-size="92" fill="#b08d57" font-style="italic" font-weight="500">${planetNameDisplay}</text>
 
     <text x="0" y="306" font-family="Georgia, serif" font-size="44"
           fill="#efe2c6" font-weight="400">${escapeXml(houseLabel)}</text>
 
     <text x="0" y="354" font-family="Georgia, serif" font-size="22"
-          fill="#d8bd8a" font-style="italic" letter-spacing="0.5">${escapeXml(lagnaLabel)}</text>
+          fill="#d7bd91" font-style="italic" letter-spacing="0.5">${escapeXml(lagnaLabel)}</text>
 
-    <line x1="0" y1="396" x2="86" y2="396" stroke="#8a6a2f" stroke-width="2"/>
+    <line x1="0" y1="396" x2="86" y2="396" stroke="#7a5d2f" stroke-width="2"/>
 
     <g transform="translate(0, 454)">
       <g transform="translate(70, 70)" filter="url(#softShadow)">
         <text x="0" y="-86" font-family="'Helvetica Neue', Arial, sans-serif"
-              font-size="11" fill="#d8bd8a" letter-spacing="2.6"
+              font-size="11" fill="#d7bd91" letter-spacing="2.6"
               text-anchor="middle">LAGNA</text>
-        <circle r="66" fill="#f6efe0" stroke="#d8bd8a" stroke-width="1.8"/>
+        <circle r="66" fill="#f6efe0" stroke="#d7bd91" stroke-width="1.8"/>
         <image xlink:href="${lagnaDataUri}"
                x="-60" y="-60" width="120" height="120"
                clip-path="url(#iconClipL)"
                preserveAspectRatio="xMidYMid slice"/>
-        <circle r="64" fill="none" stroke="#8a6a2f" stroke-width="1" opacity="0.5"/>
+        <circle r="64" fill="none" stroke="#7a5d2f" stroke-width="1" opacity="0.5"/>
       </g>
       <text x="70" y="170" font-family="Georgia, serif" font-size="20"
             fill="#efe2c6" font-style="italic" text-anchor="middle">${escapeXml(lagna.english)}</text>
 
       <g transform="translate(135, 70)">
-        <line x1="0" y1="0" x2="62" y2="0" stroke="#d8bd8a" stroke-width="1" opacity="0.7"/>
-        <circle cx="71" cy="0" r="1.6" fill="#d8bd8a"/>
+        <line x1="0" y1="0" x2="62" y2="0" stroke="#d7bd91" stroke-width="1" opacity="0.7"/>
+        <circle cx="71" cy="0" r="1.6" fill="#d7bd91"/>
         <text x="100" y="6" font-family="Georgia, serif" font-size="22"
-              font-style="italic" fill="#d8bd8a" text-anchor="middle">in</text>
-        <circle cx="129" cy="0" r="1.6" fill="#d8bd8a"/>
-        <line x1="138" y1="0" x2="200" y2="0" stroke="#d8bd8a" stroke-width="1" opacity="0.7"/>
+              font-style="italic" fill="#d7bd91" text-anchor="middle">in</text>
+        <circle cx="129" cy="0" r="1.6" fill="#d7bd91"/>
+        <line x1="138" y1="0" x2="200" y2="0" stroke="#d7bd91" stroke-width="1" opacity="0.7"/>
       </g>
 
       <g transform="translate(340, 70)" filter="url(#softShadow)">
         <text x="0" y="-86" font-family="'Helvetica Neue', Arial, sans-serif"
-              font-size="11" fill="#d8bd8a" letter-spacing="2.6"
+              font-size="11" fill="#d7bd91" letter-spacing="2.6"
               text-anchor="middle">PLANET</text>
-        <circle r="66" fill="#26142a" stroke="#d8bd8a" stroke-width="1.8"/>
+        <circle r="66" fill="#2c1618" stroke="#d7bd91" stroke-width="1.8"/>
         <circle r="58" fill="none" stroke="${planet.accent}" stroke-width="0.8" opacity="0.45"/>
         ${renderPlanetSymbol(planetKey as PlanetSymbolKey, {
           color: planet.accent,
           strokeWidth: 3.4,
           transform: "scale(1.12)",
         })}
-        <circle r="64" fill="none" stroke="#8a6a2f" stroke-width="1" opacity="0.5"/>
+        <circle r="64" fill="none" stroke="#7a5d2f" stroke-width="1" opacity="0.5"/>
       </g>
       <text x="340" y="170" font-family="Georgia, serif" font-size="20"
             fill="#efe2c6" font-style="italic" text-anchor="middle">${escapeXml(planet.sanskrit)}</text>
@@ -450,8 +450,8 @@ ${planetMarker}
 
     <g transform="translate(0, 700)">
       <text x="0" y="0" font-family="'Helvetica Neue', Arial, sans-serif"
-            font-size="12" fill="#d8bd8a" letter-spacing="3.4" font-weight="500">KEY TRAITS</text>
-      <line x1="0" y1="14" x2="56" y2="14" stroke="#8a6a2f" stroke-width="1.6"/>
+            font-size="12" fill="#d7bd91" letter-spacing="3.4" font-weight="500">KEY TRAITS</text>
+      <line x1="0" y1="14" x2="56" y2="14" stroke="#7a5d2f" stroke-width="1.6"/>
     </g>
 
     <g font-family="Georgia, serif" fill="#efe2c6">
@@ -459,9 +459,9 @@ ${traitsBlock}
     </g>
 
     <g transform="translate(0, 1014)">
-      <line x1="0" y1="0" x2="40" y2="0" stroke="#d8bd8a" stroke-width="1"/>
+      <line x1="0" y1="0" x2="40" y2="0" stroke="#d7bd91" stroke-width="1"/>
       <text x="52" y="5" font-family="Georgia, serif" font-size="13"
-            fill="#d8bd8a" font-style="italic" letter-spacing="1.6">Vedic Astrology · Bhāva Series</text>
+            fill="#d7bd91" font-style="italic" letter-spacing="1.6">Vedic Astrology · Bhāva Series</text>
     </g>
   </g>
 </svg>

@@ -2,10 +2,10 @@
   "$schema": "VastuCart illustration manifest",
   "generated": "2026-04-26",
   "palette": {
-    "primary": "#013F47",
-    "secondary": "#e8840a",
-    "accent": "#c9a84c",
-    "background": "#faf6ef"
+    "primary": "#432326",
+    "secondary": "#b08d57",
+    "accent": "#d7bd91",
+    "background": "#f5f0e7"
   },
   "themes": [
     {

@@ -43,15 +43,15 @@ interface NumerologyNumberMeta {
 }
 
 const PLANETS = {
-  surya:   { sanskrit: "Sūrya",   devanagari: "सूर्य",  english: "Sun",     glyph: "☉", accent: "#c4a16a" },
+  surya:   { sanskrit: "Sūrya",   devanagari: "सूर्य",  english: "Sun",     glyph: "☉", accent: "#b08d57" },
   chandra: { sanskrit: "Chandra", devanagari: "चन्द्र", english: "Moon",    glyph: "☽", accent: "#e8e5d4" },
-  guru:    { sanskrit: "Guru",    devanagari: "गुरु",   english: "Jupiter", glyph: "♃", accent: "#c4a16a" },
-  rahu:    { sanskrit: "Rāhu",    devanagari: "राहु",   english: "Rahu",    glyph: "☊", accent: "#b879ba" },
-  budha:   { sanskrit: "Budha",   devanagari: "बुध",   english: "Mercury", glyph: "☿", accent: "#be84c0" },
-  shukra:  { sanskrit: "Śukra",   devanagari: "शुक्र", english: "Venus",   glyph: "♀", accent: "#f2c8d8" },
+  guru:    { sanskrit: "Guru",    devanagari: "गुरु",   english: "Jupiter", glyph: "♃", accent: "#b08d57" },
+  rahu:    { sanskrit: "Rāhu",    devanagari: "राहु",   english: "Rahu",    glyph: "☊", accent: "#cfa8a0" },
+  budha:   { sanskrit: "Budha",   devanagari: "बुध",   english: "Mercury", glyph: "☿", accent: "#cfa8a0" },
+  shukra:  { sanskrit: "Śukra",   devanagari: "शुक्र", english: "Venus",   glyph: "♀", accent: "#efe0de" },
   ketu:    { sanskrit: "Ketu",    devanagari: "केतु",   english: "Ketu",    glyph: "☋", accent: "#c5a88a" },
   shani:   { sanskrit: "Śani",    devanagari: "शनि",   english: "Saturn",  glyph: "♄", accent: "#9da8ac" },
-  mangal:  { sanskrit: "Maṅgala", devanagari: "मङ्गल", english: "Mars",    glyph: "♂", accent: "#c4a16a" },
+  mangal:  { sanskrit: "Maṅgala", devanagari: "मङ्गल", english: "Mars",    glyph: "♂", accent: "#b08d57" },
 } as const satisfies Record<string, NumerologyPlanetMeta>;
 
 const NUMBERS: Record<number, NumerologyNumberMeta> = {
@@ -151,7 +151,7 @@ export function buildNumerologyHeroCardSvg(
     .map(
       (t, i) =>
         `  <g id="trait-${i + 1}-slot" transform="translate(60 ${traitYs[i]})">\n` +
-        `    <text x="0" y="-2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c4a16a">✦</text>\n` +
+        `    <text x="0" y="-2" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#b08d57">✦</text>\n` +
         buildTraitText(t) +
         `\n  </g>`,
     )
@@ -179,23 +179,23 @@ export function buildNumerologyHeroCardSvg(
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1048" width="1060" height="1048" role="img" aria-label="Vedic numerology Life Path ${N} hero card">
   <defs>
     <linearGradient id="bgTeal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4a2a4f"/>
-      <stop offset="55%" stop-color="#341d38"/>
-      <stop offset="100%" stop-color="#26142a"/>
+      <stop offset="0%" stop-color="#65363a"/>
+      <stop offset="55%" stop-color="#432326"/>
+      <stop offset="100%" stop-color="#2c1618"/>
     </linearGradient>
     <radialGradient id="bgCream" cx="0.5" cy="0.5" r="0.72">
       <stop offset="0%" stop-color="#f6efe0"/>
-      <stop offset="100%" stop-color="#d8bd8a"/>
+      <stop offset="100%" stop-color="#d7bd91"/>
     </radialGradient>
     <linearGradient id="goldLine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#7d5f26"/>
-      <stop offset="50%" stop-color="#c4a16a"/>
-      <stop offset="100%" stop-color="#7d5f26"/>
+      <stop offset="0%" stop-color="#7a5d2f"/>
+      <stop offset="50%" stop-color="#b08d57"/>
+      <stop offset="100%" stop-color="#7a5d2f"/>
     </linearGradient>
     <linearGradient id="goldLineH" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#7d5f26"/>
-      <stop offset="50%" stop-color="#c4a16a"/>
-      <stop offset="100%" stop-color="#7d5f26"/>
+      <stop offset="0%" stop-color="#7a5d2f"/>
+      <stop offset="50%" stop-color="#b08d57"/>
+      <stop offset="100%" stop-color="#7a5d2f"/>
     </linearGradient>
     <style>
       svg { --accent-color: ${accent}; }
@@ -205,7 +205,7 @@ export function buildNumerologyHeroCardSvg(
   <!-- ===================== LEFT PANEL: deep teal ===================== -->
   <rect x="0" y="0" width="530" height="1048" fill="url(#bgTeal)"/>
 
-  <g fill="#c4a16a" opacity="0.15">
+  <g fill="#b08d57" opacity="0.15">
     <circle cx="78"  cy="170"  r="1.2"/>
     <circle cx="448" cy="108"  r="1.5"/>
     <circle cx="382" cy="252"  r="0.9"/>
@@ -218,13 +218,13 @@ export function buildNumerologyHeroCardSvg(
 
   <g transform="translate(60 88)">
     <line x1="0" y1="0" x2="124" y2="0" stroke="url(#goldLineH)" stroke-width="1.4"/>
-    <circle cx="62" cy="0" r="2.6" fill="#c4a16a"/>
+    <circle cx="62" cy="0" r="2.6" fill="#b08d57"/>
   </g>
 
   <text id="eyebrow-slot" x="60" y="124"
         font-family="'Helvetica Neue', Arial, sans-serif"
         font-size="12" letter-spacing="3.6" font-weight="500"
-        fill="#d8bd8a">LIFE PATH NUMBER</text>
+        fill="#d7bd91">LIFE PATH NUMBER</text>
 
   <text id="numeral-slot" x="60" y="232"
         font-family="Georgia, 'Times New Roman', serif"
@@ -239,9 +239,9 @@ export function buildNumerologyHeroCardSvg(
   <text id="planet-line-slot" x="60" y="354"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="22" letter-spacing="0.5"
-        fill="#d8bd8a">ruled by ${escapeXml(planet.sanskrit)} (${escapeXml(planet.english)})</text>
+        fill="#d7bd91">ruled by ${escapeXml(planet.sanskrit)} (${escapeXml(planet.english)})</text>
 
-  <line x1="60" y1="396" x2="146" y2="396" stroke="#8a6a2f" stroke-width="2"/>
+  <line x1="60" y1="396" x2="146" y2="396" stroke="#7a5d2f" stroke-width="2"/>
 
   <g transform="translate(130 588)">
     <circle r="66" fill="#f6efe0" stroke="url(#goldLine)" stroke-width="2.2"/>
@@ -258,8 +258,8 @@ export function buildNumerologyHeroCardSvg(
         fill="#efe2c6">${escapeXml(numberMeta.sanskritName)}</text>
 
   <g transform="translate(265 588)">
-    <line x1="-77" y1="0" x2="-15" y2="0" stroke="#8a6a2f" stroke-width="1.2"/>
-    <line x1="15"  y1="0" x2="77"  y2="0" stroke="#8a6a2f" stroke-width="1.2"/>
+    <line x1="-77" y1="0" x2="-15" y2="0" stroke="#7a5d2f" stroke-width="1.2"/>
+    <line x1="15"  y1="0" x2="77"  y2="0" stroke="#7a5d2f" stroke-width="1.2"/>
     <text x="0" y="7" text-anchor="middle"
           font-family="Georgia, 'Times New Roman', serif"
           font-style="italic" font-size="22"
@@ -267,7 +267,7 @@ export function buildNumerologyHeroCardSvg(
   </g>
 
   <g transform="translate(400 588)">
-    <circle r="66" fill="#26142a" stroke="url(#goldLine)" stroke-width="2.2"/>
+    <circle r="66" fill="#2c1618" stroke="url(#goldLine)" stroke-width="2.2"/>
     <circle r="58" fill="none"
             stroke="var(--accent-color)" stroke-opacity="0.45"
             stroke-width="1"/>
@@ -282,14 +282,14 @@ export function buildNumerologyHeroCardSvg(
   <g transform="translate(60 700)">
     <text font-family="'Helvetica Neue', Arial, sans-serif"
           font-size="12" letter-spacing="3.4"
-          fill="#d8bd8a">KEY TRAITS</text>
-    <line x1="0" y1="14" x2="56" y2="14" stroke="#8a6a2f" stroke-width="1.5"/>
+          fill="#d7bd91">KEY TRAITS</text>
+    <line x1="0" y1="14" x2="56" y2="14" stroke="#7a5d2f" stroke-width="1.5"/>
   </g>
 
 ${traitGroups}
 
   <g transform="translate(60 1014)">
-    <line x1="0" y1="0" x2="40" y2="0" stroke="#8a6a2f" stroke-width="1.2"/>
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#7a5d2f" stroke-width="1.2"/>
     <text x="50" y="5"
           font-family="Georgia, 'Times New Roman', serif"
           font-style="italic" font-size="13"
@@ -299,7 +299,7 @@ ${traitGroups}
   <!-- ===================== RIGHT PANEL: cream parchment ===================== -->
   <rect x="530" y="0" width="530" height="1048" fill="url(#bgCream)"/>
 
-  <g fill="#7d5f26" opacity="0.45">
+  <g fill="#7a5d2f" opacity="0.45">
     <circle cx="612" cy="128"  r="1.5"/>
     <circle cx="982" cy="184"  r="1.8"/>
     <circle cx="582" cy="384"  r="1.3"/>
@@ -310,7 +310,7 @@ ${traitGroups}
     <circle cx="970" cy="990"  r="1.2"/>
   </g>
 
-  <g stroke="#8a6a2f" stroke-width="1" opacity="0.55" fill="none" stroke-linecap="square">
+  <g stroke="#7a5d2f" stroke-width="1" opacity="0.55" fill="none" stroke-linecap="square">
     <path d="M 590 50 L 560 50 L 560 80"/>
     <path d="M 1000 50 L 1030 50 L 1030 80"/>
     <path d="M 590 998 L 560 998 L 560 968"/>
@@ -320,7 +320,7 @@ ${traitGroups}
   <g transform="translate(795 524)">
     <circle r="268" fill="none" stroke="url(#goldLine)" stroke-width="1.6" opacity="0.55"/>
 
-    <g fill="#8a6a2f" opacity="0.7">
+    <g fill="#7a5d2f" opacity="0.7">
       <circle cx="0"        cy="-240"    r="1.6"/>
       <circle cx="120"      cy="-207.85" r="1.6"/>
       <circle cx="207.85"   cy="-120"    r="1.6"/>
@@ -338,14 +338,14 @@ ${traitGroups}
           text-anchor="middle"
           font-family="Georgia, 'Times New Roman', serif"
           font-style="italic" font-size="12"
-          fill="#7d5f26">${escapeXml(planet.devanagari)}</text>
+          fill="#7a5d2f">${escapeXml(planet.devanagari)}</text>
 
     <g id="petal-ring-slot">
 ${petalRing}
     </g>
 
     <g transform="translate(0 -144)">
-      <circle r="28" fill="#26142a" stroke="url(#goldLine)" stroke-width="1.2"/>
+      <circle r="28" fill="#2c1618" stroke="url(#goldLine)" stroke-width="1.2"/>
       <g id="mandala-planet-glyph-slot">${mandalaPlanetGlyph}</g>
     </g>
 
@@ -361,12 +361,12 @@ ${petalRing}
         text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="14" letter-spacing="1.5"
-        fill="#7d5f26" opacity="0.7">Aṅka Mandala</text>
+        fill="#7a5d2f" opacity="0.7">Aṅka Mandala</text>
   <text id="mandala-caption-slot" x="795" y="843"
         text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-size="12" letter-spacing="2"
-        fill="#7d5f26">LIFE PATH ${N} · ${escapeXml(planet.sanskrit.toUpperCase())} · ${escapeXml(planet.english.toUpperCase())}</text>
+        fill="#7a5d2f">LIFE PATH ${N} · ${escapeXml(planet.sanskrit.toUpperCase())} · ${escapeXml(planet.english.toUpperCase())}</text>
 
   <line x1="529" y1="0" x2="529" y2="1048"
         stroke="url(#goldLine)" stroke-width="1" opacity="0.55"/>

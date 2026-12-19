@@ -98,7 +98,7 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(svgPath, svg);
     await sharp(Buffer.from(svg), { density: 96 })
-      .resize(1024, 1024, { fit: "contain", background: "#26142a" })
+      .resize(1024, 1024, { fit: "contain", background: "#2c1618" })
       .webp({ quality: 90 })
       .toFile(webpPath);
   }

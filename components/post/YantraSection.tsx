@@ -61,7 +61,7 @@ export function YantraSection({ eyebrow, heading, yantra }: Props) {
           borderRadius: 22,
           border: "1px solid var(--border)",
           background: "#ffffff",
-          boxShadow: "0 22px 60px -32px rgba(52,29,56,0.30)",
+          boxShadow: "0 22px 60px -32px rgba(67, 35, 38, 0.30)",
           display: "grid",
         }}
         className="yantra-card"
@@ -86,7 +86,7 @@ export function YantraSection({ eyebrow, heading, yantra }: Props) {
               width: 220,
               height: 220,
               borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(138,106,47,0.18) 0%, transparent 65%)",
+              background: "radial-gradient(circle, rgba(122, 93, 47, 0.18) 0%, transparent 65%)",
             }}
           />
           <div
@@ -95,7 +95,7 @@ export function YantraSection({ eyebrow, heading, yantra }: Props) {
               zIndex: 1,
               padding: 16,
               borderRadius: 16,
-              border: "1px solid rgba(138,106,47,0.30)",
+              border: "1px solid rgba(122, 93, 47, 0.30)",
               background: "rgba(255,255,255,0.04)",
             }}
           >

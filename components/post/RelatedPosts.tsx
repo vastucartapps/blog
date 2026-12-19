@@ -29,32 +29,32 @@ const iconMap: Record<
 > = {
   sun: {
     name: "sun",
-    color: "#c4a16a",
-    bg: "radial-gradient(circle at 30% 40%, rgba(138,106,47,0.45) 0%, rgba(138,106,47,0.05) 60%, transparent 80%)",
+    color: "#b08d57",
+    bg: "radial-gradient(circle at 30% 40%, rgba(122, 93, 47, 0.45) 0%, rgba(122, 93, 47, 0.05) 60%, transparent 80%)",
     accent: "var(--saffron)",
   },
   moon: {
     name: "moon",
-    color: "#c9a6cf",
-    bg: "radial-gradient(circle at 30% 40%, rgba(138,90,146,0.40) 0%, rgba(138,90,146,0.04) 60%, transparent 80%)",
+    color: "#dcc2bf",
+    bg: "radial-gradient(circle at 30% 40%, rgba(154, 110, 105, 0.40) 0%, rgba(154, 110, 105, 0.04) 60%, transparent 80%)",
     accent: "var(--teal)",
   },
   rose: {
     name: "mars",
     color: "#d4a0a8",
-    bg: "radial-gradient(circle at 30% 40%, rgba(183,110,121,0.40) 0%, rgba(183,110,121,0.04) 60%, transparent 80%)",
+    bg: "radial-gradient(circle at 30% 40%, rgba(183, 110, 121, 0.40) 0%, rgba(183, 110, 121, 0.04) 60%, transparent 80%)",
     accent: "var(--rose)",
   },
   teal: {
     name: "star",
-    color: "#c9a6cf",
-    bg: "radial-gradient(circle at 30% 40%, rgba(138,90,146,0.40) 0%, rgba(138,90,146,0.04) 60%, transparent 80%)",
+    color: "#dcc2bf",
+    bg: "radial-gradient(circle at 30% 40%, rgba(154, 110, 105, 0.40) 0%, rgba(154, 110, 105, 0.04) 60%, transparent 80%)",
     accent: "var(--teal)",
   },
   generic: {
     name: "diamond-gem",
-    color: "#d8bd8a",
-    bg: "radial-gradient(circle at 30% 40%, rgba(196,161,106,0.40) 0%, rgba(196,161,106,0.04) 60%, transparent 80%)",
+    color: "#d7bd91",
+    bg: "radial-gradient(circle at 30% 40%, rgba(176, 141, 87, 0.40) 0%, rgba(176, 141, 87, 0.04) 60%, transparent 80%)",
     accent: "var(--gold)",
   },
 };
@@ -122,7 +122,7 @@ export function RelatedPosts({ eyebrow, heading, posts }: Props) {
                   border: "1px solid var(--border)",
                   background: "#ffffff",
                   textDecoration: "none",
-                  boxShadow: "0 18px 44px -24px rgba(52,29,56,0.25)",
+                  boxShadow: "0 18px 44px -24px rgba(67, 35, 38, 0.25)",
                   transition: "transform .2s ease, border-color .2s ease, box-shadow .2s ease",
                 }}
               >

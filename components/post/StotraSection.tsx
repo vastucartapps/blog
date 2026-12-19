@@ -60,7 +60,7 @@ export function StotraSection({ eyebrow, heading, stotra }: Props) {
         style={{
           borderRadius: 22,
           padding: "2.5rem 2.5rem",
-          boxShadow: "0 28px 70px -32px rgba(52,29,56,0.40)",
+          boxShadow: "0 28px 70px -32px rgba(67, 35, 38, 0.40)",
         }}
       >
         <span
@@ -72,7 +72,7 @@ export function StotraSection({ eyebrow, heading, stotra }: Props) {
             width: 360,
             height: 360,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(138,106,47,0.18) 0%, transparent 65%)",
+            background: "radial-gradient(circle, rgba(122, 93, 47, 0.18) 0%, transparent 65%)",
           }}
         />
         <div style={{ position: "relative", zIndex: 1 }}>
@@ -143,8 +143,8 @@ export function StotraSection({ eyebrow, heading, stotra }: Props) {
               gap: 10,
               padding: "13px 24px",
               borderRadius: 12,
-              background: "linear-gradient(180deg, #8a6a2f 0%, #7d5f26 100%)",
-              border: "1px solid rgba(138,106,47,0.40)",
+              background: "linear-gradient(180deg, #7a5d2f 0%, #7a5d2f 100%)",
+              border: "1px solid rgba(122, 93, 47, 0.40)",
               color: "#f6efe0",
               fontSize: 13.5,
               fontWeight: 700,
@@ -152,7 +152,7 @@ export function StotraSection({ eyebrow, heading, stotra }: Props) {
               textTransform: "uppercase",
               textDecoration: "none",
               boxShadow:
-                "0 16px 36px -14px rgba(138,106,47,0.55), inset 0 1px 0 rgba(255,255,255,0.20)",
+                "0 16px 36px -14px rgba(122, 93, 47, 0.55), inset 0 1px 0 rgba(255,255,255,0.20)",
               transition: "transform .15s ease, box-shadow .15s ease, background .2s ease",
             }}
           >

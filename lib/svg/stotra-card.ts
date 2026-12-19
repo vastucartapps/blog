@@ -235,7 +235,7 @@ export function buildStotraCardSvg(data: StotraCardData): string {
   // Inline SVG planet symbol — replaces the Unicode glyph that
   // librsvg was substituting with a Devanagari fallback character.
   const crestPlanetGlyph = renderPlanetSymbol(planetKey as PlanetSymbolKey, {
-    color: "#c4a16a",
+    color: "#b08d57",
     strokeWidth: 2.4,
     transform: "scale(0.5)",
   });
@@ -247,18 +247,18 @@ export function buildStotraCardSvg(data: StotraCardData): string {
       <stop offset="1" stop-color="#efe2c6"/>
     </linearGradient>
     <radialGradient id="bgA" cx="0.5" cy="0.4" r="0.85">
-      <stop offset="0" stop-color="#421e44"/>
-      <stop offset="1" stop-color="#341d38"/>
+      <stop offset="0" stop-color="#52292e"/>
+      <stop offset="1" stop-color="#432326"/>
     </radialGradient>
     <pattern id="dotsA" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="0.7" fill="#c4a16a" opacity="0.18"/>
+      <circle cx="11" cy="11" r="0.7" fill="#b08d57" opacity="0.18"/>
     </pattern>
   </defs>
 
   <rect width="1060" height="1048" fill="url(#bgA)"/>
   <rect width="1060" height="1048" fill="url(#dotsA)"/>
 
-  <g stroke="#c4a16a" stroke-width="1" fill="none" opacity="0.55">
+  <g stroke="#b08d57" stroke-width="1" fill="none" opacity="0.55">
     <path d="M 38,38 L 38,90 M 38,38 L 90,38"/>
     <path d="M 38,72 Q 60,72 72,38"/>
     <path d="M 1022,38 L 1022,90 M 1022,38 L 970,38"/>
@@ -270,61 +270,61 @@ export function buildStotraCardSvg(data: StotraCardData): string {
   </g>
 
   <rect x="80" y="100" width="900" height="848" rx="6" ry="6"
-        fill="url(#cardA)" stroke="#c4a16a" stroke-width="2"/>
+        fill="url(#cardA)" stroke="#b08d57" stroke-width="2"/>
   <rect x="94" y="114" width="872" height="820" rx="3" ry="3"
-        fill="none" stroke="#c4a16a" stroke-width="0.7" opacity="0.7"/>
+        fill="none" stroke="#b08d57" stroke-width="0.7" opacity="0.7"/>
 
   <g transform="translate(530,205)">
-    <line x1="-160" y1="0" x2="-30" y2="0" stroke="#c4a16a" stroke-width="0.9"/>
-    <line x1="30"   y1="0" x2="160" y2="0" stroke="#c4a16a" stroke-width="0.9"/>
-    <circle r="22" fill="none" stroke="#c4a16a" stroke-width="1.1"/>
-    <circle r="14" fill="#341d38"/>
+    <line x1="-160" y1="0" x2="-30" y2="0" stroke="#b08d57" stroke-width="0.9"/>
+    <line x1="30"   y1="0" x2="160" y2="0" stroke="#b08d57" stroke-width="0.9"/>
+    <circle r="22" fill="none" stroke="#b08d57" stroke-width="1.1"/>
+    <circle r="14" fill="#432326"/>
     ${crestPlanetGlyph}
-    <g fill="#c4a16a" opacity="0.85">
+    <g fill="#b08d57" opacity="0.85">
       <polygon points="-30,0 -25,-4 -20,0 -25,4"/>
       <polygon points="30,0 25,-4 20,0 25,4"/>
     </g>
   </g>
 
   <text x="530" y="265" text-anchor="middle" font-family="serif"
-        letter-spacing="7" font-size="17" fill="#c4a16a" font-weight="500">${escapeXml(v.eyebrow)}</text>
+        letter-spacing="7" font-size="17" fill="#b08d57" font-weight="500">${escapeXml(v.eyebrow)}</text>
   <text x="530" y="292" text-anchor="middle" font-family="serif"
         font-style="italic" font-size="15" fill="#a8884f" letter-spacing="2">${escapeXml(v.subtitle)}</text>
 
-  <g font-family="FreeSerif, serif" fill="#341d38" text-anchor="middle">
+  <g font-family="FreeSerif, serif" fill="#432326" text-anchor="middle">
     <text x="530" y="395" font-size="38">${escapeXml(v.devanagari[0])}</text>
     <text x="530" y="455" font-size="38">${escapeXml(v.devanagari[1])}</text>
   </g>
 
   <g transform="translate(530,510)">
-    <line x1="-200" y1="0" x2="-18" y2="0" stroke="#c4a16a" stroke-width="0.8"/>
-    <line x1="18" y1="0" x2="200" y2="0" stroke="#c4a16a" stroke-width="0.8"/>
-    <polygon points="-12,0 0,-7 12,0 0,7" fill="none" stroke="#c4a16a" stroke-width="0.9"/>
-    <circle r="2" fill="#c4a16a"/>
+    <line x1="-200" y1="0" x2="-18" y2="0" stroke="#b08d57" stroke-width="0.8"/>
+    <line x1="18" y1="0" x2="200" y2="0" stroke="#b08d57" stroke-width="0.8"/>
+    <polygon points="-12,0 0,-7 12,0 0,7" fill="none" stroke="#b08d57" stroke-width="0.9"/>
+    <circle r="2" fill="#b08d57"/>
   </g>
 
-  <g font-family="serif" font-style="italic" fill="#7d5f26" text-anchor="middle">
+  <g font-family="serif" font-style="italic" fill="#7a5d2f" text-anchor="middle">
     <text x="530" y="572" font-size="25">${escapeXml(v.iast[0])}</text>
     <text x="530" y="610" font-size="25">${escapeXml(v.iast[1])}</text>
   </g>
 
   <g transform="translate(530,665)">
-    <line x1="-160" y1="0" x2="-8" y2="0" stroke="#c4a16a" stroke-width="0.6"/>
-    <line x1="8" y1="0" x2="160" y2="0" stroke="#c4a16a" stroke-width="0.6"/>
-    <circle r="2.2" fill="#c4a16a"/>
+    <line x1="-160" y1="0" x2="-8" y2="0" stroke="#b08d57" stroke-width="0.6"/>
+    <line x1="8" y1="0" x2="160" y2="0" stroke="#b08d57" stroke-width="0.6"/>
+    <circle r="2.2" fill="#b08d57"/>
   </g>
 
-  <g font-family="serif" fill="#341d38" text-anchor="middle">
+  <g font-family="serif" fill="#432326" text-anchor="middle">
     <text x="530" y="722" font-size="22">${escapeXml(v.english[0])}</text>
     <text x="530" y="757" font-size="22">${escapeXml(v.english[1])}</text>
     <text x="530" y="792" font-size="22">${escapeXml(v.english[2])}</text>
   </g>
 
   <g transform="translate(530,860)">
-    <line x1="-90" y1="0" x2="-22" y2="0" stroke="#c4a16a" stroke-width="0.9"/>
-    <line x1="22" y1="0" x2="90" y2="0" stroke="#c4a16a" stroke-width="0.9"/>
-    <circle r="9" fill="none" stroke="#c4a16a" stroke-width="0.9"/>
-    <circle r="2.5" fill="#c4a16a"/>
+    <line x1="-90" y1="0" x2="-22" y2="0" stroke="#b08d57" stroke-width="0.9"/>
+    <line x1="22" y1="0" x2="90" y2="0" stroke="#b08d57" stroke-width="0.9"/>
+    <circle r="9" fill="none" stroke="#b08d57" stroke-width="0.9"/>
+    <circle r="2.5" fill="#b08d57"/>
   </g>
   <text x="530" y="905" text-anchor="middle" font-family="serif"
         font-style="italic" font-size="14" fill="#a8884f" letter-spacing="3">|| dhyāna ślokaḥ ||</text>

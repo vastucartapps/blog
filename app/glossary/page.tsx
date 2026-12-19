@@ -99,8 +99,8 @@ export default function GlossaryPage() {
                 fontWeight: 700,
                 padding: "5px 14px",
                 borderRadius: 20,
-                background: "rgba(107,58,115,0.18)",
-                border: "1px solid rgba(107,58,115,0.30)",
+                background: "rgba(133, 83, 74, 0.18)",
+                border: "1px solid rgba(133, 83, 74, 0.30)",
                 color: "var(--teal-light)",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
@@ -146,7 +146,7 @@ export default function GlossaryPage() {
                   borderRadius: 12,
                   border: "1px solid var(--border)",
                   background: "#ffffff",
-                  boxShadow: "0 12px 28px -22px rgba(52,29,56,0.15)",
+                  boxShadow: "0 12px 28px -22px rgba(67, 35, 38, 0.15)",
                   scrollMarginTop: 90,
                 }}
               >

@@ -38,7 +38,7 @@ export function ImageFigure({
         overflow: "hidden",
         border: "1px solid var(--border)",
         background: "var(--cream-2)",
-        boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
+        boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.25)",
       }}
     >
       <div
@@ -119,7 +119,7 @@ function Placeholder({
         justifyContent: "center",
         gap: 14,
         background:
-          "repeating-linear-gradient(45deg, rgba(52,29,56,0.04) 0 12px, transparent 12px 24px), linear-gradient(135deg, var(--cream-2) 0%, var(--cream-3) 100%)",
+          "repeating-linear-gradient(45deg, rgba(67, 35, 38, 0.04) 0 12px, transparent 12px 24px), linear-gradient(135deg, var(--cream-2) 0%, var(--cream-3) 100%)",
         textAlign: "center",
         padding: "1.5rem",
       }}

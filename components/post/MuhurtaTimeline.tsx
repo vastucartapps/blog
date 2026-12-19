@@ -43,7 +43,7 @@ export async function MuhurtaTimeline({
           borderRadius: 18,
           border: "1px solid var(--border)",
           background: "#ffffff",
-          boxShadow: "0 18px 50px -28px rgba(52,29,56,0.25)",
+          boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.25)",
         }}
       >
         {/* Festival summary row */}
@@ -132,7 +132,7 @@ export async function MuhurtaTimeline({
                   overflow: "hidden",
                   whiteSpace: "nowrap",
                   textOverflow: "ellipsis",
-                  boxShadow: "0 6px 16px -8px rgba(52,29,56,0.45)",
+                  boxShadow: "0 6px 16px -8px rgba(67, 35, 38, 0.45)",
                 }}
               >
                 {w.name}

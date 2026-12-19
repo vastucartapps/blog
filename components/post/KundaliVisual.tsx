@@ -156,7 +156,7 @@ export function KundaliVisual({
           gap: 28,
           padding: "1.75rem",
           borderRadius: 22,
-          boxShadow: "0 28px 72px -32px rgba(52,29,56,0.40)",
+          boxShadow: "0 28px 72px -32px rgba(67, 35, 38, 0.40)",
           maxWidth: "100%",
         }}
       >
@@ -169,7 +169,7 @@ export function KundaliVisual({
             width: 360,
             height: 360,
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(138,106,47,0.14) 0%, transparent 65%)",
+            background: "radial-gradient(circle, rgba(122, 93, 47, 0.14) 0%, transparent 65%)",
           }}
         />
         <div style={{ position: "relative", zIndex: 1, display: "flex", justifyContent: "center" }}>
@@ -187,7 +187,7 @@ export function KundaliVisual({
               width="300"
               height="300"
               fill="rgba(255,255,255,0.02)"
-              stroke="rgba(138,106,47,0.55)"
+              stroke="rgba(122, 93, 47, 0.55)"
               strokeWidth="2"
               rx="4"
             />
@@ -195,17 +195,17 @@ export function KundaliVisual({
             <line x1="10" y1="10" x2="310" y2="310" stroke="rgba(255,255,255,0.30)" strokeWidth="1.4" />
             <line x1="310" y1="10" x2="10" y2="310" stroke="rgba(255,255,255,0.30)" strokeWidth="1.4" />
             {/* Inner diamond connecting midpoints of the outer square */}
-            <line x1="160" y1="10" x2="310" y2="160" stroke="rgba(138,106,47,0.55)" strokeWidth="1.6" />
-            <line x1="310" y1="160" x2="160" y2="310" stroke="rgba(138,106,47,0.55)" strokeWidth="1.6" />
-            <line x1="160" y1="310" x2="10" y2="160" stroke="rgba(138,106,47,0.55)" strokeWidth="1.6" />
-            <line x1="10" y1="160" x2="160" y2="10" stroke="rgba(138,106,47,0.55)" strokeWidth="1.6" />
+            <line x1="160" y1="10" x2="310" y2="160" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
+            <line x1="310" y1="160" x2="160" y2="310" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
+            <line x1="160" y1="310" x2="10" y2="160" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
+            <line x1="10" y1="160" x2="160" y2="10" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
 
             {/* Highlight ONLY the active house cell (not the whole quadrant) */}
             {HOUSE_POLYGONS[house] ? (
               <polygon
                 points={HOUSE_POLYGONS[house]}
-                fill="rgba(138,106,47,0.22)"
-                stroke="rgba(138,106,47,0.55)"
+                fill="rgba(122, 93, 47, 0.22)"
+                stroke="rgba(122, 93, 47, 0.55)"
                 strokeWidth="1.4"
               />
             ) : null}
@@ -222,7 +222,7 @@ export function KundaliVisual({
                     fontSize="11"
                     fontFamily="Inter, sans-serif"
                     fontWeight={isActive ? 700 : 500}
-                    fill={isActive ? "rgba(196,161,106,0.90)" : "rgba(255,255,255,0.45)"}
+                    fill={isActive ? "rgba(176, 141, 87, 0.90)" : "rgba(255,255,255,0.45)"}
                     letterSpacing="0.04em"
                   >
                     {c.num}
@@ -233,13 +233,13 @@ export function KundaliVisual({
                         cx={c.content.x}
                         cy={c.content.y}
                         r="13"
-                        fill="rgba(138,106,47,0.30)"
+                        fill="rgba(122, 93, 47, 0.30)"
                       />
                       <circle
                         cx={c.content.x}
                         cy={c.content.y}
                         r="8"
-                        fill="#c4a16a"
+                        fill="#b08d57"
                       />
                       <circle
                         cx={c.content.x}
@@ -255,7 +255,7 @@ export function KundaliVisual({
                         fontSize="9"
                         fontFamily="Inter, sans-serif"
                         fontWeight="600"
-                        fill="rgba(216,189,138,0.90)"
+                        fill="rgba(215, 189, 145, 0.90)"
                         letterSpacing="0.04em"
                       >
                         {planet}

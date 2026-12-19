@@ -31,7 +31,7 @@ export function SubcategoryChips({ categorySlug, subs, active, counts }: Props) 
               fontWeight: 600,
               textDecoration: "none",
               transition: "border-color .2s, color .2s, background .2s",
-              boxShadow: isActive ? "0 8px 20px -14px rgba(52,29,56,0.40)" : "none",
+              boxShadow: isActive ? "0 8px 20px -14px rgba(67, 35, 38, 0.40)" : "none",
             }}
             className="sub-chip"
           >

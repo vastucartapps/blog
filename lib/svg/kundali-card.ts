@@ -15,12 +15,12 @@
 import { renderPlanetSymbol, type PlanetSymbolKey } from "./planet-symbols";
 
 // ── Brand palette (matches hero-card.ts conventions) ───────────────
-const BG_DARK = "#341d38";
-const BG_DARK_2 = "#26142a";
-const BG_DARK_TOP = "#4a2a4f";
-const SAFFRON = "#8a6a2f";
-const SAFFRON_LIGHT = "#c4a16a";
-const GOLD = "#d8bd8a";
+const BG_DARK = "#432326";
+const BG_DARK_2 = "#2c1618";
+const BG_DARK_TOP = "#65363a";
+const SAFFRON = "#7a5d2f";
+const SAFFRON_LIGHT = "#b08d57";
+const GOLD = "#d7bd91";
 const CREAM = "#efe2c6";
 
 // ── KundaliVisual geometry (320×320 viewBox), copied verbatim ──────
@@ -121,21 +121,21 @@ interface PlanetMeta {
 }
 
 const PLANETS: Record<string, PlanetMeta> = {
-  surya: { english: "Sun", key: "surya", accent: "#c4a16a" },
-  sun: { english: "Sun", key: "surya", accent: "#c4a16a" },
+  surya: { english: "Sun", key: "surya", accent: "#b08d57" },
+  sun: { english: "Sun", key: "surya", accent: "#b08d57" },
   chandra: { english: "Moon", key: "chandra", accent: "#e8e5d4" },
   moon: { english: "Moon", key: "chandra", accent: "#e8e5d4" },
-  mangal: { english: "Mars", key: "mangal", accent: "#c4a16a" },
-  mars: { english: "Mars", key: "mangal", accent: "#c4a16a" },
-  budha: { english: "Mercury", key: "budha", accent: "#be84c0" },
-  mercury: { english: "Mercury", key: "budha", accent: "#be84c0" },
-  guru: { english: "Jupiter", key: "guru", accent: "#c4a16a" },
-  jupiter: { english: "Jupiter", key: "guru", accent: "#c4a16a" },
-  shukra: { english: "Venus", key: "shukra", accent: "#f2c8d8" },
-  venus: { english: "Venus", key: "shukra", accent: "#f2c8d8" },
+  mangal: { english: "Mars", key: "mangal", accent: "#b08d57" },
+  mars: { english: "Mars", key: "mangal", accent: "#b08d57" },
+  budha: { english: "Mercury", key: "budha", accent: "#cfa8a0" },
+  mercury: { english: "Mercury", key: "budha", accent: "#cfa8a0" },
+  guru: { english: "Jupiter", key: "guru", accent: "#b08d57" },
+  jupiter: { english: "Jupiter", key: "guru", accent: "#b08d57" },
+  shukra: { english: "Venus", key: "shukra", accent: "#efe0de" },
+  venus: { english: "Venus", key: "shukra", accent: "#efe0de" },
   shani: { english: "Saturn", key: "shani", accent: "#9da8ac" },
   saturn: { english: "Saturn", key: "shani", accent: "#9da8ac" },
-  rahu: { english: "Rahu", key: "rahu", accent: "#b879ba" },
+  rahu: { english: "Rahu", key: "rahu", accent: "#cfa8a0" },
   ketu: { english: "Ketu", key: "ketu", accent: "#c5a88a" },
 };
 
@@ -222,7 +222,7 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
 
     // House number (small, faint) + rashi sign number beneath it.
     const houseNum = `    <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="${isActive ? 700 : 500}" fill="${isActive ? SAFFRON_LIGHT : "rgba(255,255,255,0.42)"}" letter-spacing="0.04em">${c.num}</text>`;
-    const rashi = `    <text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${isActive ? GOLD : "rgba(216,189,138,0.55)"}" font-style="italic">${signN}</text>`;
+    const rashi = `    <text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${isActive ? GOLD : "rgba(215, 189, 145, 0.55)"}" font-style="italic">${signN}</text>`;
 
     if (!isActive) {
       return `  <g>\n${houseNum}\n${rashi}\n  </g>`;
@@ -257,8 +257,8 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
       <stop offset="100%" stop-color="${BG_DARK_2}"/>
     </linearGradient>
     <radialGradient id="kglow" cx="78%" cy="14%" r="48%">
-      <stop offset="0%" stop-color="rgba(138,106,47,0.16)"/>
-      <stop offset="100%" stop-color="rgba(138,106,47,0)"/>
+      <stop offset="0%" stop-color="rgba(122, 93, 47, 0.16)"/>
+      <stop offset="100%" stop-color="rgba(122, 93, 47, 0)"/>
     </radialGradient>
   </defs>
 
@@ -287,7 +287,7 @@ ${lines}
 ${houseGroups}
 
   <!-- chart caption -->
-  <text x="${CARD / 2}" y="${(CHART_OY + CHART_PX + 36).toFixed(0)}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(216,189,138,0.85)" font-style="italic" letter-spacing="1.5">${escapeXml(caption)}</text>
+  <text x="${CARD / 2}" y="${(CHART_OY + CHART_PX + 36).toFixed(0)}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(215, 189, 145, 0.85)" font-style="italic" letter-spacing="1.5">${escapeXml(caption)}</text>
 </svg>
 `;
 }

@@ -9,19 +9,19 @@ Before you write or edit a component, re-read this file.
 - Body text:    `text-on-dark-body`     = `rgba(255,255,255,0.75)`
 - Captions:     `text-on-dark-muted`    = `rgba(255,255,255,0.50)`
 - Eyebrow/meta: `text-on-dark-faint`    = `rgba(255,255,255,0.35)`
-- Accent text:  `text-saffron-light`    = `#f5a623`
+- Accent text:  `text-saffron-light`    = `#b08d57 (champagne gold; on the darkest surfaces only, use #d7bd91 on others)`
 
 **Never** use `text-dark`, `text-dark-2`, `text-teal`, `text-text-primary` or
 `text-text-mid` as the text colour on a dark background.
 
 ## On light backgrounds (`cream`, `cream-2`, `cream-3`, `white`, tone pales)
 
-- Headings:     `text-ink`        = `#012d33`
-- Body text:    `text-ink-body`   = `#2d5a63`
-- Captions:     `text-ink-muted`  = `#4a7c87`
+- Headings:     `text-ink`        = `#2c1618`
+- Body text:    `text-ink-body`   = `#4f433d`
+- Captions:     `text-ink-muted`  = `#5f5249`
 - Eyebrow/meta: `text-ink-muted`  or a brand accent
-- Accent text:  `text-saffron`    = `#e8840a`
-- Teal accent:  `text-teal`       = `#338a95`
+- Accent text:  `text-saffron`    = `#664d27`
+- Teal accent:  `text-teal`       = `#7a4a42`
 
 **Never** use rgba-white text on a light background. **Never** use any
 `text-on-dark-*` token on a light background.

@@ -64,7 +64,7 @@ function FeaturedPostCard({
         border: "1px solid var(--border)",
         background: "#ffffff",
         textDecoration: "none",
-        boxShadow: "0 24px 60px -28px rgba(52,29,56,0.30)",
+        boxShadow: "0 24px 60px -28px rgba(67, 35, 38, 0.30)",
       }}
       className="featured-card split-card group"
       data-media="ratio"
@@ -102,7 +102,7 @@ function FeaturedPostCard({
                 height: 260,
                 borderRadius: "50%",
                 background:
-                  "radial-gradient(circle, rgba(138,106,47,0.18) 0%, transparent 65%)",
+                  "radial-gradient(circle, rgba(122, 93, 47, 0.18) 0%, transparent 65%)",
               }}
             />
             <div
@@ -120,7 +120,7 @@ function FeaturedPostCard({
                   width: 168,
                   height: 168,
                   borderRadius: "50%",
-                  border: "1px solid rgba(138,106,47,0.35)",
+                  border: "1px solid rgba(122, 93, 47, 0.35)",
                   background: "rgba(255,255,255,0.04)",
                   display: "flex",
                   alignItems: "center",

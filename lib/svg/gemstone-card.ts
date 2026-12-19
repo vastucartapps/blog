@@ -17,12 +17,12 @@ import path from "node:path";
 import sharp from "sharp";
 
 // ── Brand palette (matches kundali-card.ts / hero-card.ts) ─────────
-const BG_DARK = "#341d38";
-const BG_DARK_2 = "#26142a";
-const BG_DARK_TOP = "#4a2a4f";
-const SAFFRON = "#8a6a2f";
-const SAFFRON_LIGHT = "#c4a16a";
-const GOLD = "#d8bd8a";
+const BG_DARK = "#432326";
+const BG_DARK_2 = "#2c1618";
+const BG_DARK_TOP = "#65363a";
+const SAFFRON = "#7a5d2f";
+const SAFFRON_LIGHT = "#b08d57";
+const GOLD = "#d7bd91";
 const CREAM = "#efe2c6";
 
 // ── Card layout ────────────────────────────────────────────────────
@@ -101,13 +101,13 @@ export async function buildGemstoneCardSvg(
       <stop offset="100%" stop-color="${BG_DARK_2}"/>
     </linearGradient>
     <radialGradient id="gglow" cx="78%" cy="14%" r="52%">
-      <stop offset="0%" stop-color="rgba(138,106,47,0.16)"/>
-      <stop offset="100%" stop-color="rgba(138,106,47,0)"/>
+      <stop offset="0%" stop-color="rgba(122, 93, 47, 0.16)"/>
+      <stop offset="100%" stop-color="rgba(122, 93, 47, 0)"/>
     </radialGradient>
     <radialGradient id="gemglow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="rgba(196,161,106,0.28)"/>
-      <stop offset="70%" stop-color="rgba(196,161,106,0.08)"/>
-      <stop offset="100%" stop-color="rgba(196,161,106,0)"/>
+      <stop offset="0%" stop-color="rgba(176, 141, 87, 0.28)"/>
+      <stop offset="70%" stop-color="rgba(176, 141, 87, 0.08)"/>
+      <stop offset="100%" stop-color="rgba(176, 141, 87, 0)"/>
     </radialGradient>
     <clipPath id="gemclip">
       <circle cx="${GEM_CX}" cy="${GEM_CY}" r="${GEM_R}"/>
@@ -147,7 +147,7 @@ ${subtitleEl}
   <circle cx="${GEM_CX}" cy="${GEM_CY}" r="${GEM_R}" fill="none" stroke="${SAFFRON}" stroke-opacity="0.45" stroke-width="2"/>
 
   <!-- caption -->
-  <text x="${CARD_W / 2}" y="${CARD_H - 30}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(216,189,138,0.85)" font-style="italic" letter-spacing="1">${escapeXml(caption)}</text>
+  <text x="${CARD_W / 2}" y="${CARD_H - 30}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(215, 189, 145, 0.85)" font-style="italic" letter-spacing="1">${escapeXml(caption)}</text>
 </svg>
 `;
 }

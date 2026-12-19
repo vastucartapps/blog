@@ -322,7 +322,7 @@ async function processPost(jsonPath: string) {
   if (!dryRun) {
     fs.writeFileSync(stotraSvgPath, stotraSvg);
     await sharp(Buffer.from(stotraSvg), { density: 144 })
-      .resize(1060, 1048, { fit: "contain", background: "#341d38" })
+      .resize(1060, 1048, { fit: "contain", background: "#432326" })
       .webp({ quality: 90 })
       .toFile(stotraWebpPath);
   }
@@ -393,25 +393,25 @@ function buildGemstoneVelvetSvg(opts: {
      role="img" aria-label="${escape(opts.gemstoneName)} on a dark velvet background">
   <defs>
     <radialGradient id="velvet" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#321733"/>
-      <stop offset="65%" stop-color="#180c18"/>
+      <stop offset="0%" stop-color="#432326"/>
+      <stop offset="65%" stop-color="#201817"/>
       <stop offset="100%" stop-color="#000"/>
     </radialGradient>
     <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7d5f26" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#c4a16a" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#7d5f26" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#7a5d2f" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#b08d57" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7a5d2f" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="1024" height="768" fill="url(#velvet)"/>
-  <circle cx="512" cy="384" r="240" fill="#391a3a" opacity="0.5"/>
+  <circle cx="512" cy="384" r="240" fill="#432326" opacity="0.5"/>
   <text x="512" y="700" text-anchor="middle"
         font-family="Georgia, serif" font-size="32"
         fill="#f6efe0" font-style="italic">${escape(opts.gemstoneName)}</text>
   <line x1="320" y1="724" x2="704" y2="724" stroke="url(#goldStroke)" stroke-width="1.4"/>
   <text x="512" y="746" text-anchor="middle"
         font-family="Georgia, serif" font-size="13"
-        fill="#c4a16a" letter-spacing="2.6">JYOTISH RATNA · VASTUCART EDITORIAL</text>
+        fill="#b08d57" letter-spacing="2.6">JYOTISH RATNA · VASTUCART EDITORIAL</text>
 </svg>
 `;
 }

@@ -129,7 +129,7 @@ export default async function CategoryPage({
                 letterSpacing: "0.06em",
                 textDecoration: "none",
                 textTransform: "uppercase",
-                boxShadow: "0 14px 28px -18px rgba(138,106,47,0.6)",
+                boxShadow: "0 14px 28px -18px rgba(122, 93, 47, 0.6)",
               }}
             >
               Read the {cat.label.toLowerCase()} complete guide

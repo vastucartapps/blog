@@ -47,9 +47,9 @@ export function NavStrip({ pillars, bridges }: Props) {
         borderRadius: 18,
         border: "1px solid var(--border)",
         background:
-          "linear-gradient(135deg, var(--cream-1, #f6efe0) 0%, var(--cream-2, #d8bd8a) 100%)",
+          "linear-gradient(135deg, var(--cream-1, #f6efe0) 0%, var(--cream-2, #d7bd91) 100%)",
         padding: "1.4rem 1.6rem 1.6rem",
-        boxShadow: "0 16px 40px -28px rgba(52,29,56,0.20)",
+        boxShadow: "0 16px 40px -28px rgba(67, 35, 38, 0.20)",
       }}
       aria-label="Pillar and cross-category navigation"
     >
@@ -105,8 +105,8 @@ export function NavStrip({ pillars, bridges }: Props) {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "var(--cream-2, #d8bd8a)",
-                  color: "var(--saffron, #c4a16a)",
+                  background: "var(--cream-2, #d7bd91)",
+                  color: "var(--saffron, #b08d57)",
                   flexShrink: 0,
                 }}
               >
@@ -155,7 +155,7 @@ export function NavStrip({ pillars, bridges }: Props) {
               fontWeight: 700,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "var(--saffron, #c4a16a)",
+              color: "var(--saffron, #b08d57)",
             }}
           >
             Cross-tradition bridges
@@ -163,7 +163,7 @@ export function NavStrip({ pillars, bridges }: Props) {
               style={{
                 height: 1.5,
                 width: 36,
-                background: "var(--saffron, #c4a16a)",
+                background: "var(--saffron, #b08d57)",
                 opacity: 0.4,
               }}
             />

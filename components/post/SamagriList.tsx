@@ -42,7 +42,7 @@ export function SamagriList({
           borderRadius: 18,
           background: "var(--cream-2)",
           border: "1px solid var(--border)",
-          boxShadow: "0 14px 36px -22px rgba(52,29,56,0.18)",
+          boxShadow: "0 14px 36px -22px rgba(67, 35, 38, 0.18)",
         }}
       >
         <div

@@ -32,7 +32,7 @@ export function ContraIndications({ eyebrow, heading, do_not_wear }: Props) {
           borderRadius: 18,
           background: "linear-gradient(180deg, #fdf3f4 0%, #f9dde0 100%)",
           border: "1px solid #f0b8bc",
-          boxShadow: "0 18px 50px -28px rgba(139,26,26,0.20)",
+          boxShadow: "0 18px 50px -28px rgba(139, 26, 26, 0.20)",
         }}
       >
         <div
