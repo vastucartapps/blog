@@ -124,7 +124,7 @@ export function EffectsGrid({
                 gap: 8,
                 padding: "5px 12px",
                 borderRadius: 999,
-                background: "rgba(255,255,255,0.7)",
+                background: "#faf6ee",
                 color: c.head,
                 fontSize: 10.5,
                 fontWeight: 700,
