@@ -170,7 +170,7 @@ export default async function SearchPage({
                           paddingRight: "1.4rem",
                           borderRadius: 12,
                           border: "1px solid var(--border)",
-                          background: "#ffffff",
+                          background: "var(--surface)",
                           textDecoration: "none",
                           color: "inherit",
                           overflow: "hidden",

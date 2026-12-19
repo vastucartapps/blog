@@ -120,7 +120,7 @@ export function RelatedPosts({ eyebrow, heading, posts }: Props) {
                   overflow: "hidden",
                   borderRadius: 18,
                   border: "1px solid var(--border)",
-                  background: "#ffffff",
+                  background: "var(--surface)",
                   textDecoration: "none",
                   boxShadow: "0 18px 44px -24px rgba(67, 35, 38, 0.25)",
                   transition: "transform .2s ease, border-color .2s ease, box-shadow .2s ease",

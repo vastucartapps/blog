@@ -245,7 +245,7 @@ export default async function CategoryPillarPage({
                         paddingRight: "1.1rem",
                         borderRadius: 10,
                         border: "1px solid var(--border)",
-                        background: "#ffffff",
+                        background: "var(--surface)",
                         textDecoration: "none",
                         color: "inherit",
                         overflow: "hidden",

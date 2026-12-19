@@ -14,6 +14,7 @@
   --color-teal-light:    var(--teal-light);
   --color-teal-pale:     var(--teal-pale);
   --color-cream:         var(--cream);
+  --color-surface:       var(--surface);
   --color-cream-2:       var(--cream-2);
   --color-cream-3:       var(--cream-3);
   --color-saffron:       var(--saffron);
@@ -50,6 +51,7 @@
   --teal-light:     #cfa8a0;
   --teal-pale:      #f1e4e1;
   --cream:          #f5f0e7;
+  --surface:        #faf6ee;
   --cream-2:        #f3eee3;
   --cream-3:        #ddd2c2;
   --saffron:        #664d27;

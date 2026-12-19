@@ -221,7 +221,7 @@ export default async function CategoryPage({
                       padding: "1rem 1.3rem",
                       borderRadius: 12,
                       border: "1px solid var(--border)",
-                      background: "#ffffff",
+                      background: "var(--surface)",
                     }}
                   >
                     <summary

@@ -33,7 +33,7 @@ export function AuthorCard({ author }: Props) {
         marginTop: "4rem",
         marginBottom: "4rem",
         borderRadius: 22,
-        background: "#ffffff",
+        background: "var(--surface)",
         border: "1px solid var(--border)",
         boxShadow: "0 22px 60px -32px rgba(67, 35, 38, 0.25)",
       }}

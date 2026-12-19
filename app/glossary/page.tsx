@@ -145,7 +145,7 @@ export default function GlossaryPage() {
                   padding: "1.3rem 1.5rem",
                   borderRadius: 12,
                   border: "1px solid var(--border)",
-                  background: "#ffffff",
+                  background: "var(--surface)",
                   boxShadow: "0 12px 28px -22px rgba(67, 35, 38, 0.15)",
                   scrollMarginTop: 90,
                 }}

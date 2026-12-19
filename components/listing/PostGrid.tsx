@@ -62,7 +62,7 @@ function FeaturedPostCard({
         overflow: "hidden",
         borderRadius: 18,
         border: "1px solid var(--border)",
-        background: "#ffffff",
+        background: "var(--surface)",
         textDecoration: "none",
         boxShadow: "0 24px 60px -28px rgba(67, 35, 38, 0.30)",
       }}

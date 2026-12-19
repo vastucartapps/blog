@@ -58,7 +58,7 @@ export function FAQSection({ eyebrow, heading, items }: Props) {
                 overflow: "hidden",
                 borderRadius: 16,
                 border: isOpen ? "1px solid var(--teal-light)" : "1px solid var(--border)",
-                background: "#ffffff",
+                background: "var(--surface)",
                 boxShadow: isOpen
                   ? "0 22px 56px -32px rgba(67, 35, 38, 0.35)"
                   : "0 12px 30px -22px rgba(67, 35, 38, 0.18)",

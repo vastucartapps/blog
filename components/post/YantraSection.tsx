@@ -60,7 +60,7 @@ export function YantraSection({ eyebrow, heading, yantra }: Props) {
           overflow: "hidden",
           borderRadius: 22,
           border: "1px solid var(--border)",
-          background: "#ffffff",
+          background: "var(--surface)",
           boxShadow: "0 22px 60px -32px rgba(67, 35, 38, 0.30)",
           display: "grid",
         }}

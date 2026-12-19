@@ -184,7 +184,7 @@ export default function AuthorsIndexPage() {
                     padding: "2rem",
                     borderRadius: 18,
                     border: "1px solid var(--border)",
-                    background: "#ffffff",
+                    background: "var(--surface)",
                     boxShadow: "0 18px 40px -24px rgba(67, 35, 38, 0.18)",
                     textDecoration: "none",
                     color: "inherit",

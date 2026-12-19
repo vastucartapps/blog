@@ -28,7 +28,7 @@ export function StatStrip({ cells, category }: Props) {
         overflow: "hidden",
         borderRadius: 16,
         border: "1px solid var(--border)",
-        background: "#ffffff",
+        background: "var(--surface)",
         boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.25)",
         maxWidth: "100%",
       }}
@@ -46,7 +46,7 @@ export function StatStrip({ cells, category }: Props) {
               textAlign: "center",
               borderRight: isLast ? "none" : "1px solid var(--border)",
               borderBottom: "1px solid var(--border)",
-              background: "#ffffff",
+              background: "var(--surface)",
               position: "relative",
               minWidth: 0,
             }}

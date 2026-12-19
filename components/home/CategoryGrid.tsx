@@ -90,7 +90,7 @@ export function CategoryGrid({ postCounts }: Props) {
                 overflow: "hidden",
                 borderRadius: 18,
                 border: "1px solid var(--border)",
-                background: "#ffffff",
+                background: "var(--surface)",
                 textDecoration: "none",
                 boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.18)",
                 transition:
@@ -130,7 +130,7 @@ export function CategoryGrid({ postCounts }: Props) {
                     width: 64,
                     height: 64,
                     borderRadius: 18,
-                    background: "#ffffff",
+                    background: "var(--surface)",
                     border: `1px solid ${accent.border}`,
                     display: "flex",
                     alignItems: "center",

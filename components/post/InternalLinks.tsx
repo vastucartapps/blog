@@ -87,7 +87,7 @@ export function InternalLinks({ eyebrow, heading, data }: Props) {
                   padding: "16px 18px",
                   borderRadius: 14,
                   border: "1px solid var(--border)",
-                  background: "#ffffff",
+                  background: "var(--surface)",
                   textDecoration: "none",
                   boxShadow: "0 12px 32px -22px rgba(67, 35, 38, 0.20)",
                   transition: "border-color .2s ease, transform .2s ease, box-shadow .2s ease",

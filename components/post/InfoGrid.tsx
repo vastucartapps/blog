@@ -71,7 +71,7 @@ export function InfoGrid({ eyebrow, heading, cards }: Props) {
               overflow: "hidden",
               borderRadius: 18,
               border: "1px solid var(--border)",
-              background: "#ffffff",
+              background: "var(--surface)",
               boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.25)",
             }}
           >

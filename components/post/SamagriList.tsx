@@ -60,7 +60,7 @@ export function SamagriList({
                 gap: 12,
                 padding: "12px 14px",
                 borderRadius: 12,
-                background: "#ffffff",
+                background: "var(--surface)",
                 border: "1px solid var(--border)",
                 opacity: it.optional ? 0.65 : 1,
               }}

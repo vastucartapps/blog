@@ -83,7 +83,7 @@ export function RudrakshaSection({ eyebrow, heading, introHtml, beads }: Props) 
               padding: "1.4rem 1.5rem",
               borderRadius: 16,
               border: "1px solid var(--border)",
-              background: "#ffffff",
+              background: "var(--surface)",
               boxShadow: "0 14px 36px -24px rgba(67, 35, 38, 0.20)",
               transition: "transform .2s ease, border-color .2s ease, box-shadow .2s ease",
             }}

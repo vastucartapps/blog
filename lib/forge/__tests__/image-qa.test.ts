@@ -11,7 +11,7 @@ const GOOD_BLOCK = {
 };
 const MISSING_BLOCK = {
   type: "image-figure",
-  filename: "guru-7th-house-pisces-lagna-north-indian-kundali.webp",
+  filename: "guru-7th-house-pisces-lagna-image-that-was-never-generated.webp",
   width: 1024,
   height: 1024,
   alt: "North Indian kundali chart highlighting Jupiter in the seventh house",
