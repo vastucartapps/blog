@@ -26,7 +26,7 @@ export type { Author };
 // ─────────────────────────────────────────────────────────────────
 
 function authorImageUrl(author: Author): string {
-  if (!author.avatar_url) return `${SITE_URL}/VastuCartLogo.png`;
+  if (!author.avatar_url) return `${SITE_URL}/VastuCartLogo-heritage.png`;
   return author.avatar_url.startsWith("http")
     ? author.avatar_url
     : `${SITE_URL}${author.avatar_url}`;

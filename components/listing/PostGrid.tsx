@@ -251,7 +251,7 @@ function FeaturedPostCard({
       </div>
       {/* Reference image to keep tree-shaking quiet for next/image when unused */}
       <Image
-        src="/VastuCartLFAV.png"
+        src="/VastuCartLFAV-heritage.png"
         alt=""
         width={1}
         height={1}

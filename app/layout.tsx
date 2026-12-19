@@ -74,7 +74,7 @@ export const metadata: Metadata = {
       "Practitioner-grade Vedic astrology and Jyotish from VastuCart. Planets, houses, nakshatras, gemstones, remedies, reviewed by senior Jyotishacharyas.",
     images: [
       {
-        url: "/VastuCartLogo.png",
+        url: "/VastuCartLogo-heritage.png",
         width: 1024,
         height: 1024,
         alt: "VastuCart, Vedic Astrology and Jyotish",
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     title: "VastuCart Blog — Vedic Astrology and Jyotish",
     description:
       "Practitioner-grade Vedic astrology, Jyotish, vastu, gemstones and remedies.",
-    images: ["/VastuCartLogo.png"],
+    images: ["/VastuCartLogo-heritage.png"],
   },
   icons: {
     icon: [

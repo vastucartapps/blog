@@ -113,7 +113,7 @@ function body(
       {isStore ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/VastuCartLogo.png"
+          src="/VastuCartLogo-heritage.png"
           alt=""
           aria-hidden
           width={18}

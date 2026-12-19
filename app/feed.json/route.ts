@@ -54,7 +54,7 @@ export async function GET() {
     home_page_url: `${SITE_URL}/`,
     feed_url: feedUrl,
     language: "en-IN",
-    icon: `${SITE_URL}/VastuCartLogo.png`,
+    icon: `${SITE_URL}/VastuCartLogo-heritage.png`,
     favicon: `${SITE_URL}/favicon.ico`,
     authors: [
       {

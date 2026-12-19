@@ -27,7 +27,7 @@ export function Header() {
           style={{ display: "inline-flex", alignItems: "center", gap: 10 }}
         >
           <Image
-            src="/VastuCartLogo.png"
+            src="/VastuCartLogo-heritage.png"
             alt="VastuCart"
             width={34}
             height={34}

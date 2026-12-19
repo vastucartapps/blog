@@ -37,7 +37,7 @@ export function Footer() {
           <div className="footer-brand">
             <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
               <Image
-                src="/VastuCartLogo.png"
+                src="/VastuCartLogo-heritage.png"
                 alt="VastuCart"
                 width={40}
                 height={40}

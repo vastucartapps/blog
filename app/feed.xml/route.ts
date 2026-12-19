@@ -73,7 +73,7 @@ export async function GET() {
     <lastBuildDate>${now}</lastBuildDate>
     <generator>VastuCart Blog feed engine</generator>
     <image>
-      <url>${SITE_URL}/VastuCartLogo.png</url>
+      <url>${SITE_URL}/VastuCartLogo-heritage.png</url>
       <title>${escapeXml(BRAND.blogName)}</title>
       <link>${SITE_URL}/</link>
     </image>

@@ -12,7 +12,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/utils";
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/VastuCartLogo.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/VastuCartLogo-heritage.png`;
 export const DEFAULT_OG_IMAGE_WIDTH = 1024;
 export const DEFAULT_OG_IMAGE_HEIGHT = 1024;
 export const DEFAULT_OG_IMAGE_ALT = "VastuCart, Vedic Astrology and Jyotish";

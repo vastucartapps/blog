@@ -27,7 +27,7 @@ export const AUTHORS: Record<string, Author> = {
     name: "VastuCart Editorial",
     title: "Editorial Desk, Blog by VastuCart",
     initials: "VE",
-    avatar_url: "/VastuCartLogo.png",
+    avatar_url: "/VastuCartLogo-heritage.png",
     avatar_gradient: "from-teal to-dark",
     bio:
       "The in-house editorial team at VastuCart. We research, write, and edit long-form articles on Vedic astrology, numerology, Vastu Shastra, tarot, stotras, festivals, puja vidhi, gemstones, and rudraksha. Every Jyotish article is reviewed by the VastuCart Jyotish Review Panel before publication.",

@@ -118,7 +118,7 @@ export function GemstoneSection({
                   }}
                 >
                   <Image
-                    src="/VastuCartLogo.png"
+                    src="/VastuCartLogo-heritage.png"
                     alt="VastuCart"
                     width={64}
                     height={64}
