@@ -153,6 +153,8 @@ export default async function CategoryPage({
             every article in topic order if a visitor wants the full
             index.
           */}
+          {/* The cards below are h3; this keeps the outline h1 > h2 > h3 without changing the look. */}
+          <h2 style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>Latest {cat.label} guides</h2>
           <PostGrid posts={posts.slice(0, 24)} categoryLabel={cat.label} />
           {posts.length > 24 ? (
             <div

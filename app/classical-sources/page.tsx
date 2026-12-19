@@ -283,8 +283,11 @@ export default function ClassicalSourcesPage() {
         <section className="wrap-article" style={{ paddingBlock: "clamp(2.25rem, 5vw, 4rem)" }}>
           {DOMAINS.map((domain) => (
             <div key={domain} style={{ marginBottom: "3.5rem" }}>
-              <p
+              <h2
                 style={{
+                  fontFamily: "inherit",
+                  lineHeight: "inherit",
+                  margin: 0,
                   fontSize: 10.5,
                   fontWeight: 700,
                   letterSpacing: "0.18em",
@@ -294,7 +297,7 @@ export default function ClassicalSourcesPage() {
                 }}
               >
                 {domain}
-              </p>
+              </h2>
               <div style={{ display: "grid", gap: 14 }}>
                 {SOURCES.filter((s) => s.domain === domain).map((s) => (
                   <article

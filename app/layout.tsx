@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: getValidMetadataBase(),
   title: {
     default:
-      "VastuCart Blog — Vedic Astrology, Jyotish, Vastu and Spiritual Wisdom",
+      "VastuCart Blog — Vedic Astrology, Jyotish, Vastu, Wisdom",
     template: "%s | VastuCart Blog",
   },
   description:
