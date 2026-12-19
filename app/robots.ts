@@ -51,11 +51,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
-    sitemap: [
-      `${SITE_URL}/sitemap-index.xml`,
-      `${SITE_URL}/sitemap.xml`,
-      `${SITE_URL}/sitemap-image.xml`,
-    ],
+    // One entry point: the index already lists the page and image sitemaps.
+    sitemap: [`${SITE_URL}/sitemap-index.xml`],
     host: SITE_URL,
   };
 }

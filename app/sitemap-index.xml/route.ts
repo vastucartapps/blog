@@ -10,12 +10,12 @@
 // it is no longer surfaced via the index.
 
 import { SITE_URL } from "@/lib/utils";
-import { buildNewsSitemap } from "@/lib/sitemap-builder";
+import { buildNewsSitemap, latestContentDate } from "@/lib/sitemap-builder";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const now = new Date().toISOString();
+  const now = latestContentDate().toISOString();
 
   // Only advertise the news sitemap when it has at least one entry.
   // Google's news sitemap validator rejects empty <urlset>s.

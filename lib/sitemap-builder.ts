@@ -14,8 +14,19 @@ import { SITE_URL } from "./utils";
 
 const NEWS_AGE_HOURS = 48;
 
+/** Date of the newest published post: the honest "last modified" for hubs and index pages. */
+export function latestContentDate(): Date {
+  let latest = 0;
+  for (const p of getPublishedPosts()) {
+    const t = new Date(p.updated_at || p.published_at).getTime();
+    if (Number.isFinite(t) && t > latest) latest = t;
+  }
+  return new Date(latest || 0);
+}
+
 export function buildSitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Hubs and index pages change when posts do, so they carry the newest post's date, not the build time.
+  const now = latestContentDate();
   const entries: MetadataRoute.Sitemap = [];
 
   // Homepage
