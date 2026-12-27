@@ -1,9 +1,12 @@
 // ─────────────────────────────────────────────────────────────────
 // VastuCart internal linking registry.
 //
-// Single source of truth for every internal URL the blog links to.
-// Components import these helpers, never hardcode paths. Slug
-// mismatches fail at compile time, not at runtime as 404s.
+// Single source of truth for the shape of every internal URL.
+// Components import these helpers, never hardcode paths.
+//
+// These helpers say where a page WOULD live. They do not know whether
+// it has been published. Before rendering a link, ask
+// lib/site-pages.ts (labelHref, withPage, pageExists).
 //
 // Cluster linking philosophy:
 //   1. Topical clusters — Mesh Lagna posts all link back to the
@@ -131,7 +134,10 @@ export function planetInHouseUrl(
   house: number,
   lagna: LagnaSlug
 ): string {
-  return `/jyotish/graha-in-bhava/${planet}-${ORDINAL[house]}-house-${LAGNA_LABELS[lagna].english.toLowerCase()}-lagna`;
+  // The Mesh (Aries) series was published under the English planet names,
+  // every other lagna under the Sanskrit ones. Both sets are live addresses.
+  const name = lagna === "mesh" ? PLANET_LABELS[planet].english.toLowerCase() : planet;
+  return `/jyotish/graha-in-bhava/${name}-${ORDINAL[house]}-house-${LAGNA_LABELS[lagna].english.toLowerCase()}-lagna`;
 }
 
 export function lagnaProfileUrl(lagna: LagnaSlug): string {
@@ -213,8 +219,8 @@ export function planetInHouseCluster(
 /**
  * Resolve a known taxonomy phrase ("Mesh Lagna", "Pratham Bhava", "Surya")
  * to its canonical internal URL. Returns null if not a recognised entity.
- * Used by inline tag/meta linking on the post hero so any reference to
- * a known entity automatically becomes a hyperlink.
+ * The page may not be published yet: use labelHref() or pageExists() from
+ * lib/site-pages.ts before turning the result into a link.
  */
 export function resolveEntityLink(label: string): string | null {
   const norm = label.trim().toLowerCase();

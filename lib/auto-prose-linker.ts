@@ -22,6 +22,7 @@ import {
   type PlanetSlug,
   type LagnaSlug,
 } from "./internal-links";
+import { pageExists } from "./site-pages";
 
 interface EntityRule {
   /** Display label exactly as it should appear in the rendered <a> text. */
@@ -142,6 +143,8 @@ export function autoLinkProseHtml(html: string): string {
   const used = new Set<string>();
   for (const rule of getRules()) {
     if (used.has(rule.href)) continue;
+    // The guide this name points at may not be written yet.
+    if (!pageExists(rule.href)) continue;
     const lower = out.toLowerCase();
     for (const needle of rule.needles) {
       const idx = lower.indexOf(needle);

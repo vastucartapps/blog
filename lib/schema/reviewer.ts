@@ -49,7 +49,8 @@ const REVIEWER_ORGS: Record<string, ReviewerOrg> = {
       "Muhurta",
       "Kundali analysis",
     ],
-    url: `${SITE_URL}/reviewers/vastucart-jyotish-review-panel`,
+    // The page that describes the panel. The panel has no page of its own.
+    url: `${SITE_URL}/editorial-standards`,
   },
 };
 

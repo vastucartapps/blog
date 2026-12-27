@@ -10,6 +10,7 @@ import type { MetadataRoute } from "next";
 import { CATEGORIES } from "./categories";
 import { AUTHORS } from "./authors";
 import { getPublishedPosts } from "./content";
+import { fileExists } from "./site-pages";
 import { SITE_URL } from "./utils";
 
 const NEWS_AGE_HOURS = 48;
@@ -180,6 +181,7 @@ export function buildImageSitemap(): {
     if (!manifest) continue;
     const pageUrl = `${SITE_URL}/${p.category}/${p.subcategory}/${p.slug}`;
     for (const img of manifest) {
+      if (!fileExists(`/posts/${p.slug}/${img.filename}`)) continue;
       out.push({
         page_url: pageUrl,
         image_url: `${SITE_URL}/posts/${p.slug}/${img.filename}`,

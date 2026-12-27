@@ -1,3 +1,4 @@
+import { fileExists } from "../site-pages";
 import { SITE_URL } from "../utils";
 import { BRAND, ORG_ID, ORG_REF, type SchemaEntity } from "./constants";
 
@@ -19,7 +20,8 @@ export function buildImageObjectSchemas(
   manifest: ImageManifestEntry[] | undefined
 ): SchemaEntity[] {
   if (!manifest || manifest.length === 0) return [];
-  return manifest.map((img) => ({
+  // The manifest also lists pictures that are planned but not made yet.
+  return manifest.filter((img) => fileExists(`/posts/${slug}/${img.filename}`)).map((img) => ({
     "@context": "https://schema.org",
     "@type": "ImageObject",
     "@id": `${SITE_URL}/posts/${slug}/${img.filename}#image`,

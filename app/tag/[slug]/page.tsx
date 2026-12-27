@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PostGrid } from "@/components/listing/PostGrid";
 import { getPublishedPosts } from "@/lib/content";
 import { slugifyTag, tagUrl } from "@/lib/internal-links";
+import { tagIndex } from "@/lib/site-pages";
 import { absoluteUrl, SITE_URL } from "@/lib/utils";
 import { BLOG_WEBSITE_REF } from "@/lib/schema/constants";
 import { buildAlternates, buildSocialMetadata, metaDescription } from "@/lib/seo/social-metadata";
@@ -13,32 +14,8 @@ interface Params {
   slug: string;
 }
 
-interface TagInfo {
-  slug: string;
-  /** First-seen original casing of the tag, used as the page title. */
-  label: string;
-  count: number;
-}
-
-function indexTags(): Map<string, TagInfo> {
-  const idx = new Map<string, TagInfo>();
-  for (const post of getPublishedPosts()) {
-    for (const raw of post.tags ?? []) {
-      const s = slugifyTag(raw);
-      if (!s) continue;
-      const existing = idx.get(s);
-      if (existing) {
-        existing.count++;
-      } else {
-        idx.set(s, { slug: s, label: raw, count: 1 });
-      }
-    }
-  }
-  return idx;
-}
-
 export function generateStaticParams() {
-  return Array.from(indexTags().keys()).map((slug) => ({ slug }));
+  return Array.from(tagIndex().keys()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -47,7 +24,7 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const info = indexTags().get(slug);
+  const info = tagIndex().get(slug);
   if (!info) return {};
   const url = absoluteUrl(tagUrl(info.label));
   const title = `${info.label} — VastuCart Blog`;
@@ -73,7 +50,7 @@ export default async function TagPage({
   params: Promise<Params>;
 }) {
   const { slug } = await params;
-  const info = indexTags().get(slug);
+  const info = tagIndex().get(slug);
   if (!info) notFound();
 
   const matching = getPublishedPosts().filter((p) =>

@@ -12,6 +12,7 @@ import { buildFAQPageSchema } from "./faqPage";
 import { buildHowToSchemas } from "./howTo";
 import { buildDefinedTermSchemas, type DefinedTermEntry } from "./definedTerm";
 import { buildImageObjectSchemas, type ImageManifestEntry } from "./imageObject";
+import { withPage } from "../site-pages";
 import { buildSpeakableSchema } from "./speakableSpec";
 import { shortAnswerOf, speakableSelectorsFor } from "../short-answer";
 import { buildRecipeSchema } from "./recipe";
@@ -146,13 +147,14 @@ export function buildPostSchema(post: ArticlePost): SchemaEntity[] {
 
   // Related-posts ItemList
   const relatedBlock = post.content.find((b) => b.type === "related-posts");
-  if (relatedBlock && relatedBlock.type === "related-posts" && relatedBlock.posts.length > 0) {
+  const related = relatedBlock?.type === "related-posts" ? withPage(relatedBlock.posts) : [];
+  if (related.length > 0) {
     entities.push({
       "@context": "https://schema.org",
       "@type": "ItemList",
       "@id": `${url}#related`,
-      numberOfItems: relatedBlock.posts.length,
-      itemListElement: relatedBlock.posts.map((p, i) => ({
+      numberOfItems: related.length,
+      itemListElement: related.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: p.title,

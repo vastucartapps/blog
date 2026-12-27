@@ -5,6 +5,7 @@ import {
   pillarStripLinks,
   crossCategoryBridgeCandidates,
 } from "@/lib/internal-links";
+import { withPage } from "@/lib/site-pages";
 import { autoLinkProseHtml } from "@/lib/auto-prose-linker";
 import { shortAnswerIn } from "@/lib/short-answer";
 import type { RelatedPostCard } from "./RelatedPosts";
@@ -85,7 +86,7 @@ export function BlockRenderer({
   // link set without the JSON having to declare it.
   const pillars =
     category && subcategory && author_id
-      ? pillarStripLinks({ category, subcategory, author_id })
+      ? withPage(pillarStripLinks({ category, subcategory, author_id }))
       : [];
   const bridgeCandidates =
     category && subcategory
@@ -98,20 +99,7 @@ export function BlockRenderer({
           lagna_id,
         })
       : [];
-  const verifiedBridges = bridgeCandidates
-    .filter((b) => {
-      // Only keep bridges whose target post (or subcategory landing
-      // for /gemstones/by-planet/...) actually exists. We probe via
-      // getPostBySlug on the last path segment.
-      const last = b.href.split("/").filter(Boolean).pop();
-      if (!last) return false;
-      // The /gemstones/by-planet/* listings are subcategory-style;
-      // accept them unconditionally — the listing route resolves
-      // to a real page even if no individual gemstone post exists yet.
-      if (b.href.startsWith("/gemstones/by-planet/")) return true;
-      return getPostBySlug(last) !== null;
-    })
-    .slice(0, 3);
+  const verifiedBridges = withPage(bridgeCandidates).slice(0, 3);
   let navStripInjected = false;
 
   return (
@@ -314,7 +302,9 @@ export function BlockRenderer({
             // so the cards render the actual hero, not a placeholder
             // medallion. Falls back to icon-medallion when the linked
             // post or its image cannot be located on disk.
-            const enrichedPosts: RelatedPostCard[] = block.posts.map(
+            // A card whose article is not published yet is left out; it
+            // appears by itself on the day the article does.
+            const enrichedPosts: RelatedPostCard[] = withPage(block.posts).map(
               (p: RelatedPostRef) => {
                 const slug = p.href.split("/").filter(Boolean).pop() ?? "";
                 const linkedPost = getPostBySlug(slug);
@@ -328,11 +318,13 @@ export function BlockRenderer({
             return (
               <div key={i}>
                 <NavStrip pillars={pillars} bridges={verifiedBridges} />
-                <RelatedPosts
-                  eyebrow={block.eyebrow}
-                  heading={block.heading}
-                  posts={enrichedPosts}
-                />
+                {enrichedPosts.length > 0 ? (
+                  <RelatedPosts
+                    eyebrow={block.eyebrow}
+                    heading={block.heading}
+                    posts={enrichedPosts}
+                  />
+                ) : null}
               </div>
             );
           }
