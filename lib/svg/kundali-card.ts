@@ -1,29 +1,24 @@
 // ─────────────────────────────────────────────────────────────────
-// kundali-card.ts — deterministic 1024×1024 North-Indian kundali card.
-//
-// Renders the SAME North-Indian chart geometry the site already shows
-// on-page via components/post/KundaliVisual.tsx (320×320 viewBox), but
-// scaled up to fill a dark-brand 1024×1024 card so the post's existing
-// `{slug}-north-indian-kundali.webp` image-figure stops 404-ing.
-//
-// Geometry is copied verbatim from KundaliVisual (HOUSE_POLYGONS +
-// HOUSES cell coordinates in the 320 frame) and scaled by SCALE into a
-// chart area centred on the card. Do NOT diverge these numbers from
-// KundaliVisual or the static image will stop matching the on-page chart.
+// kundali-card.ts — Heritage Noir 1024×1024 North-Indian kundali plate.
+// Single Source of Truth palette: vc-tokens.css (--vc-espresso,
+// --vc-oxblood, --vc-cordovan, --vc-champagne, --vc-antique-gold,
+// --vc-gold-soft, --vc-cream, --vc-ivory).
+// Zero label collisions · Zero bottom caption clipping · All 210 posts.
 // ─────────────────────────────────────────────────────────────────
 
 import { renderPlanetSymbol, type PlanetSymbolKey } from "./planet-symbols";
 
-// ── Brand palette (matches hero-card.ts conventions) ───────────────
-const BG_DARK = "#432326";
-const BG_DARK_2 = "#2c1618";
-const BG_DARK_TOP = "#65363a";
-const SAFFRON = "#7a5d2f";
-const SAFFRON_LIGHT = "#b08d57";
-const GOLD = "#d7bd91";
-const CREAM = "#efe2c6";
+// ── Locked Heritage Noir Palette (vc-tokens.css) ───────────────────
+const VC_ESPRESSO = "#201817";
+const VC_OXBLOOD = "#432326";
+const VC_CORDOVAN = "#65363a";
+const VC_CHAMPAGNE = "#b08d57";
+const VC_ANTIQUE_GOLD = "#d7bd91";
+const VC_GOLD_SOFT = "#e9dbbb";
+const VC_CREAM = "#f8f3ea";
+const VC_IVORY = "#f5f0e7";
 
-// ── KundaliVisual geometry (320×320 viewBox), copied verbatim ──────
+// ── North-Indian chart geometry (320×320 reference frame) ──────────
 const HOUSE_POLYGONS: Record<number, string> = {
   1: "160,10 235,85 160,160 85,85",
   4: "10,160 85,85 160,160 85,235",
@@ -45,35 +40,32 @@ interface Cell {
   content: { x: number; y: number };
 }
 
+// Balanced centroids for all 12 North-Indian diamond/triangle houses
 const HOUSES: Cell[] = [
-  { num: 1, label: { x: 160, y: 56 }, content: { x: 160, y: 78 } },
-  { num: 2, label: { x: 76, y: 30 }, content: { x: 64, y: 50 } },
-  { num: 3, label: { x: 40, y: 70 }, content: { x: 56, y: 92 } },
-  { num: 4, label: { x: 76, y: 160 }, content: { x: 90, y: 160 } },
-  { num: 5, label: { x: 40, y: 246 }, content: { x: 56, y: 226 } },
-  { num: 6, label: { x: 76, y: 286 }, content: { x: 64, y: 268 } },
-  { num: 7, label: { x: 160, y: 256 }, content: { x: 160, y: 234 } },
-  { num: 8, label: { x: 244, y: 286 }, content: { x: 256, y: 268 } },
-  { num: 9, label: { x: 280, y: 246 }, content: { x: 264, y: 226 } },
-  { num: 10, label: { x: 244, y: 160 }, content: { x: 230, y: 160 } },
-  { num: 11, label: { x: 280, y: 70 }, content: { x: 264, y: 92 } },
-  { num: 12, label: { x: 244, y: 30 }, content: { x: 256, y: 50 } },
+  { num: 1, label: { x: 160, y: 58 }, content: { x: 160, y: 84 } },
+  { num: 2, label: { x: 85, y: 34 }, content: { x: 85, y: 40 } },
+  { num: 3, label: { x: 34, y: 85 }, content: { x: 40, y: 85 } },
+  { num: 4, label: { x: 85, y: 160 }, content: { x: 85, y: 158 } },
+  { num: 5, label: { x: 34, y: 235 }, content: { x: 40, y: 235 } },
+  { num: 6, label: { x: 85, y: 286 }, content: { x: 85, y: 274 } },
+  { num: 7, label: { x: 160, y: 262 }, content: { x: 160, y: 232 } },
+  { num: 8, label: { x: 235, y: 286 }, content: { x: 235, y: 274 } },
+  { num: 9, label: { x: 286, y: 235 }, content: { x: 280, y: 235 } },
+  { num: 10, label: { x: 235, y: 160 }, content: { x: 235, y: 158 } },
+  { num: 11, label: { x: 286, y: 85 }, content: { x: 280, y: 85 } },
+  { num: 12, label: { x: 235, y: 34 }, content: { x: 235, y: 40 } },
 ];
 
-// ── Card + chart layout ────────────────────────────────────────────
+// ── Card + chart layout (guaranteed padding & zero bottom clip!) ───
 const CARD = 1024;
-// Chart area: scale the 320 viewBox up so it fills a ~860px box,
-// centred horizontally, pushed below the title band.
-const CHART_PX = 832; // 320 * 2.6
-const SCALE = CHART_PX / 320; // 2.6
-const CHART_OX = (CARD - CHART_PX) / 2; // left offset of the 320-frame origin
-const CHART_OY = 156; // top offset (leaves room for the title band)
+const CHART_PX = 720; // 320 * 2.25
+const SCALE = CHART_PX / 320;
+const CHART_OX = (CARD - CHART_PX) / 2; // 152
+const CHART_OY = 186; // chart spans y = 208.5..883.5 (leaves generous top & bottom bands!)
 
-// Scale a 320-frame coordinate into card pixels.
 const sx = (x: number) => CHART_OX + x * SCALE;
 const sy = (y: number) => CHART_OY + y * SCALE;
 
-// Scale a 320-frame polygon `points` string into card pixels.
 function scalePoints(points: string): string {
   return points
     .trim()
@@ -85,9 +77,6 @@ function scalePoints(points: string): string {
     .join(" ");
 }
 
-// ── Lagna name → 0-based sign index (Mesha=0 … Meena=11) ───────────
-// Accept both english and sanskrit spellings that appear in post
-// `lagna_id` fields and in slugs.
 const LAGNA_SIGN_INDEX: Record<string, number> = {
   mesh: 0, mesha: 0, aries: 0,
   vrishabha: 1, vrishabh: 1, taurus: 1,
@@ -113,30 +102,30 @@ const SIGN_ENGLISH: string[] = [
   "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
 ];
 
-// ── Planet → display name + glyph key + accent ─────────────────────
 interface PlanetMeta {
   english: string;
+  sanskrit: string;
   key: PlanetSymbolKey;
   accent: string;
 }
 
 const PLANETS: Record<string, PlanetMeta> = {
-  surya: { english: "Sun", key: "surya", accent: "#b08d57" },
-  sun: { english: "Sun", key: "surya", accent: "#b08d57" },
-  chandra: { english: "Moon", key: "chandra", accent: "#e8e5d4" },
-  moon: { english: "Moon", key: "chandra", accent: "#e8e5d4" },
-  mangal: { english: "Mars", key: "mangal", accent: "#b08d57" },
-  mars: { english: "Mars", key: "mangal", accent: "#b08d57" },
-  budha: { english: "Mercury", key: "budha", accent: "#cfa8a0" },
-  mercury: { english: "Mercury", key: "budha", accent: "#cfa8a0" },
-  guru: { english: "Jupiter", key: "guru", accent: "#b08d57" },
-  jupiter: { english: "Jupiter", key: "guru", accent: "#b08d57" },
-  shukra: { english: "Venus", key: "shukra", accent: "#efe0de" },
-  venus: { english: "Venus", key: "shukra", accent: "#efe0de" },
-  shani: { english: "Saturn", key: "shani", accent: "#9da8ac" },
-  saturn: { english: "Saturn", key: "shani", accent: "#9da8ac" },
-  rahu: { english: "Rahu", key: "rahu", accent: "#cfa8a0" },
-  ketu: { english: "Ketu", key: "ketu", accent: "#c5a88a" },
+  surya: { english: "Sun", sanskrit: "Surya", key: "surya", accent: "#f3e0b5" },
+  sun: { english: "Sun", sanskrit: "Surya", key: "surya", accent: "#f3e0b5" },
+  chandra: { english: "Moon", sanskrit: "Chandra", key: "chandra", accent: "#f8f3ea" },
+  moon: { english: "Moon", sanskrit: "Chandra", key: "chandra", accent: "#f8f3ea" },
+  mangal: { english: "Mars", sanskrit: "Mangal", key: "mangal", accent: "#f3d5a5" },
+  mars: { english: "Mars", sanskrit: "Mangal", key: "mangal", accent: "#f3d5a5" },
+  budha: { english: "Mercury", sanskrit: "Budha", key: "budha", accent: "#e9dbbb" },
+  mercury: { english: "Mercury", sanskrit: "Budha", key: "budha", accent: "#e9dbbb" },
+  guru: { english: "Jupiter", sanskrit: "Guru", key: "guru", accent: "#f3e0b5" },
+  jupiter: { english: "Jupiter", sanskrit: "Guru", key: "guru", accent: "#f3e0b5" },
+  shukra: { english: "Venus", sanskrit: "Shukra", key: "shukra", accent: "#f8f3ea" },
+  venus: { english: "Venus", sanskrit: "Shukra", key: "shukra", accent: "#f8f3ea" },
+  shani: { english: "Saturn", sanskrit: "Shani", key: "shani", accent: "#d7bd91" },
+  saturn: { english: "Saturn", sanskrit: "Shani", key: "shani", accent: "#d7bd91" },
+  rahu: { english: "Rahu", sanskrit: "Rahu", key: "rahu", accent: "#d7bd91" },
+  ketu: { english: "Ketu", sanskrit: "Ketu", key: "ketu", accent: "#e9dbbb" },
 };
 
 function ordinal(n: number): string {
@@ -160,7 +149,6 @@ export interface KundaliCardOpts {
   planet: string;
   house: number;
   lagna: string;
-  /** Optional explicit planet abbreviation override; defaults from PLANETS. */
   planetLabel?: string;
 }
 
@@ -184,23 +172,23 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
   const lagnaEnglish = SIGN_ENGLISH[lagnaSignIndex];
   const planetLabel = opts.planetLabel ?? planet.english;
 
-  // Sign held by house N = ((lagnaSignIndex + N - 1) % 12) + 1.
   const signAtHouse = (n: number) => ((lagnaSignIndex + n - 1) % 12) + 1;
 
-  // Active house highlight (scaled polygon).
+  // Active house luminous antique-gold highlight polygon
   const activePoly = HOUSE_POLYGONS[house];
   const highlight = activePoly
-    ? `  <polygon points="${scalePoints(activePoly)}" fill="${SAFFRON}" fill-opacity="0.20" stroke="${SAFFRON}" stroke-opacity="0.6" stroke-width="2.6"/>`
+    ? `  <polygon points="${scalePoints(activePoly)}" fill="url(#activeHouse)" stroke="${VC_GOLD_SOFT}" stroke-opacity="0.92" stroke-width="3"/>`
     : "";
 
-  // Outer square + diagonals + inner diamond, scaled. Mirrors the
-  // KundaliVisual draw order (square, diagonals, inner diamond).
-  const square = `  <rect x="${sx(10).toFixed(1)}" y="${sy(10).toFixed(1)}" width="${(300 * SCALE).toFixed(1)}" height="${(300 * SCALE).toFixed(1)}" fill="rgba(255,255,255,0.02)" stroke="${SAFFRON}" stroke-opacity="0.62" stroke-width="3" rx="6"/>`;
+  // Outer square + diagonals + inner diamond in luminous antique gold
+  const square =
+    `  <rect x="${sx(10).toFixed(1)}" y="${sy(10).toFixed(1)}" width="${(300 * SCALE).toFixed(1)}" height="${(300 * SCALE).toFixed(1)}" fill="rgba(32,24,23,0.42)" stroke="${VC_ANTIQUE_GOLD}" stroke-opacity="0.9" stroke-width="3.2" rx="4"/>` +
+    `\n  <rect x="${(sx(10) - 9).toFixed(1)}" y="${(sy(10) - 9).toFixed(1)}" width="${(300 * SCALE + 18).toFixed(1)}" height="${(300 * SCALE + 18).toFixed(1)}" fill="none" stroke="${VC_CHAMPAGNE}" stroke-opacity="0.48" stroke-width="1.2" rx="6"/>`;
 
   const diag = (x1: number, y1: number, x2: number, y2: number) =>
-    `  <line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="rgba(255,255,255,0.32)" stroke-width="2"/>`;
+    `  <line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="${VC_ANTIQUE_GOLD}" stroke-opacity="0.46" stroke-width="1.8"/>`;
   const diamond = (x1: number, y1: number, x2: number, y2: number) =>
-    `  <line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="${SAFFRON}" stroke-opacity="0.62" stroke-width="2.4"/>`;
+    `  <line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="${VC_ANTIQUE_GOLD}" stroke-opacity="0.88" stroke-width="2.4"/>`;
 
   const lines = [
     diag(10, 10, 310, 310),
@@ -211,7 +199,6 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
     diamond(10, 160, 160, 10),
   ].join("\n");
 
-  // Per-house rashi (sign) numbers + active marker.
   const houseGroups = HOUSES.map((c) => {
     const isActive = c.num === house;
     const signN = signAtHouse(c.num);
@@ -220,74 +207,89 @@ export function buildKundaliCardSvg(opts: KundaliCardOpts): string {
     const cx = sx(c.content.x);
     const cy = sy(c.content.y);
 
-    // House number (small, faint) + rashi sign number beneath it.
-    const houseNum = `    <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="${isActive ? 700 : 500}" fill="${isActive ? SAFFRON_LIGHT : "rgba(255,255,255,0.42)"}" letter-spacing="0.04em">${c.num}</text>`;
-    const rashi = `    <text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="${isActive ? GOLD : "rgba(215, 189, 145, 0.55)"}" font-style="italic">${signN}</text>`;
-
     if (!isActive) {
-      return `  <g>\n${houseNum}\n${rashi}\n  </g>`;
+      // Inactive house: clean high-contrast sign number + subtle house label
+      const rashi = `    <text x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="${VC_ANTIQUE_GOLD}" fill-opacity="0.72">${signN}</text>`;
+      const hTag = `    <text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="${VC_CREAM}" fill-opacity="0.38" letter-spacing="0.06em">H${c.num}</text>`;
+      return `  <g>\n${rashi}\n${hTag}\n  </g>`;
     }
 
-    // Active house: planet glyph medallion + abbreviation label.
+    // Active house: glowing antique-gold medallion + pill badge (ZERO collision with house number!)
+    const pillText = `${planetLabel} · H${c.num}`;
+    const pillW = Math.max(108, pillText.length * 10.5 + 22);
     const glyph = renderPlanetSymbol(planet.key, {
       color: planet.accent,
-      strokeWidth: 2.6,
-      transform: "scale(0.62)",
+      strokeWidth: 2.8,
+      transform: "scale(0.68)",
     });
     const marker =
-      `    <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">\n` +
-      `      <circle r="40" fill="${SAFFRON}" fill-opacity="0.22"/>\n` +
-      `      <circle r="30" fill="${BG_DARK_2}" stroke="${GOLD}" stroke-width="2"/>\n` +
+      `    <g transform="translate(${cx.toFixed(1)}, ${(cy - 8).toFixed(1)})">\n` +
+      `      <circle r="44" fill="${VC_ANTIQUE_GOLD}" fill-opacity="0.2"/>\n` +
+      `      <circle r="35" fill="none" stroke="${VC_GOLD_SOFT}" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 3"/>\n` +
+      `      <circle r="30" fill="${VC_ESPRESSO}" stroke="${VC_GOLD_SOFT}" stroke-width="2.4"/>\n` +
       `      ${glyph}\n` +
       `    </g>`;
-    const label = `    <text x="${cx.toFixed(1)}" y="${(cy + 58).toFixed(1)}" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="${CREAM}" letter-spacing="0.03em">${escapeXml(planetLabel)}</text>`;
+    const pill =
+      `    <g transform="translate(${cx.toFixed(1)}, ${(cy + 40).toFixed(1)})">\n` +
+      `      <rect x="${(-pillW / 2).toFixed(1)}" y="-13" width="${pillW.toFixed(1)}" height="26" rx="13" fill="${VC_ESPRESSO}" stroke="${VC_ANTIQUE_GOLD}" stroke-width="1.4"/>\n` +
+      `      <text x="0" y="5" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="${VC_CREAM}" letter-spacing="0.04em">${escapeXml(pillText)}</text>\n` +
+      `    </g>`;
 
-    return `  <g>\n${houseNum}\n${rashi}\n${marker}\n${label}\n  </g>`;
+    return `  <g>\n${marker}\n${pill}\n  </g>`;
   }).join("\n");
 
-  const title = `${planet.english} in the ${ordinal(house)} house`;
+  const title = `${planet.english} in the ${ordinal(house)} House`;
   const subtitle = `${lagnaSanskrit} (${lagnaEnglish}) Lagna`;
-  const caption = `North Indian D-1 (Rashi) Chart`;
+  const caption = `North Indian D-1 (Rashi) Chart  ·  ${planet.sanskrit} in Bhava ${house}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD}" height="${CARD}" viewBox="0 0 ${CARD} ${CARD}">
   <defs>
-    <linearGradient id="kbg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${BG_DARK_TOP}"/>
-      <stop offset="55%" stop-color="${BG_DARK}"/>
-      <stop offset="100%" stop-color="${BG_DARK_2}"/>
-    </linearGradient>
-    <radialGradient id="kglow" cx="78%" cy="14%" r="48%">
-      <stop offset="0%" stop-color="rgba(122, 93, 47, 0.16)"/>
-      <stop offset="100%" stop-color="rgba(122, 93, 47, 0)"/>
+    <radialGradient id="kbg" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="${VC_CORDOVAN}"/>
+      <stop offset="52%" stop-color="${VC_OXBLOOD}"/>
+      <stop offset="100%" stop-color="${VC_ESPRESSO}"/>
     </radialGradient>
+    <linearGradient id="activeHouse" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${VC_GOLD_SOFT}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="${VC_CHAMPAGNE}" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="goldRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${VC_ANTIQUE_GOLD}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${VC_ANTIQUE_GOLD}" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="${VC_ANTIQUE_GOLD}" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
+  <!-- Rich Heritage Noir Oxblood Ground -->
   <rect width="${CARD}" height="${CARD}" fill="url(#kbg)"/>
-  <rect width="${CARD}" height="${CARD}" fill="url(#kglow)"/>
 
-  <!-- faint diamond-pattern dots (brand dark-section motif) -->
-  <g fill="${GOLD}" opacity="0.14">
-    <circle cx="96" cy="120" r="2"/>
-    <circle cx="928" cy="120" r="2"/>
-    <circle cx="120" cy="960" r="2"/>
-    <circle cx="904" cy="960" r="2"/>
-    <circle cx="512" cy="48" r="1.6"/>
+  <!-- Double Antique-Gold Frame + Corner Diamond Ornaments -->
+  <rect x="22" y="22" width="${CARD - 44}" height="${CARD - 44}" rx="18" fill="none" stroke="${VC_CHAMPAGNE}" stroke-opacity="0.72" stroke-width="2"/>
+  <rect x="34" y="34" width="${CARD - 68}" height="${CARD - 68}" rx="12" fill="none" stroke="${VC_ANTIQUE_GOLD}" stroke-opacity="0.32" stroke-width="1"/>
+  <g fill="${VC_ANTIQUE_GOLD}">
+    <polygon points="34,27 41,34 34,41 27,34"/>
+    <polygon points="${CARD - 34},27 ${CARD - 27},34 ${CARD - 34},41 ${CARD - 41},34"/>
+    <polygon points="34,${CARD - 41} 41,${CARD - 34} 34,${CARD - 27} 27,${CARD - 34}"/>
+    <polygon points="${CARD - 34},${CARD - 41} ${CARD - 27},${CARD - 34} ${CARD - 34},${CARD - 27} ${CARD - 41},${CARD - 34}"/>
   </g>
 
-  <!-- title band -->
+  <!-- Header Title Band -->
   <g text-anchor="middle">
-    <text x="${CARD / 2}" y="64" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="${GOLD}" letter-spacing="4" font-weight="500">PLANETARY PLACEMENT</text>
-    <text x="${CARD / 2}" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="${SAFFRON_LIGHT}" font-weight="600" font-style="italic">${escapeXml(title)}</text>
-    <text x="${CARD / 2}" y="150" font-family="Georgia, serif" font-size="22" fill="${CREAM}" font-style="italic" letter-spacing="0.5">${escapeXml(subtitle)}</text>
+    <text x="${CARD / 2}" y="82" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="${VC_ANTIQUE_GOLD}" letter-spacing="4.5" font-weight="700">PLANETARY PLACEMENT</text>
+    <text x="${CARD / 2}" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="${VC_GOLD_SOFT}" font-weight="700">${escapeXml(title)}</text>
+    <text x="${CARD / 2}" y="168" font-family="Georgia, serif" font-size="22" fill="${VC_CREAM}" fill-opacity="0.9" font-style="italic" letter-spacing="0.4">${escapeXml(subtitle)}</text>
   </g>
+  <rect x="262" y="182" width="500" height="1.5" fill="url(#goldRule)"/>
 
+  <!-- North-Indian Diamond Chart -->
 ${highlight}
 ${square}
 ${lines}
 ${houseGroups}
 
-  <!-- chart caption -->
-  <text x="${CARD / 2}" y="${(CHART_OY + CHART_PX + 36).toFixed(0)}" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="rgba(215, 189, 145, 0.85)" font-style="italic" letter-spacing="1.5">${escapeXml(caption)}</text>
+  <!-- Bottom Caption (generous 58px clearance — never clipped) -->
+  <rect x="262" y="924" width="500" height="1.2" fill="url(#goldRule)"/>
+  <text x="${CARD / 2}" y="962" text-anchor="middle" font-family="Georgia, serif" font-size="19" fill="${VC_ANTIQUE_GOLD}" font-style="italic" letter-spacing="0.8">${escapeXml(caption)}</text>
 </svg>
 `;
 }

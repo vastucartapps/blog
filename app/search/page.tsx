@@ -7,11 +7,10 @@ import { SITE_URL } from "@/lib/utils";
 import { getPublishedPosts } from "@/lib/content";
 import { getCategory } from "@/lib/categories";
 import { resolveFeaturedImage } from "@/lib/post-images";
-import {
-  BLOG_WEBSITE_REF,
-  type SchemaEntity,
-} from "@/lib/schema/constants";
+import { BLOG_WEBSITE_REF, type SchemaEntity } from "@/lib/schema/constants";
 import { SearchForm } from "./SearchForm";
+import "@/styles/heritage-tag.css";
+import "@/styles/heritage-search.css";
 
 const URL = `${SITE_URL}/search`;
 
@@ -20,10 +19,7 @@ export const metadata: Metadata = {
   description:
     "Search long-form Vedic astrology, Jyotish, Vastu, numerology, tarot, gemstones and rudraksha articles from the VastuCart Blog library.",
   alternates: { canonical: URL },
-  robots: {
-    index: false,
-    follow: true,
-  },
+  robots: { index: false, follow: true },
 };
 
 interface SearchParams {
@@ -59,15 +55,23 @@ function ranked(q: string) {
     .map((r) => r.p);
 }
 
+const EXPLORE_TOPICS = [
+  { label: "Jyotish", href: "/jyotish", img: "/heritage/subject-jyotish.webp" },
+  { label: "Graha in Bhava", href: "/jyotish/graha-in-bhava", img: "/heritage/hero-graha-bhava.webp" },
+  { label: "Numerology", href: "/numerology", img: "/heritage/subject-numerology.webp" },
+  { label: "Classical Sources", href: "/classical-sources", img: "/heritage/hero-jyotish.webp" },
+  { label: "Sanskrit Glossary", href: "/glossary", img: "/heritage/hero-article-surya.webp" },
+];
+
 export default async function SearchPage({
   searchParams,
 }: {
   searchParams: Promise<SearchParams>;
 }) {
   const { q = "" } = await searchParams;
+  const totalPosts = getPublishedPosts().length;
   const hits = q ? ranked(q) : [];
 
-  // SearchResultsPage is CreativeWork-legal, so isPartOf + breadcrumb apply.
   const schema: SchemaEntity = {
     "@context": "https://schema.org",
     "@type": "SearchResultsPage",
@@ -83,179 +87,139 @@ export default async function SearchPage({
   return (
     <>
       <Header />
-      <main>
-        <section
-          className="diamond-bg relative overflow-hidden"
-          style={{ paddingBlock: "clamp(1.75rem, 4vw, 3rem)" }}
-        >
-          <div className="wrap-hero-lg relative z-10">
-            <nav
-              aria-label="Breadcrumb"
-              style={{
-                marginBottom: 22,
-                display: "flex",
-                gap: 8,
-                fontSize: 11,
-                color: "rgba(255,255,255,0.50)",
-              }}
-            >
-              <Link
-                href="/"
-                style={{
-                  color: "rgba(255,255,255,0.50)",
-                  textDecoration: "none",
-                }}
-              >
-                Home
-              </Link>
-              <span style={{ opacity: 0.5 }}>›</span>
-              <span style={{ color: "rgba(255,255,255,0.75)" }}>Search</span>
-            </nav>
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: 36,
-                fontWeight: 600,
-                color: "#ffffff",
-                marginBottom: 10,
-              }}
-            >
-              Search the library
-            </h1>
-            <p
-              style={{
-                fontSize: 14,
-                color: "rgba(255,255,255,0.72)",
-                marginBottom: 22,
-                maxWidth: 620,
-              }}
-            >
-              Search 92 long-form articles across Jyotish, numerology, tarot,
-              Vastu, puja, festivals, gemstones, and rudraksha.
-            </p>
-            <SearchForm initialQuery={q} />
+      <main className="vc-tg-page">
+        <section className="vc-tg-hero" aria-label="Find an Article">
+          <Image
+            src="/heritage/hero-jyotish.webp"
+            alt="Search VastuCart Blog articles on Vedic astrology, numerology, Vastu, and traditions"
+            fill
+            priority
+            sizes="100vw"
+            className="vc-tg-hero-art"
+          />
+          <div className="vc-tg-hero-scrim" aria-hidden="true" />
+          <div className="vc-tg-hero-in">
+            <div className="vc-tg-hero-copy">
+              <nav aria-label="Breadcrumb" className="vc-tg-crumb">
+                <Link href="/">Home</Link>
+                <span aria-hidden="true">›</span>
+                <span>Search</span>
+              </nav>
+              <h1 className="vc-tg-title">Search the library</h1>
+              <div className="vc-tg-lotus" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2c1.8 3.2 2.5 5.8 2.5 8 0 1.4-.4 2.5-1 3.3 1.4-.6 2.8-1.7 4-3.3.3 2.7-.2 5-1.5 6.8-.9 1.3-2.2 2.2-4 2.7-1.8-.5-3.1-1.4-4-2.7-1.3-1.8-1.8-4.1-1.5-6.8 1.2 1.6 2.6 2.7 4 3.3-.6-.8-1-1.9-1-3.3 0-2.2.7-4.8 2.5-8Z" />
+                </svg>
+              </div>
+              <p className="vc-tg-sub">
+                Search {totalPosts} long-form articles across Jyotish, numerology,
+                tarot, Vastu, puja, festivals, gemstones, and rudraksha.
+              </p>
+              <div style={{ marginTop: 20, maxWidth: 540 }}>
+                <SearchForm initialQuery={q} />
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="wrap-wide" style={{ paddingBlock: "clamp(1.75rem, 4vw, 3rem)" }}>
-          {q ? (
-            hits.length > 0 ? (
-              <>
-                <p
-                  style={{
-                    fontSize: 13,
-                    color: "var(--on-light-3)",
-                    marginBottom: 20,
-                  }}
-                >
-                  {hits.length}{" "}
-                  {hits.length === 1 ? "article" : "articles"} matching{" "}
-                  <strong style={{ color: "var(--on-light-1)" }}>
-                    &ldquo;{q}&rdquo;
-                  </strong>
-                </p>
-                <div style={{ display: "grid", gap: 14 }}>
-                  {hits.map((p) => {
-                    const cat = getCategory(p.category);
-                    const featured = resolveFeaturedImage(p);
-                    return (
-                      <Link
-                        key={p.id}
-                        href={`/${p.category}/${p.subcategory}/${p.slug}`}
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: featured ? "140px 1fr" : "1fr",
-                          gap: 16,
-                          padding: featured ? "0" : "1.2rem 1.4rem",
-                          paddingRight: "1.4rem",
-                          borderRadius: 12,
-                          border: "1px solid var(--border)",
-                          background: "var(--surface)",
-                          textDecoration: "none",
-                          color: "inherit",
-                          overflow: "hidden",
-                        }}
-                        className="post-card"
-                      >
-                        {featured ? (
-                          <div
-                            style={{
-                              position: "relative",
-                              minHeight: 110,
-                              background: "var(--cream-2)",
-                            }}
-                          >
-                            <Image
-                              src={featured.src}
-                              alt={featured.alt}
-                              fill
-                              sizes="140px"
-                              style={{ objectFit: "cover" }}
-                            />
+        <div className="vc-tg-body">
+          <div className="vc-tg-container">
+            {q ? (
+              hits.length > 0 ? (
+                <>
+                  <div className="vc-tg-sec-head" style={{ marginTop: 0 }}>
+                    <h2>Search results for &ldquo;{q}&rdquo;</h2>
+                  </div>
+                  <div className="vc-tg-count-row">
+                    <div className="vc-tg-count-pill">
+                      <span className="vc-tg-count-ico" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M2 5h8a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H2V5Z" />
+                          <path d="M22 5h-8a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h8V5Z" />
+                        </svg>
+                      </span>
+                      <span>
+                        <strong>{hits.length} article{hits.length === 1 ? "" : "s"}</strong> found
+                      </span>
+                    </div>
+                  </div>
+                  <div className="vc-tg-list">
+                    {hits.map((p) => {
+                      const cat = getCategory(p.category);
+                      const featured = resolveFeaturedImage(p);
+                      const isNum = p.category === "numerology";
+                      return (
+                        <Link
+                          key={p.id}
+                          href={`/${p.category}/${p.subcategory}/${p.slug}`}
+                          className="vc-tg-row"
+                        >
+                          <div className="vc-tg-row-pic">
+                            {featured ? (
+                              <Image
+                                src={featured.src}
+                                alt={featured.alt}
+                                fill
+                                sizes="(max-width: 639px) 100vw, 148px"
+                              />
+                            ) : null}
                           </div>
-                        ) : null}
-                        <div style={{ padding: featured ? "1rem 0" : 0 }}>
-                          <span
-                            style={{
-                              display: "inline-block",
-                              fontSize: 10,
-                              fontWeight: 700,
-                              letterSpacing: "0.1em",
-                              textTransform: "uppercase",
-                              color: "var(--teal)",
-                              marginBottom: 6,
-                            }}
-                          >
+                          <span className={`vc-tg-badge${isNum ? " is-num" : ""}`}>
                             {cat?.label ?? p.category}
                           </span>
-                          <h2
-                            style={{
-                              fontFamily: "var(--font-display)",
-                              fontSize: 18,
-                              fontWeight: 600,
-                              color: "var(--on-light-1)",
-                              lineHeight: 1.3,
-                              marginBottom: 4,
-                            }}
-                          >
-                            {p.title}
-                          </h2>
-                          <p
-                            style={{
-                              fontSize: 13.5,
-                              color: "var(--on-light-3)",
-                              lineHeight: 1.65,
-                            }}
-                          >
-                            {p.subtitle}
-                          </p>
-                        </div>
-                      </Link>
-                    );
-                  })}
+                          <div>
+                            <span className="vc-tg-row-title">{p.title}</span>
+                            {p.subtitle ? (
+                              <p className="vc-tg-row-desc">{p.subtitle}</p>
+                            ) : null}
+                          </div>
+                          <span className="vc-tg-row-arr" aria-hidden="true">
+                            ›
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </>
+              ) : (
+                <div className="vc-sr-empty">
+                  <h2>No articles match &ldquo;{q}&rdquo;</h2>
+                  <p>Try a shorter query like &ldquo;Sun&rdquo;, &ldquo;Moon&rdquo;, &ldquo;Lagna&rdquo;, or &ldquo;Life Path&rdquo;.</p>
+                  <Link href="/jyotish/complete-guide" className="vc-tg-btn-ox">
+                    Browse Complete Jyotish Guide →
+                  </Link>
                 </div>
-              </>
+              )
             ) : (
-              <div
-                style={{
-                  padding: "clamp(1.5rem, 4vw, 3rem)",
-                  textAlign: "center",
-                  borderRadius: 14,
-                  border: "1px dashed var(--border-mid)",
-                  background: "var(--cream-2)",
-                  color: "var(--on-light-3)",
-                }}
-              >
-                No articles match <strong>&ldquo;{q}&rdquo;</strong>. Try a
-                shorter query or browse categories from the header.
+              <div className="vc-sr-empty">
+                <h2>Enter a search term to find articles</h2>
+                <p>Search by planet (Surya, Guru, Shani), house number, Lagna, or Life Path.</p>
+                <Link href="/jyotish/complete-guide" className="vc-tg-btn-parch">
+                  Explore Complete Jyotish Guide →
+                </Link>
               </div>
-            )
-          ) : (
-            <p style={{ fontSize: 14, color: "var(--on-light-3)" }}>
-              Enter a search term to find articles.
-            </p>
-          )}
-        </section>
+            )}
+
+            <div className="vc-tg-sec-head">
+              <h2>Explore More Topics</h2>
+            </div>
+            <div className="vc-tg-topics">
+              {EXPLORE_TOPICS.map((t) => (
+                <Link key={t.href} href={t.href} className="vc-tg-topic">
+                  <div className="vc-tg-topic-pic">
+                    <Image
+                      src={t.img}
+                      alt={t.label}
+                      fill
+                      sizes="(max-width: 639px) 100vw, 240px"
+                    />
+                  </div>
+                  <strong>{t.label}</strong>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </main>
       <Footer />
       <script

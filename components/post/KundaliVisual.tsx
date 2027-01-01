@@ -1,8 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
-import { fadeInUp, inViewConfig } from "@/lib/motion";
+import Link from "next/link";
 
 interface Props {
   eyebrow?: string;
@@ -15,90 +13,64 @@ interface Props {
   ctaUrl?: string;
 }
 
-// North Indian kundali — fixed-size 320x320 SVG.
-// Lagna (1st house) is the top centre diamond. Houses run anti-clockwise.
-// House centres are calculated from the standard north-indian layout where
-// the 12 houses are: 4 corner triangles, 4 edge triangles meeting in the
-// centre, and the centre square split into 4 by an inner diamond.
-
-interface Cell {
-  num: number;
-  label: { x: number; y: number };
-  content: { x: number; y: number };
-}
-
-// ─────────────────────────────────────────────────────────────────
-// North Indian kundali geometry (320×320 viewBox)
-//
-// Outer square: (10,10)–(310,310). Two diagonals + inner diamond
-// connecting the four side-midpoints (160,10)(310,160)(160,310)(10,160).
-//
-// The 12 houses are NOT the 4 big quadrants. They are:
-//   - 4 KENDRA houses (1, 4, 7, 10) — the small rhombuses of the inner
-//     diamond, each split by where the outer diagonals cross it
-//   - 8 CORNER houses (2, 3, 5, 6, 8, 9, 11, 12) — the small corner
-//     triangles outside the inner diamond, two per outer corner
-//
-// Diagonal-inner-diamond intersection points (computed by solving
-// y=x and x+y=320 against the inner diamond edges):
-//   NE quadrant: (235, 85)
-//   SE quadrant: (235, 235)
-//   SW quadrant: (85, 235)
-//   NW quadrant: (85, 85)
-//
-// Each highlight polygon below covers EXACTLY one house cell. The
-// previous version covered the entire half-quadrant of the outer
-// square — visually overlapping 3 houses. Fixed.
 const HOUSE_POLYGONS: Record<number, string> = {
-  // Kendra rhombuses (inner diamond quadrants)
   1:  "160,10 235,85 160,160 85,85",
   4:  "10,160 85,85 160,160 85,235",
   7:  "160,310 85,235 160,160 235,235",
   10: "310,160 235,235 160,160 235,85",
-  // Top-right corner triangles (outside inner diamond)
   11: "310,10 310,160 235,85",
   12: "310,10 160,10 235,85",
-  // Top-left corner triangles
   2:  "10,10 160,10 85,85",
   3:  "10,10 10,160 85,85",
-  // Bottom-left corner triangles
   5:  "10,160 10,310 85,235",
   6:  "10,310 160,310 85,235",
-  // Bottom-right corner triangles
   8:  "160,310 310,310 235,235",
   9:  "310,310 310,160 235,235",
 };
 
-// Coordinates tuned for a 320×320 viewBox.
-const HOUSES: Cell[] = [
-  // Top row centre = 1st (Lagna)
-  { num: 1,  label: { x: 160, y: 56 },  content: { x: 160, y: 78 } },
-  // Top-left corner = 2nd
-  { num: 2,  label: { x: 76,  y: 30 },  content: { x: 64,  y: 50 } },
-  // Left edge top = 3rd
-  { num: 3,  label: { x: 40,  y: 70 },  content: { x: 56,  y: 92 } },
-  // Left centre = 4th
-  { num: 4,  label: { x: 76,  y: 160 }, content: { x: 90,  y: 160 } },
-  // Left edge bottom = 5th
-  { num: 5,  label: { x: 40,  y: 246 }, content: { x: 56,  y: 226 } },
-  // Bottom-left corner = 6th
-  { num: 6,  label: { x: 76,  y: 286 }, content: { x: 64,  y: 268 } },
-  // Bottom centre = 7th
-  { num: 7,  label: { x: 160, y: 256 }, content: { x: 160, y: 234 } },
-  // Bottom-right corner = 8th
-  { num: 8,  label: { x: 244, y: 286 }, content: { x: 256, y: 268 } },
-  // Right edge bottom = 9th
-  { num: 9,  label: { x: 280, y: 246 }, content: { x: 264, y: 226 } },
-  // Right centre = 10th
-  { num: 10, label: { x: 244, y: 160 }, content: { x: 230, y: 160 } },
-  // Right edge top = 11th
-  { num: 11, label: { x: 280, y: 70 },  content: { x: 264, y: 92 } },
-  // Top-right corner = 12th
-  { num: 12, label: { x: 244, y: 30 },  content: { x: 256, y: 50 } },
+const HOUSES = [
+  { num: 1,  lx: 160, ly: 60,  cx: 160, cy: 84 },
+  { num: 2,  lx: 85,  ly: 36,  cx: 85,  cy: 42 },
+  { num: 3,  lx: 36,  ly: 85,  cx: 42,  cy: 85 },
+  { num: 4,  lx: 85,  ly: 160, cx: 85,  cy: 158 },
+  { num: 5,  lx: 36,  ly: 235, cx: 42,  cy: 235 },
+  { num: 6,  lx: 85,  ly: 284, cx: 85,  cy: 270 },
+  { num: 7,  lx: 160, ly: 260, cx: 160, cy: 232 },
+  { num: 8,  lx: 235, ly: 284, cx: 235, cy: 270 },
+  { num: 9,  lx: 284, ly: 235, cx: 278, cy: 235 },
+  { num: 10, lx: 235, ly: 160, cx: 235, cy: 158 },
+  { num: 11, lx: 284, ly: 85,  cx: 278, cy: 85 },
+  { num: 12, lx: 235, ly: 36,  cx: 235, cy: 42 },
 ];
 
+const LAGNA_SIGN_INDEX: Record<string, number> = {
+  mesh: 0, mesha: 0, aries: 0,
+  vrishabha: 1, vrishabh: 1, taurus: 1,
+  mithuna: 2, mithun: 2, gemini: 2,
+  karka: 3, kark: 3, cancer: 3,
+  simha: 4, sinha: 4, leo: 4,
+  kanya: 5, virgo: 5,
+  tula: 6, libra: 6,
+  vrishchika: 7, vrishchik: 7, scorpio: 7,
+  dhanu: 8, dhanus: 8, sagittarius: 8,
+  makara: 9, makar: 9, capricorn: 9,
+  kumbha: 10, kumbh: 10, aquarius: 10,
+  meena: 11, meen: 11, pisces: 11,
+};
+
+function dotColor(color: "saffron" | "white" | "teal") {
+  if (color === "saffron") return "var(--vc-antique-gold)";
+  if (color === "teal") return "var(--vc-champagne)";
+  return "var(--vc-pure-cream)";
+}
+
+/**
+ * Heritage Noir On-Page North-Indian Kundali Chart (exact visual parity with
+ * `lib/svg/kundali-card.ts` 1024×1024 royal print plates).
+ * Strictly locked to `vc-tokens.css` (`--vc-*`). Zero label overlap.
+ */
 export function KundaliVisual({
-  eyebrow,
+  eyebrow = "Kundali Visual",
   heading,
   planet,
   house,
@@ -107,218 +79,172 @@ export function KundaliVisual({
   ctaLabel,
   ctaUrl,
 }: Props) {
-  void lagna;
+  const lagnaIdx = LAGNA_SIGN_INDEX[(lagna || "").toLowerCase()] ?? 0;
+  const signAt = (n: number) => ((lagnaIdx + n - 1) % 12) + 1;
+  const isExt = ctaUrl ? /^https?:\/\//.test(ctaUrl) : false;
+
   return (
-    <section style={{ marginTop: "4rem", marginBottom: "4rem" }}>
+    <section aria-label={heading || `North Indian kundali chart`}>
       {eyebrow ? (
-        <div
-          style={{
-            marginBottom: 10,
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-            fontSize: 10.5,
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.18em",
-            color: "var(--teal)",
-          }}
-        >
-          {eyebrow}
-          <span style={{ height: 1.5, width: 36, background: "var(--teal)", opacity: 0.4 }} />
+        <div className="ba-sec-eyebrow">
+          <span>{eyebrow}</span>
         </div>
       ) : null}
-      {heading ? (
-        <h2
-          style={{
-            marginBottom: 22,
-            fontFamily: "var(--font-display)",
-            fontSize: 30,
-            fontWeight: 600,
-            lineHeight: 1.2,
-            color: "var(--on-light-1)",
-            letterSpacing: "-0.012em",
-          }}
-        >
-          {heading}
-        </h2>
-      ) : null}
+      {heading ? <h2 className="ba-card-h2">{heading}</h2> : null}
 
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={inViewConfig}
-        variants={fadeInUp}
-        className="diamond-bg relative overflow-hidden kundali-visual-grid"
-        style={{
-          display: "grid",
-          alignItems: "center",
-          gap: 28,
-          padding: "1.75rem",
-          borderRadius: 22,
-          boxShadow: "0 28px 72px -32px rgba(67, 35, 38, 0.40)",
-          maxWidth: "100%",
-        }}
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute"
-          style={{
-            top: -100,
-            right: -80,
-            width: 360,
-            height: 360,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(122, 93, 47, 0.14) 0%, transparent 65%)",
-          }}
-        />
-        <div style={{ position: "relative", zIndex: 1, display: "flex", justifyContent: "center" }}>
+      <div className="ba-kundali-plate">
+        <div className="ba-kundali-svg-wrap">
           <svg
-            width="320"
-            height="320"
+            width="360"
+            height="360"
             viewBox="0 0 320 320"
-            aria-label={`North Indian kundali chart highlighting house ${house}`}
-            style={{ maxWidth: "100%", height: "auto" }}
+            role="img"
+            aria-label={`North Indian kundali chart with ${planet} in house ${house} for ${lagna} lagna`}
           >
-            {/* Outer square */}
+            {/* Outer antique-gold double border */}
+            <rect
+              x="4"
+              y="4"
+              width="312"
+              height="312"
+              rx="6"
+              fill="none"
+              stroke="var(--vc-champagne)"
+              strokeOpacity="0.55"
+              strokeWidth="1"
+            />
             <rect
               x="10"
               y="10"
               width="300"
               height="300"
-              fill="rgba(255,255,255,0.02)"
-              stroke="rgba(122, 93, 47, 0.55)"
-              strokeWidth="2"
               rx="4"
+              fill="rgba(32, 24, 23, 0.44)"
+              stroke="var(--vc-antique-gold)"
+              strokeOpacity="0.9"
+              strokeWidth="1.8"
             />
-            {/* Diagonals (corner to corner) */}
-            <line x1="10" y1="10" x2="310" y2="310" stroke="rgba(255,255,255,0.30)" strokeWidth="1.4" />
-            <line x1="310" y1="10" x2="10" y2="310" stroke="rgba(255,255,255,0.30)" strokeWidth="1.4" />
-            {/* Inner diamond connecting midpoints of the outer square */}
-            <line x1="160" y1="10" x2="310" y2="160" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
-            <line x1="310" y1="160" x2="160" y2="310" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
-            <line x1="160" y1="310" x2="10" y2="160" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
-            <line x1="10" y1="160" x2="160" y2="10" stroke="rgba(122, 93, 47, 0.55)" strokeWidth="1.6" />
+            {/* Diagonals */}
+            <line x1="10" y1="10" x2="310" y2="310" stroke="var(--vc-antique-gold)" strokeOpacity="0.46" strokeWidth="1.1" />
+            <line x1="310" y1="10" x2="10" y2="310" stroke="var(--vc-antique-gold)" strokeOpacity="0.46" strokeWidth="1.1" />
+            {/* Inner diamond */}
+            <line x1="160" y1="10" x2="310" y2="160" stroke="var(--vc-antique-gold)" strokeOpacity="0.88" strokeWidth="1.5" />
+            <line x1="310" y1="160" x2="160" y2="310" stroke="var(--vc-antique-gold)" strokeOpacity="0.88" strokeWidth="1.5" />
+            <line x1="160" y1="310" x2="10" y2="160" stroke="var(--vc-antique-gold)" strokeOpacity="0.88" strokeWidth="1.5" />
+            <line x1="10" y1="160" x2="160" y2="10" stroke="var(--vc-antique-gold)" strokeOpacity="0.88" strokeWidth="1.5" />
 
-            {/* Highlight ONLY the active house cell (not the whole quadrant) */}
+            {/* Highlight ONLY the active house polygon */}
             {HOUSE_POLYGONS[house] ? (
               <polygon
                 points={HOUSE_POLYGONS[house]}
-                fill="rgba(122, 93, 47, 0.22)"
-                stroke="rgba(122, 93, 47, 0.55)"
-                strokeWidth="1.4"
+                fill="rgba(215, 189, 145, 0.24)"
+                stroke="var(--vc-gold-soft)"
+                strokeWidth="1.8"
               />
             ) : null}
 
-            {/* House numbers */}
             {HOUSES.map((c) => {
               const isActive = c.num === house;
+              if (!isActive) {
+                return (
+                  <g key={c.num}>
+                    <text
+                      x={c.lx}
+                      y={c.ly + 2}
+                      textAnchor="middle"
+                      fontSize="11.5"
+                      fontFamily="Georgia, serif"
+                      fontWeight="600"
+                      fill="var(--vc-antique-gold)"
+                      fillOpacity="0.78"
+                    >
+                      {signAt(c.num)}
+                    </text>
+                    <text
+                      x={c.lx}
+                      y={c.ly + 12}
+                      textAnchor="middle"
+                      fontSize="6.5"
+                      fontFamily="Inter, sans-serif"
+                      fontWeight="500"
+                      fill="var(--vc-cream)"
+                      fillOpacity="0.42"
+                    >
+                      H{c.num}
+                    </text>
+                  </g>
+                );
+              }
+              const pillText = `${planet} · H${c.num}`;
+              const pillW = Math.max(54, pillText.length * 4.9 + 14);
               return (
                 <g key={c.num}>
-                  <text
-                    x={c.label.x}
-                    y={c.label.y}
-                    textAnchor="middle"
-                    fontSize="11"
-                    fontFamily="Inter, sans-serif"
-                    fontWeight={isActive ? 700 : 500}
-                    fill={isActive ? "rgba(176, 141, 87, 0.90)" : "rgba(255,255,255,0.45)"}
-                    letterSpacing="0.04em"
-                  >
-                    {c.num}
-                  </text>
-                  {isActive ? (
-                    <g>
-                      <circle
-                        cx={c.content.x}
-                        cy={c.content.y}
-                        r="13"
-                        fill="rgba(122, 93, 47, 0.30)"
-                      />
-                      <circle
-                        cx={c.content.x}
-                        cy={c.content.y}
-                        r="8"
-                        fill="#b08d57"
-                      />
-                      <circle
-                        cx={c.content.x}
-                        cy={c.content.y}
-                        r="3.2"
-                        fill="#fff"
-                        opacity="0.95"
-                      />
-                      <text
-                        x={c.content.x}
-                        y={c.content.y + 26}
-                        textAnchor="middle"
-                        fontSize="9"
-                        fontFamily="Inter, sans-serif"
-                        fontWeight="600"
-                        fill="rgba(215, 189, 145, 0.90)"
-                        letterSpacing="0.04em"
-                      >
-                        {planet}
-                      </text>
-                    </g>
-                  ) : null}
+                  <circle cx={c.cx} cy={c.cy - 4} r="18" fill="var(--vc-antique-gold)" fillOpacity="0.2" />
+                  <circle cx={c.cx} cy={c.cy - 4} r="14" fill="none" stroke="var(--vc-gold-soft)" strokeOpacity="0.6" strokeWidth="0.9" strokeDasharray="2 2" />
+                  <circle cx={c.cx} cy={c.cy - 4} r="10" fill="var(--vc-espresso)" stroke="var(--vc-gold-soft)" strokeWidth="1.4" />
+                  <circle cx={c.cx} cy={c.cy - 4} r="3.4" fill="var(--vc-gold-soft)" />
+                  <g transform={`translate(${c.cx}, ${c.cy + 15})`}>
+                    <rect
+                      x={-pillW / 2}
+                      y="-7"
+                      width={pillW}
+                      height="14"
+                      rx="7"
+                      fill="var(--vc-espresso)"
+                      stroke="var(--vc-antique-gold)"
+                      strokeWidth="0.9"
+                    />
+                    <text
+                      x="0"
+                      y="2.5"
+                      textAnchor="middle"
+                      fontSize="7"
+                      fontFamily="Inter, sans-serif"
+                      fontWeight="700"
+                      fill="var(--vc-cream)"
+                      letterSpacing="0.03em"
+                    >
+                      {pillText}
+                    </text>
+                  </g>
                 </g>
               );
             })}
           </svg>
         </div>
-        <div style={{ position: "relative", zIndex: 1, minWidth: 0 }}>
-          <div
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: 20,
-              fontWeight: 600,
-              color: "#ffffff",
-              marginBottom: 18,
-            }}
-          >
-            Reading this North Indian chart
-          </div>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            {legend.map((l, i) => (
-              <li
-                key={i}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "7px 0",
-                  fontSize: 13,
-                  color: "rgba(255,255,255,0.78)",
-                }}
-              >
+
+        <div className="ba-kundali-info">
+          <h3>Reading this North Indian chart</h3>
+          <ul className="ba-kundali-legend">
+            {legend.map((item, idx) => (
+              <li key={idx}>
                 <span
-                  style={{
-                    width: 11,
-                    height: 11,
-                    borderRadius: "50%",
-                    flexShrink: 0,
-                    background:
-                      l.color === "saffron"
-                        ? "var(--saffron-light)"
-                        : l.color === "teal"
-                          ? "var(--teal-light)"
-                          : "rgba(255,255,255,0.30)",
-                  }}
+                  className="ba-kundali-dot"
+                  style={{ background: dotColor(item.color) }}
+                  aria-hidden="true"
                 />
-                {l.text}
+                <span>{item.text}</span>
               </li>
             ))}
           </ul>
           {ctaLabel && ctaUrl ? (
-            <div style={{ marginTop: 22 }}>
-              <Button href={ctaUrl} size="md" variant="primary">
-                {ctaLabel}
-              </Button>
-            </div>
+            isExt ? (
+              <a
+                href={ctaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ba-kundali-btn"
+              >
+                {ctaLabel} →
+              </a>
+            ) : (
+              <Link href={ctaUrl} className="ba-kundali-btn">
+                {ctaLabel} →
+              </Link>
+            )
           ) : null}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

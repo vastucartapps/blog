@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { writeWideCard } from "../lib/svg/wide-card";
 import { buildNumerologyHeroCardSvg } from "../lib/svg/numerology-hero-card";
 import { buildNumerologyMandalaSvg } from "../lib/svg/numerology-mandala";
 import {
@@ -267,11 +268,7 @@ async function processPost(jsonPath: string) {
       .resize(1060, 1048, { fit: "contain", background: "#efe2c6" })
       .webp({ quality: 92 })
       .toFile(heroWebpPath);
-    await sharp(Buffer.from(heroSvg), { density: 144 })
-      .resize(1200, 1180, { fit: "contain", background: "#efe2c6" })
-      .extract({ left: 0, top: 275, width: 1200, height: 630 })
-      .webp({ quality: 92 })
-      .toFile(heroOgPath);
+    await writeWideCard(heroSvg, "mandala", heroOgPath);
   }
 
   // 2. CAREER INFOGRAPHIC 1200×800

@@ -1,0 +1,206 @@
+/* ============================================================================
+   VastuCart Blog — Heritage Noir Tag Collection Stylesheet (Bound Template)
+   Applies to ALL /tag/[slug] routes.
+   ============================================================================ */
+
+.vc-tg-page {
+  --tg-ox: #4e0f13;
+  --tg-gold: #b08d57;
+  --tg-gold-aa: #7a5d2f;
+  --tg-ivory: #f5f0e7;
+  --tg-ink: #2c1618;
+  --tg-body: #3a2a24;
+  --tg-muted: #65554b;
+  --tg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  background: var(--tg-ivory) url('/heritage/quatrefoil-linen-bg.webp') repeat 0 0 / 420px 420px;
+  color: var(--tg-ink);
+  overflow-x: clip;
+}
+.vc-tg-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+
+.vc-tg-hero {
+  position: relative;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #faf4e8 0%, #f5ece0 100%);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.36);
+}
+.vc-tg-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 0;
+  pointer-events: none;
+}
+.vc-tg-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(247, 239, 224, 0.96) 0%, rgba(247, 239, 224, 0.78) 38%, rgba(247, 239, 224, 0.16) 60%, rgba(247, 239, 224, 0) 76%),
+    linear-gradient(180deg, rgba(247, 239, 224, 0.04) 0%, rgba(247, 239, 224, 0) 80%, rgba(245, 240, 231, 0.82) 100%);
+}
+.vc-tg-hero-in {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 50px 28px 60px;
+}
+.vc-tg-hero-copy { max-width: 580px; }
+.vc-tg-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 12.5px; color: var(--tg-muted); }
+.vc-tg-crumb a { color: var(--tg-gold-aa); text-decoration: none; }
+.vc-tg-crumb a:hover { color: var(--tg-ox); text-decoration: underline; }
+.vc-tg-title {
+  margin: 0;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--tg-ox);
+}
+.vc-tg-title em { font-style: italic; color: #7a1c24; }
+.vc-tg-lotus { display: flex; align-items: center; gap: 10px; max-width: 280px; margin: 12px 0; color: var(--tg-gold); }
+.vc-tg-lotus::before, .vc-tg-lotus::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.72)); }
+.vc-tg-lotus::after { background: linear-gradient(90deg, rgba(176, 141, 87, 0.72), transparent); }
+.vc-tg-sub { margin: 0; font-size: 15.5px; line-height: 1.62; color: var(--tg-body); max-width: 50ch; }
+
+.vc-tg-body { padding: 32px 0 64px; }
+.vc-tg-count-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 26px; }
+.vc-tg-count-row::before, .vc-tg-count-row::after { content: ''; flex: 1; max-width: 140px; height: 1px; background: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.72)); }
+.vc-tg-count-row::after { background: linear-gradient(90deg, rgba(176, 141, 87, 0.72), transparent); }
+.vc-tg-count-pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 20px 6px 7px; border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f1e3c7 100%);
+  border: 1.25px solid rgba(176, 141, 87, 0.78); color: var(--tg-ox); font-size: 14.5px;
+  box-shadow: 0 6px 16px rgba(44, 22, 16, 0.08);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.vc-tg-count-ico {
+  width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #6d1f24 0%, #3b1014 100%); color: #f4d89f; border: 1px solid #d4ae6a;
+}
+
+.vc-tg-list {
+  background: linear-gradient(180deg, #fffdf8 0%, #faf3e5 100%);
+  border: 1px solid rgba(176, 141, 87, 0.52);
+  border-radius: 16px;
+  padding: 4px 24px;
+  box-shadow: 0 10px 26px rgba(44, 22, 16, 0.06);
+}
+.vc-tg-row {
+  display: grid; grid-template-columns: 148px 118px minmax(0, 1fr) 24px;
+  gap: 18px; align-items: center; padding: 15px 0;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.28);
+  text-decoration: none; color: inherit;
+}
+.vc-tg-row:last-child { border-bottom: 0; }
+.vc-tg-row:hover .vc-tg-row-title { color: #7a1c24; }
+.vc-tg-row-pic {
+  position: relative; width: 148px; height: 78px; border-radius: 10px;
+  overflow: hidden; background: #2c1618; border: 1px solid rgba(176, 141, 87, 0.44);
+}
+.vc-tg-row-pic img { object-fit: cover; object-position: center; transition: transform 420ms var(--tg-ease); }
+.vc-tg-row-pic.is-medallion {
+  background: radial-gradient(circle at center, #fdfaf2 0%, #f3e7d1 100%);
+  border-color: rgba(176, 141, 87, 0.56);
+}
+.vc-tg-row-pic.is-medallion img { object-fit: contain; padding: 6px; }
+.vc-tg-row:hover .vc-tg-row-pic img { transform: scale(1.06); }
+.vc-tg-badge {
+  display: inline-flex; align-items: center; justify-content: center; padding: 5px 12px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  background: linear-gradient(180deg, #b8450f 0%, #9f3509 100%); border: 1px solid #7c2d12; color: #fffbf2;
+}
+.vc-tg-badge.is-num { background: linear-gradient(180deg, #fffdf8 0%, #f1e2c5 100%); border-color: #b08d57; color: #4e0f13; }
+.vc-tg-row-title { display: block; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 22px; font-weight: 700; line-height: 1.18; color: var(--tg-ox); }
+.vc-tg-row-desc { margin: 4px 0 0; font-size: 13.8px; line-height: 1.48; color: #4d3d36; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vc-tg-row-arr { color: var(--tg-gold-aa); display: inline-flex; justify-content: center; }
+
+/* Solid-backed heading plaque + 5-col PAINTED image topic cards */
+.vc-tg-sec-head {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  max-width: fit-content; margin: 44px auto 24px; padding: 12px 26px; border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f6ecda 100%);
+  border: 1px solid rgba(176, 141, 87, 0.54);
+  box-shadow: 0 8px 22px rgba(44, 22, 16, 0.06);
+}
+.vc-tg-sec-head h2 { margin: 0; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: clamp(24px, 2.5vw, 32px); font-weight: 700; color: #4a0e12; }
+
+.vc-tg-topics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.vc-tg-topic {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5ebd8 100%);
+  border: 1px solid rgba(176, 141, 87, 0.54);
+  box-shadow: 0 8px 20px rgba(44, 22, 16, 0.07);
+  text-decoration: none; color: var(--tg-ox);
+  transition: transform 220ms var(--tg-ease), box-shadow 220ms var(--tg-ease), border-color 180ms ease;
+}
+.vc-tg-topic:hover { transform: translateY(-4px); border-color: var(--tg-ox); box-shadow: 0 14px 28px rgba(44, 22, 16, 0.13); }
+.vc-tg-topic-pic { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #2c1618; overflow: hidden; }
+.vc-tg-topic-pic img { object-fit: cover; transition: transform 420ms var(--tg-ease); }
+.vc-tg-topic:hover .vc-tg-topic-pic img { transform: scale(1.06); }
+.vc-tg-topic strong {
+  padding: 13px 12px; text-align: center;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 18px; font-weight: 700; line-height: 1.15;
+}
+
+.vc-tg-foot-nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 42px; padding-top: 24px; border-top: 1px solid rgba(176, 141, 87, 0.36); }
+.vc-tg-btn-parch, .vc-tg-btn-ox {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px;
+  border-radius: 999px; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 15.5px; font-weight: 700; text-decoration: none;
+}
+.vc-tg-btn-parch { background: linear-gradient(180deg, #fdfaf2 0%, #f2e4ca 100%); color: var(--tg-ox); border: 1.25px solid var(--tg-gold); }
+.vc-tg-btn-ox { background: linear-gradient(180deg, #6d1820 0%, #4e0f13 100%); color: #fdf5e4; border: 1.25px solid #c99e57; }
+
+@media (max-width: 1023.98px) {
+  .vc-tg-row { grid-template-columns: 120px minmax(0, 1fr) 22px; gap: 14px; }
+  .vc-tg-row-pic { width: 120px; height: 63px; }
+  .vc-tg-badge { justify-self: start; }
+  .vc-tg-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639.98px) {
+  .vc-tg-container { padding: 0 16px; }
+  .vc-tg-hero { min-height: 360px; align-items: flex-end; }
+  .vc-tg-hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(248, 241, 228, 0.36) 0%, rgba(248, 241, 228, 0.78) 38%, rgba(246, 238, 224, 0.94) 72%, rgba(245, 240, 231, 0.98) 100%),
+      linear-gradient(90deg, rgba(248, 241, 228, 0.88) 0%, rgba(248, 241, 228, 0.44) 68%, rgba(248, 241, 228, 0.14) 100%);
+  }
+  .vc-tg-hero-in { padding: 68px 16px 28px; }
+  .vc-tg-count-row::before, .vc-tg-count-row::after { display: none; }
+  .vc-tg-list { background: transparent; border: 0; box-shadow: none; padding: 0; display: grid; gap: 18px; }
+  .vc-tg-row {
+    grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 14px 16px;
+    border-radius: 16px; background: linear-gradient(180deg, #fffdf8 0%, #f6ecda 100%);
+    border: 1px solid rgba(176, 141, 87, 0.56); box-shadow: 0 8px 20px rgba(44, 22, 16, 0.08);
+  }
+  .vc-tg-row:last-child { border-bottom: 1px solid rgba(176, 141, 87, 0.56); }
+  .vc-tg-row-pic { width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+  .vc-tg-badge { justify-self: start; }
+  .vc-tg-row-arr { display: none; }
+  .vc-tg-topics { grid-template-columns: 1fr; gap: 16px; }
+  .vc-tg-foot-nav { flex-direction: column; }
+  .vc-tg-btn-parch, .vc-tg-btn-ox { width: 100%; }
+}
+
+/* Tablet: picture and arrow span the row, the category badge sits above the
+   title. Four items in three columns left the text a 22px wide column. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .vc-tg-row { row-gap: 6px; }
+  .vc-tg-row > :nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  .vc-tg-row > :nth-child(2) { grid-column: 2; grid-row: 1; }
+  .vc-tg-row > :nth-child(3) { grid-column: 2; grid-row: 2; min-width: 0; }
+  .vc-tg-row > :nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
+}

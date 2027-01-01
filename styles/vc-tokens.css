@@ -1,0 +1,196 @@
+/* ============================================================================
+   VastuCart 2027 — Heritage Noir Tokens & Fixed Header/Footer Geometry
+   Source of truth: common/palette/palette-2027.json
+   Rules: 00-GATEKEEPER-RULEBOOK.md (§2 Palette Lock, §3 Fixed Heights)
+   ============================================================================ */
+
+:root {
+  /* --- Darker (Heritage Noir) --- */
+  --vc-espresso: #201817;
+  --vc-oxblood: #432326;
+  --vc-cordovan: #65363a;
+  --vc-rosewood: #85534a;
+  --vc-charcoal: #2c2522;
+
+  /* --- Accent (Gold) --- */
+  --vc-champagne: #b08d57;
+  --vc-gold-aa: #7a5d2f;       /* Accessible gold text on light ivory (WCAG AA) */
+  --vc-gold-dark: #664d27;
+  --vc-antique-gold: #d7bd91;
+  --vc-gold-soft: #e9dbbb;
+
+  /* --- Lighter (Surfaces) --- */
+  --vc-ivory: #f5f0e7;
+  --vc-cream: #f8f3ea;
+  --vc-pure-cream: #fcfaf5;
+  --vc-limestone: #ddd2c2;
+  --vc-stone-muted: #66584f;   /* Secondary body text on ivory (AA >= 4.5:1) */
+
+  /* --- Global Standard Fixed Geometry (ALL sites & pages — Rulebook §3.2) --- */
+  --vc-header-top-h: 40px;
+  --vc-header-main-h: 88px;
+  --vc-header-nav-h: 52px;
+  --vc-header-h: calc(var(--vc-header-top-h) + var(--vc-header-main-h) + var(--vc-header-nav-h)); /* 180px */
+  --vc-header-mobile-top-h: 36px;
+  --vc-header-mobile-main-h: 64px;
+  --vc-header-mobile-h: calc(var(--vc-header-mobile-top-h) + var(--vc-header-mobile-main-h)); /* 100px */
+  --vc-hero-h: 510px;          /* Standard desktop landing hero height */
+  --vc-hero-mob-photo-h: 228px; /* Option B Seamless Vertical Dissolve (mobile) */
+  --vc-hero-tab-photo-h: 290px; /* Option B Seamless Vertical Dissolve (tablet) */
+  --vc-section-py: 60px;       /* Balanced desktop section padding */
+  --vc-section-py-mob: 42px;   /* Balanced mobile section padding */
+
+  /* --- Fixed Footer Geometry (fixed bands, rows & columns) --- */
+  --vc-footer-main-h: 420px;
+  --vc-footer-eco-h: 224px;
+  --vc-footer-legal-h: 52px;
+  --vc-footer-h: calc(var(--vc-footer-main-h) + var(--vc-footer-eco-h) + var(--vc-footer-legal-h)); /* 696px */
+  --vc-footer-card-w: 288px;
+  --vc-footer-eco-card-h: 104px;
+
+  /* --- Typography --- */
+  --vc-font-serif: "Cormorant Garamond", "Lora", Georgia, "Times New Roman", serif;
+  --vc-font-sans: "Inter", "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+
+  /* --- Layout & Motion --- */
+  --vc-max-w: 1360px;
+  --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vc-dur: 200ms;
+
+  /* --- Semantic Aliases --- */
+  --vc-bg-top-bar: linear-gradient(90deg, var(--vc-espresso) 0%, var(--vc-oxblood) 50%, var(--vc-espresso) 100%);
+  --vc-bg-nav-bar: linear-gradient(180deg, var(--vc-oxblood) 0%, var(--vc-espresso) 100%);
+  --vc-bg-footer-dark: radial-gradient(ellipse at 50% 0%, #52292e 0%, var(--vc-oxblood) 45%, var(--vc-espresso) 100%);
+  --vc-bg-gold-btn: linear-gradient(180deg, var(--vc-gold-soft) 0%, var(--vc-antique-gold) 38%, var(--vc-champagne) 100%);
+  --vc-bg-oxblood-btn: linear-gradient(180deg, var(--vc-cordovan) 0%, var(--vc-oxblood) 55%, var(--vc-espresso) 100%);
+  --vc-border-gold-subtle: rgba(215, 189, 145, 0.32);
+  --vc-border-gold-mid: rgba(176, 141, 87, 0.55);
+  --vc-shadow-soft: 0 2px 10px rgba(32, 24, 23, 0.08);
+  --vc-shadow-btn: 0 4px 14px rgba(32, 24, 23, 0.28);
+}
+
+/* Base guards — zero accidental horizontal overflow */
+.vc-shell-header,
+.vc-shell-footer {
+  font-family: var(--vc-font-sans);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.vc-shell-header *,
+.vc-shell-footer * {
+  box-sizing: border-box;
+}
+
+/* Skip to content (WCAG 2.1 AA) */
+.vc-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--vc-espresso);
+  color: var(--vc-cream);
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom-right-radius: 8px;
+  border: 1px solid var(--vc-antique-gold);
+  text-decoration: none;
+}
+.vc-skip-link:focus {
+  left: 0;
+  outline: 2px solid var(--vc-antique-gold);
+  outline-offset: 2px;
+}
+
+/* Ornate scalloped ogee-arched heritage card (Ecosystem cards — approved layout parity) */
+.vc-eco-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--vc-footer-eco-card-h);
+  padding: 16px 8px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--vc-charcoal);
+  text-decoration: none;
+  transition: transform var(--vc-dur) var(--vc-ease), filter var(--vc-dur) var(--vc-ease);
+}
+.vc-eco-card-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(32, 24, 23, 0.08));
+}
+.vc-eco-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.vc-eco-card:hover,
+.vc-eco-card:focus-visible {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 6px 14px rgba(176, 141, 87, 0.22));
+  outline: none;
+}
+
+/* Notched metallic gold Home anchor tile */
+.vc-home-notched {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 38px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #f3e6c6 0%, var(--vc-antique-gold) 48%, var(--vc-champagne) 100%);
+  color: var(--vc-espresso);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: transform var(--vc-dur) var(--vc-ease), filter var(--vc-dur) var(--vc-ease);
+}
+.vc-home-notched::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(32, 24, 23, 0.2);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  pointer-events: none;
+}
+.vc-home-notched:hover {
+  transform: scale(1.05);
+  filter: brightness(1.06);
+}
+
+/* Ornate double-border Heritage Noir footer brand card */
+.vc-brand-frame {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(176, 141, 87, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(32, 24, 23, 0.76) 0%, rgba(32, 24, 23, 0.92) 100%);
+  border: 1px solid rgba(215, 189, 145, 0.72);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 4px rgba(32, 24, 23, 0.52),
+    inset 0 0 0 5px rgba(215, 189, 145, 0.24),
+    0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .vc-eco-card,
+  .vc-shell-header *,
+  .vc-shell-footer * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

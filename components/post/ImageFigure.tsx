@@ -36,8 +36,8 @@ export function ImageFigure({
         margin: "2.5rem 0",
         borderRadius: 16,
         overflow: "hidden",
-        border: "1px solid var(--border)",
-        background: "var(--cream-2)",
+        border: "1px solid rgba(176, 141, 87, 0.54)",
+        background: "linear-gradient(180deg, #fffdf8 0%, #f6ecda 100%)",
         boxShadow: "0 18px 50px -28px rgba(67, 35, 38, 0.25)",
       }}
     >

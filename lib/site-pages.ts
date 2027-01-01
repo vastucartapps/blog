@@ -10,7 +10,8 @@
 // When a missing guide is published, its links appear by themselves.
 //
 // Server only: it reads content/ and public/ from disk.
-// Guard: scripts/check-built-links.ts reads every link in the finished build.
+// Guards: npm run test:links (this rule) and, after a build,
+// npm run check:links (every link in the finished pages).
 // ─────────────────────────────────────────────────────────────────
 
 import fs from "node:fs";

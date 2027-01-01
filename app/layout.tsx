@@ -3,6 +3,7 @@ import Script from "next/script";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { RouteTracker } from "@/components/analytics/route-tracker";
 import { WebVitalsReporter } from "@/components/analytics/web-vitals-reporter";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { GA_ENABLED } from "@/lib/analytics/config";
 import { SITE_URL } from "@/lib/utils";
 import "@/styles/globals.css";
@@ -139,6 +140,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        <BackToTop />
         {GA_ENABLED ? <RouteTracker /> : null}
         {GA_ENABLED ? <WebVitalsReporter /> : null}
       </body>

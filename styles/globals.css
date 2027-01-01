@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400&display=swap');
+@import "./vc-tokens.css";
 @import "tailwindcss";
 
 @theme inline {
@@ -95,7 +96,7 @@
 /* ── BASE */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; -webkit-font-smoothing: antialiased; }
-html, body { overflow-x: hidden; max-width: 100vw; }
+html, body { overflow-x: clip; max-width: 100vw; }
 body {
   font-family: var(--font-body);
   background: var(--cream);
@@ -110,43 +111,17 @@ body > * { max-width: 100vw; }
 p, li, td, span { overflow-wrap: anywhere; word-break: break-word; }
 
 /* Tables on mobile: wrap in scrollable container, don't break the page */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 
 /* Responsive grid helpers used by stat-strips, info-grids etc */
-.responsive-stat-grid {
-  display: grid;
-  gap: 12px;
-}
-@media (max-width: 639px) {
-  .responsive-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 640px) {
-  .responsive-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-}
 
 /* Kundali visual: stack vertically below 768px so the chart and
    legend each get full width on mobile. Above 768px show side by side. */
-.kundali-visual-grid { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) {
-  .kundali-visual-grid {
-    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-    padding: 2.5rem !important;
-  }
-}
 
 /* Stat strip: reduce padding on mobile so 4 cells can fit */
-.stat-strip-grid .stat-cell { padding: 1.25rem 0.6rem; }
-@media (min-width: 640px) {
-  .stat-strip-grid .stat-cell { padding: 1.5rem 1rem; }
-}
-@media (min-width: 1024px) {
-  .stat-strip-grid .stat-cell { padding: 1.75rem 1.25rem; }
-}
 
 /* Info-grid + effects-grid + related-posts cards already use auto-fit
    minmax which collapses to 1 column at narrow widths; just ensure
    their containers don't enforce excessive padding */
-.post-card { max-width: 100%; }
 
 /* Article images respect viewport */
 article img, main img { max-width: 100%; height: auto; }
@@ -155,81 +130,12 @@ article img, main img { max-width: 100%; height: auto; }
    Desktop (≥640px): 4-column grid header + rows
    Mobile (<640px): each row becomes a card with inline labels
 */
-.dasha-card {
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: #ffffff;
-  box-shadow: 0 22px 60px -32px rgba(67, 35, 38, 0.30);
-  overflow: hidden;
-  max-width: 100%;
-}
 
 /* Header — desktop only */
-.dasha-header {
-  display: none;
-}
-@media (min-width: 640px) {
-  .dasha-header {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr 2.4fr 1.4fr;
-    gap: 16px;
-    padding: 16px 22px;
-    background: var(--cream-2);
-    border-bottom: 1px solid var(--border);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--on-light-3);
-  }
-}
 
 /* Row — mobile = stacked cell card, desktop = grid row */
-.dasha-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 18px 18px;
-  background: #ffffff;
-  align-items: start;
-  font-size: 13.5px;
-}
-.dasha-row[data-highlight="true"] {
-  background: var(--saffron-pale);
-}
-@media (min-width: 640px) {
-  .dasha-row {
-    grid-template-columns: 1.2fr 0.8fr 2.4fr 1.4fr;
-    gap: 16px;
-    padding: 18px 22px;
-    align-items: center;
-  }
-}
 
 /* Cell — on mobile: label + value stacked. On desktop: just the value (label hidden). */
-.dasha-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.dasha-label {
-  display: block;
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--on-light-4);
-}
-@media (min-width: 640px) {
-  .dasha-label {
-    display: none;
-  }
-}
-.dasha-value {
-  font-size: 13.5px;
-  line-height: 1.55;
-}
 
 /* ── TYPOGRAPHY */
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.25; color: var(--on-light-1); letter-spacing: -0.01em; }
@@ -254,64 +160,24 @@ strong { font-weight: 600; }
 .diamond-bg h1, .diamond-bg h2, .diamond-bg h3, .diamond-bg h4 { color: var(--on-dark-1); }
 .diamond-bg p { color: var(--on-dark-2); }
 
-.diamond-bg-soft {
-  background-color: transparent;
-  background-image:
-    linear-gradient(45deg, rgba(255,255,255,.018) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255,255,255,.018) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.018) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.018) 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-}
-
 /* ── LAYOUT WRAPPERS — guaranteed-correct centering, no Tailwind arbitrary values. */
-.wrap-page    { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
-.wrap-wide    { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-.wrap-article { max-width: 860px;  margin: 0 auto; padding: 0 1.25rem; }
-.wrap-hero    { max-width: 860px;  margin: 0 auto; padding: 3rem 1.25rem 2.5rem; }
-.wrap-hero-lg { max-width: 1120px; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
-
-@media (min-width: 640px) {
-  .wrap-page    { padding: 0 1.5rem; }
-  .wrap-wide    { padding: 0 1.5rem; }
-  .wrap-article { padding: 0 2rem; }
-  .wrap-hero    { padding: 3.5rem 2rem 3rem; }
-  .wrap-hero-lg { padding: 5rem 2rem 4rem; }
-}
-@media (min-width: 1024px) {
-  .wrap-page    { padding: 0 2rem; }
-  .wrap-wide    { padding: 0 2.5rem; }
-  .wrap-article { padding: 0 2.5rem; }
-  .wrap-hero    { padding: 4rem 2.5rem 3.5rem; }
-  .wrap-hero-lg { padding: 6rem 2.5rem 5rem; }
-}
 
 /* Fluid display typography for hero, scales without Tailwind arbitrary values. */
-.hero-display { font-size: clamp(28px, 5.2vw, 58px); line-height: 1.08; letter-spacing: -0.01em; }
-.hero-display-sm { font-size: clamp(26px, 4.2vw, 42px); line-height: 1.18; letter-spacing: -0.01em; }
-.hero-body { font-size: clamp(14px, 1.1vw, 16px); line-height: 1.78; font-weight: 300; }
 .section-h { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
 
 /* Edge-to-edge sections vs wrapped content. */
-.bleed-dark { background-color: var(--dark); width: 100%; }
 
 /* Card hover micro-interactions */
-.cat-card:hover, .post-card:hover, .featured-card:hover, .gem-card:hover {
+.gem-card:hover {
   transform: translateY(-3px);
   border-color: var(--teal-light) !important;
   box-shadow: 0 28px 70px -22px rgba(67, 35, 38, 0.32) !important;
 }
-.stat-cell:hover { background: var(--teal-pale); }
 .tool-card:hover {
   transform: translateY(-2px);
   border-color: var(--teal) !important;
   background: var(--teal-pale) !important;
   box-shadow: 0 20px 44px -22px rgba(67, 35, 38, 0.28) !important;
-}
-.sub-chip:hover {
-  border-color: var(--teal) !important;
-  color: var(--teal) !important;
 }
 .yantra-card {
   transition: border-color .2s, box-shadow .2s;
@@ -333,49 +199,6 @@ strong { font-weight: 600; }
    Desktop (≥1024):  classic 4-col footer, brand wider on the left,
                      three single-column lists on the right.
 */
-.footer-pad { padding-top: 3rem; padding-bottom: 2.5rem; }
-.footer-grid {
-  display: grid;
-  gap: 36px 32px;
-  grid-template-columns: 1fr;
-}
-.footer-col p { margin: 0; }
-.footer-list {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 20px;
-  font-size: 13px;
-}
-.footer-bottom {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255,255,255,0.10);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-}
-@media (min-width: 640px) {
-  .footer-pad { padding-top: 3.5rem; padding-bottom: 3rem; }
-  .footer-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 36px 40px;
-  }
-  .footer-brand { grid-column: 1 / -1; max-width: 540px; }
-  .footer-list { grid-template-columns: 1fr; gap: 10px; }
-  .footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
-}
-@media (min-width: 1024px) {
-  .footer-pad { padding-top: 4rem; padding-bottom: 3.5rem; }
-  .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 48px;
-  }
-  .footer-brand { grid-column: auto; max-width: none; }
-}
 
 /* ── RESPONSIVE PATTERN LIBRARY — single source of truth.
    Every multi-column card / grid / table on the site uses one of these.
@@ -462,42 +285,18 @@ strong { font-weight: 600; }
   gap: 18px;
   padding: 1.5rem 1.25rem;
 }
-.author-card > .author-card-body { width: 100%; min-width: 0; }
 @media (min-width: 640px) {
   .author-card { flex-direction: row; align-items: flex-start; gap: 28px; padding: 2rem; }
-  .author-card > .author-card-body { flex: 1 1 0%; width: auto; }
 }
 
 /* Author profile hero (full page). Same pattern, larger avatar, centred
    on desktop because the bio is short next to a 156px portrait. */
-.author-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 22px;
-}
-.author-hero > .author-hero-body { width: 100%; min-width: 0; }
-@media (min-width: 640px) {
-  .author-hero { flex-direction: row; align-items: center; gap: 36px; }
-  .author-hero > .author-hero-body { flex: 1 1 0%; width: auto; }
-}
 
 /* ── RELATED POSTS GRID — explicit breakpoints, predictable stacking.
    Mobile (<640):    1 col, cards full width, titles wrap normally
    Tablet (640-1023): 2 cols
    Desktop (≥1024):   3 cols
 */
-.related-posts-grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: 1fr;
-}
-@media (min-width: 640px) {
-  .related-posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
-  .related-posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-}
 
 /* Yantra body must allow long words to break inside narrow columns. */
 .yantra-body { min-width: 0; }
@@ -507,52 +306,10 @@ strong { font-weight: 600; }
   .yantra-body { padding: 1.5rem 1.25rem !important; }
   .yantra-card .diamond-bg { min-height: 200px !important; padding: 1.75rem 1rem !important; }
 }
-.hero-tag-link:hover {
-  background: rgba(122, 93, 47, 0.20) !important;
-  color: var(--saffron-light) !important;
-  border-color: rgba(122, 93, 47, 0.40) !important;
-}
-.hero-meta-link:hover { color: var(--saffron-light) !important; }
-.hero-meta-link:hover strong { color: var(--saffron-light) !important; }
-.stotra-cta:hover {
-  transform: translateY(-1px);
-  background: linear-gradient(180deg, #7a5d2f 0%, #7a5d2f 100%) !important;
-  box-shadow: 0 22px 48px -16px rgba(122, 93, 47, 0.70), inset 0 1px 0 rgba(255,255,255,0.25) !important;
-}
 
 /* Button hover micro-interactions */
 .btn { will-change: transform, box-shadow; }
 .btn:active { transform: translateY(0); }
-
-.btn--primary:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(180deg, #b08d57 0%, #7a5d2f 100%) !important;
-  box-shadow:
-    0 18px 42px -12px rgba(122, 93, 47, 0.65),
-    inset 0 1px 0 rgba(255,255,255,0.40) !important;
-}
-.btn--teal:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(180deg, #9a6e69 0%, #85534a 100%) !important;
-  box-shadow:
-    0 18px 42px -12px rgba(133, 83, 74, 0.65),
-    inset 0 1px 0 rgba(255,255,255,0.30) !important;
-}
-.btn--outline-dark:hover {
-  background: rgba(255,255,255,0.12) !important;
-  border-color: var(--saffron-light) !important;
-  color: var(--saffron-light) !important;
-  transform: translateY(-1px);
-}
-.btn--outline-light:hover {
-  background: var(--cream-2) !important;
-  border-color: var(--teal) !important;
-  color: var(--teal) !important;
-}
-.btn--ghost-sm-saff:hover, .btn--ghost-sm-teal:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-}
 
 /* ── PROSE BLOCK — for rendered article sections */
 .prose-block { font-size: 0.96875rem; line-height: 1.88; color: var(--on-light-2); }
@@ -582,3 +339,49 @@ strong { font-weight: 600; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--cream-2); }
 ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+
+
+/* Global Floating Back-to-Top Medallion Button (strictly vc-tokens.css) */
+.vc-back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 55;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--vc-antique-gold);
+  background: var(--vc-bg-oxblood-btn);
+  color: var(--vc-antique-gold);
+  box-shadow: 0 10px 26px -8px rgba(32, 24, 23, 0.5), 0 0 0 3px rgba(248, 243, 234, 0.72);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 200ms var(--vc-ease), transform 200ms var(--vc-ease), background 160ms ease, color 160ms ease;
+}
+.vc-back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.vc-back-to-top:hover {
+  background: var(--vc-bg-gold-btn);
+  color: var(--vc-espresso);
+  transform: translateY(-2px);
+}
+.vc-back-to-top:focus-visible {
+  outline: 2px solid var(--vc-champagne);
+  outline-offset: 3px;
+}
+@media (max-width: 639.98px) {
+  .vc-back-to-top {
+    right: 16px;
+    bottom: 18px;
+    width: 42px;
+    height: 42px;
+  }
+}

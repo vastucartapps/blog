@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
   },
   async headers() {
+    const isProd = process.env.NODE_ENV === "production";
+    const staticCache = isProd
+      ? "public, max-age=31536000, immutable"
+      : "no-store, must-revalidate";
     return [
       {
         source: "/favicon.ico",
@@ -22,11 +26,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/_next/static/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        headers: [{ key: "Cache-Control", value: staticCache }],
       },
       {
         source: "/_next/image/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        headers: [{ key: "Cache-Control", value: staticCache }],
       },
       {
         source: "/og/:path*",

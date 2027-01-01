@@ -109,9 +109,9 @@ content/{category}/{subcategory}/{slug}.json
 ## 4. `tags` field
 
 8 to 12 tags, every tag is a real entity or a real long-tail query
-fragment. Tags become hero tag chips. Tags whose label resolves via
-`resolveEntityLink()` automatically render as internal links — that
-is the bridge between tags and clusters.
+fragment. Every tag gets a `/tag/{slug}` page. Hero chips (`hero.tags`)
+are a separate list: a chip links only when `labelHref()` finds a guide
+or a tag page for it, so reuse the wording of `tags` to get a link.
 
 ## 5. `meta` block
 
@@ -270,8 +270,8 @@ Every post must include:
 - ≥ 1 link to author page
 - ≥ 1 link to category landing
 - ≥ 1 link to subcategory landing
-- Hero tags + meta items resolve via `resolveEntityLink()` for
-  known entities
+- Hero tags resolve via `labelHref()`: a link when the page exists,
+  plain text when it does not
 
 ## 8b. GEO / AEO answer blocks (added 2026-05-29, additive)
 

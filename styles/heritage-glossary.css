@@ -1,0 +1,62 @@
+/* ============================================================================
+   VastuCart Blog — Heritage Noir Sanskrit Glossary Stylesheet
+   Applies to /glossary
+   ============================================================================ */
+
+.vc-gl-page {
+  --gl-ox: #4e0f13;
+  --gl-gold: #b08d57;
+  --gl-gold-aa: #7a5d2f;
+  --gl-ivory: #f5f0e7;
+  --gl-ink: #2c1618;
+  --gl-body: #3a2a24;
+  --gl-muted: #65554b;
+  background: var(--gl-ivory) url('/heritage/quatrefoil-linen-bg.webp') repeat 0 0 / 420px 420px;
+  color: var(--gl-ink);
+  overflow-x: clip;
+}
+.vc-gl-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+.vc-gl-hero { position: relative; min-height: 410px; display: flex; align-items: center; overflow: hidden; background: linear-gradient(180deg, #faf4e8 0%, #f5ece0 100%); border-bottom: 1px solid rgba(176, 141, 87, 0.36); }
+.vc-gl-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: 0; pointer-events: none; }
+.vc-gl-hero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(247, 239, 224, 0.96) 0%, rgba(247, 239, 224, 0.78) 38%, rgba(247, 239, 224, 0.16) 60%, rgba(247, 239, 224, 0) 76%), linear-gradient(180deg, rgba(247, 239, 224, 0.04) 0%, rgba(247, 239, 224, 0) 80%, rgba(245, 240, 231, 0.82) 100%); }
+.vc-gl-hero-in { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin: 0 auto; padding: 50px 28px 60px; }
+.vc-gl-hero-copy { max-width: 580px; }
+.vc-gl-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 12.5px; color: var(--gl-muted); }
+.vc-gl-crumb a { color: var(--gl-gold-aa); text-decoration: none; }
+.vc-gl-title { margin: 0; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 700; line-height: 1.06; color: var(--gl-ox); }
+.vc-gl-lotus { display: flex; align-items: center; gap: 10px; max-width: 280px; margin: 12px 0; color: var(--gl-gold); }
+.vc-gl-lotus::before, .vc-gl-lotus::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.72)); }
+.vc-gl-lotus::after { background: linear-gradient(90deg, rgba(176, 141, 87, 0.72), transparent); }
+.vc-gl-sub { margin: 0; font-size: 15.5px; line-height: 1.62; color: var(--gl-body); max-width: 50ch; }
+
+.vc-gl-body { padding: 34px 0 64px; }
+.vc-gl-az {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 16px 22px; border-radius: 16px;
+  background: radial-gradient(ellipse 68% 135% at 50% 0%, rgba(229, 198, 135, 0.22) 0%, transparent 65%),
+    repeating-linear-gradient(45deg, rgba(229, 198, 135, 0.03) 0px, rgba(229, 198, 135, 0.03) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(229, 198, 135, 0.03) 0px, rgba(229, 198, 135, 0.03) 1px, transparent 1px, transparent 12px),
+    linear-gradient(90deg, #2d1215 0%, #582328 50%, #2d1215 100%);
+  border: 1.5px solid #d7b26d; box-shadow: 0 14px 28px rgba(32, 24, 23, 0.22); margin-bottom: 26px;
+}
+.vc-gl-az-btn {
+  width: 35px; height: 35px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 16px; font-weight: 700;
+  text-decoration: none; color: #2b1315; background: linear-gradient(180deg, #fdfaf2 0%, #ebd7b0 100%);
+  border: 1px solid #d4ae6a; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+}
+.vc-gl-az-btn:hover { background: linear-gradient(180deg, #f8ebd0 0%, #cfa152 100%); transform: translateY(-2px); }
+.vc-gl-az-btn.is-muted { background: rgba(253, 245, 228, 0.06); color: rgba(232, 205, 151, 0.38); border-color: rgba(215, 178, 109, 0.22); box-shadow: none; pointer-events: none; }
+
+.vc-gl-letter { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; border-radius: 9px; background: var(--gl-ox); color: #fdf5e4; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.vc-gl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+.vc-gl-card { scroll-margin-top: 90px; padding: 18px 20px; border-radius: 14px; background: linear-gradient(180deg, #fffdf8 0%, #f5ebd8 100%); border: 1px solid rgba(176, 141, 87, 0.5); box-shadow: 0 6px 16px rgba(44, 22, 16, 0.06); }
+.vc-gl-card h2 { margin: 0 0 6px; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 22px; font-weight: 700; color: var(--gl-ox); }
+.vc-gl-card p { margin: 0; font-size: 14px; line-height: 1.62; color: var(--gl-body); }
+
+@media (max-width: 639.98px) {
+  .vc-gl-container { padding: 0 16px; }
+  .vc-gl-hero { min-height: 360px; align-items: flex-end; }
+  .vc-gl-hero-scrim { background: linear-gradient(180deg, rgba(248, 241, 228, 0.36) 0%, rgba(248, 241, 228, 0.78) 38%, rgba(246, 238, 224, 0.94) 72%, rgba(245, 240, 231, 0.98) 100%), linear-gradient(90deg, rgba(248, 241, 228, 0.88) 0%, rgba(248, 241, 228, 0.44) 68%, rgba(248, 241, 228, 0.14) 100%); }
+  .vc-gl-hero-in { padding: 68px 16px 28px; }
+  .vc-gl-grid { grid-template-columns: 1fr; }
+}

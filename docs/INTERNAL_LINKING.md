@@ -19,7 +19,19 @@ links exist to:
 2. Distribute link equity across the network (post → relevant subdomain tool).
 3. Help Google understand entity relationships (Mesh Lagna ↔ Mangal ↔ Surya).
 4. Reduce reader friction (next/previous house, related lagnas).
-5. Avoid 404s (every internal link goes through the registry).
+5. Avoid 404s (every internal link is checked by `lib/site-pages.ts`).
+
+## A link needs a page
+
+The helpers below return the address where a page would live, published or not.
+Before rendering a link, ask `lib/site-pages.ts`:
+
+- `labelHref(label)`: guide, else tag page, else `null` for plain text.
+- `withPage(refs)`: drops references whose page does not exist.
+- `pageExists(href)`, `fileExists(src)`: the plain checks.
+
+`npm run test:links` checks the rule. `npm run check:links` reads every link in
+the finished build and fails on any without a page or file. Both run on GitHub.
 
 ## URL contract
 
@@ -29,7 +41,7 @@ links exist to:
 | Category landing             | `/{category}`                                                     | `categoryUrl()`               |
 | Subcategory landing          | `/{category}/{subcategory}`                                       | `subcategoryUrl()`            |
 | Post                         | `/{category}/{subcategory}/{slug}`                                | `postUrl()`                   |
-| Planet-in-house post         | `/jyotish/graha-in-bhava/{planet}-{ordinal}-house-{lagna}-lagna`  | `planetInHouseUrl()`          |
+| Planet-in-house post         | `/jyotish/graha-in-bhava/{planet}-{ordinal}-house-{lagna}-lagna` (Aries uses English planet names: `mars-1st-house-aries-lagna`) | `planetInHouseUrl()`          |
 | Lagna profile (pillar)       | `/jyotish/lagna-profiles/{lagna}-lagna-complete-guide`            | `lagnaProfileUrl()`           |
 | Planet profile (pillar)      | `/jyotish/graha-states/{planet}-complete-guide`                   | `planetProfileUrl()`          |
 | Nakshatra post               | `/jyotish/nakshatra/{slug}`                                       | `nakshatraUrl()`              |
@@ -97,10 +109,9 @@ To be defined per template, but the same principle applies:
 - Every reference to a known entity (lagna name, planet name, sanskrit house
   name, category, subcategory, gemstone, nakshatra) inside post prose, post
   hero tags, post hero meta, info-grid card values, or related-post titles
-  must be a clickable internal link.
-- Use `resolveEntityLink(label)` from `lib/internal-links.ts` to convert a
-  text label into the canonical URL. If it returns `null`, the label is not a
-  recognised entity and should not be linked.
+  must be a clickable internal link when its page exists.
+- Use `labelHref(label)` from `lib/site-pages.ts` to convert a text label into
+  its URL. If it returns `null`, there is no page for it and it stays plain text.
 - Anchor text should match the visible label exactly. Never write
   `Read more about Mesh` if the visible text is `Mesh Lagna`.
 

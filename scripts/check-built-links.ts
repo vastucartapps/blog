@@ -8,7 +8,7 @@
 // links, pictures, share pictures, structured data, feeds, sitemaps.
 //
 // Usage:
-//   npm run build && npx tsx scripts/check-built-links.ts
+//   npm run build && npm run check:links
 //   npx tsx scripts/check-built-links.ts --json out.json   # full list
 // ─────────────────────────────────────────────────────────────────
 

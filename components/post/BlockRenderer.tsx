@@ -100,12 +100,27 @@ export function BlockRenderer({
         })
       : [];
   const verifiedBridges = withPage(bridgeCandidates).slice(0, 3);
-  let navStripInjected = false;
+  const navStripInjected = blocks.some((b) => b.type === "related-posts");
+
+  const SELF_CARD_TYPES = new Set([
+    "prose",
+    "scannable-prose",
+    "tldr",
+    "stat-strip",
+    "astro-glossary",
+    "faq",
+    "cta-band",
+    "cta-inline",
+    "related-posts",
+    "author",
+    "divider",
+  ]);
 
   return (
     <>
       {blocks.map((block, i) => {
-        switch (block.type) {
+        const rendered = (() => {
+          switch (block.type) {
           case "prose":
             return (
               <ProseBlock
@@ -314,7 +329,6 @@ export function BlockRenderer({
                 return { ...p, image };
               },
             );
-            navStripInjected = true;
             return (
               <div key={i}>
                 <NavStrip pillars={pillars} bridges={verifiedBridges} />
@@ -440,7 +454,21 @@ export function BlockRenderer({
             );
           default:
             return null;
-        }
+          }
+        })();
+        if (!rendered) return null;
+        if (block.type === "divider") return rendered;
+        const wrapInCard = !SELF_CARD_TYPES.has(block.type);
+        return (
+          <div
+            key={`wrap-${i}`}
+            id={`sec-${i}`}
+            className={wrapInCard ? "ba-paper-card ba-block-card" : undefined}
+            style={{ scrollMarginTop: 204 }}
+          >
+            {rendered}
+          </div>
+        );
       })}
       {/* Fallback enterprise nav-strip — guaranteed even on posts
           that don't ship a related-posts block. */}

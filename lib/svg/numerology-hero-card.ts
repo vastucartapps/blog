@@ -50,7 +50,7 @@ const PLANETS = {
   budha:   { sanskrit: "Budha",   devanagari: "बुध",   english: "Mercury", glyph: "☿", accent: "#cfa8a0" },
   shukra:  { sanskrit: "Śukra",   devanagari: "शुक्र", english: "Venus",   glyph: "♀", accent: "#efe0de" },
   ketu:    { sanskrit: "Ketu",    devanagari: "केतु",   english: "Ketu",    glyph: "☋", accent: "#c5a88a" },
-  shani:   { sanskrit: "Śani",    devanagari: "शनि",   english: "Saturn",  glyph: "♄", accent: "#9da8ac" },
+  shani:   { sanskrit: "Śani",    devanagari: "शनि",   english: "Saturn",  glyph: "♄", accent: "#c2b5a3" },
   mangal:  { sanskrit: "Maṅgala", devanagari: "मङ्गल", english: "Mars",    glyph: "♂", accent: "#b08d57" },
 } as const satisfies Record<string, NumerologyPlanetMeta>;
 
@@ -80,7 +80,7 @@ function escapeXml(s: string): string {
 // Build N evenly-spaced petals around the centre, first petal pointing
 // straight up. Inner tip at radius 86, outer tip at radius 166. Geometry
 // matches the master template's 6-petal default exactly.
-function buildPetalRing(n: number): string {
+function buildPetalRing(n: number, accent: string): string {
   const step = 360 / n;
   const petals: string[] = [];
   for (let i = 0; i < n; i++) {
@@ -88,8 +88,8 @@ function buildPetalRing(n: number): string {
     petals.push(
       `      <g transform="rotate(${angle.toFixed(4)})">\n` +
       `        <path d="M 0 -86 Q 16 -126 0 -166 Q -16 -126 0 -86 Z"\n` +
-      `              fill="var(--accent-color)" fill-opacity="0.18"\n` +
-      `              stroke="var(--accent-color)" stroke-opacity="0.55" stroke-width="1.4"/>\n` +
+      `              fill="${accent}" fill-opacity="0.18"\n` +
+      `              stroke="${accent}" stroke-opacity="0.55" stroke-width="1.4"/>\n` +
       `      </g>`,
     );
   }
@@ -157,7 +157,7 @@ export function buildNumerologyHeroCardSvg(
     )
     .join("\n");
 
-  const petalRing = buildPetalRing(data.number);
+  const petalRing = buildPetalRing(data.number, planet.accent);
   const accent = planet.accent;
   const N = data.number;
   const planetKey = numberMeta.planet as PlanetSymbolKey;
@@ -197,9 +197,6 @@ export function buildNumerologyHeroCardSvg(
       <stop offset="50%" stop-color="#b08d57"/>
       <stop offset="100%" stop-color="#7a5d2f"/>
     </linearGradient>
-    <style>
-      svg { --accent-color: ${accent}; }
-    </style>
   </defs>
 
   <!-- ===================== LEFT PANEL: deep teal ===================== -->
@@ -229,7 +226,7 @@ export function buildNumerologyHeroCardSvg(
   <text id="numeral-slot" x="60" y="232"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="92" font-weight="500"
-        fill="var(--accent-color)">${N}</text>
+        fill="${accent}">${N}</text>
 
   <text id="archetype-slot" x="60" y="306"
         font-family="Georgia, 'Times New Roman', serif"
@@ -243,21 +240,21 @@ export function buildNumerologyHeroCardSvg(
 
   <line x1="60" y1="396" x2="146" y2="396" stroke="#7a5d2f" stroke-width="2"/>
 
-  <g transform="translate(130 588)">
+  <g transform="translate(130 540)">
     <circle r="66" fill="#f6efe0" stroke="url(#goldLine)" stroke-width="2.2"/>
     <text id="numeral-medallion-slot" x="0" y="24"
           text-anchor="middle"
           font-family="Georgia, 'Times New Roman', serif"
           font-weight="700" font-size="78"
-          fill="var(--accent-color)">${N}</text>
+          fill="#7a5d2f">${N}</text>
   </g>
-  <text id="number-name-slot" x="130" y="688"
+  <text id="number-name-slot" x="130" y="638"
         text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="20"
         fill="#efe2c6">${escapeXml(numberMeta.sanskritName)}</text>
 
-  <g transform="translate(265 588)">
+  <g transform="translate(265 540)">
     <line x1="-77" y1="0" x2="-15" y2="0" stroke="#7a5d2f" stroke-width="1.2"/>
     <line x1="15"  y1="0" x2="77"  y2="0" stroke="#7a5d2f" stroke-width="1.2"/>
     <text x="0" y="7" text-anchor="middle"
@@ -266,14 +263,14 @@ export function buildNumerologyHeroCardSvg(
           fill="#efe2c6">in</text>
   </g>
 
-  <g transform="translate(400 588)">
+  <g transform="translate(400 540)">
     <circle r="66" fill="#2c1618" stroke="url(#goldLine)" stroke-width="2.2"/>
     <circle r="58" fill="none"
-            stroke="var(--accent-color)" stroke-opacity="0.45"
+            stroke="${accent}" stroke-opacity="0.45"
             stroke-width="1"/>
     <g id="planet-glyph-slot">${heroPlanetGlyph}</g>
   </g>
-  <text id="planet-name-slot" x="400" y="688"
+  <text id="planet-name-slot" x="400" y="638"
         text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-style="italic" font-size="20"
@@ -354,7 +351,7 @@ ${petalRing}
           text-anchor="middle"
           font-family="Georgia, 'Times New Roman', serif"
           font-style="italic" font-weight="700" font-size="140"
-          fill="var(--accent-color)">${N}</text>
+          fill="#7a5d2f">${N}</text>
   </g>
 
   <text x="795" y="820"

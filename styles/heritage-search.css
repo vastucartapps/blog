@@ -1,0 +1,18 @@
+/* ============================================================================
+   VastuCart Blog — Heritage Noir Search Page Stylesheet
+   Reuses the verified .vc-tg-* Heritage row & topic card rhythm.
+   ============================================================================ */
+
+.vc-sr-form {
+  display: flex; align-items: center; gap: 10px; margin-top: 22px; max-width: 540px;
+  padding: 5px 5px 5px 18px; border-radius: 999px; background: #fffdf8;
+  border: 1.25px solid #b08d57; box-shadow: 0 8px 20px rgba(44, 22, 16, 0.08);
+}
+.vc-sr-empty {
+  text-align: center; padding: 44px 20px; border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f3e6cf 100%);
+  border: 1px solid rgba(176, 141, 87, 0.54);
+  box-shadow: 0 8px 22px rgba(44, 22, 16, 0.06);
+}
+.vc-sr-empty h2 { margin: 0 0 8px; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 28px; color: #4e0f13; }
+.vc-sr-empty p { margin: 0 0 20px; color: #4d3d36; font-size: 14.5px; }

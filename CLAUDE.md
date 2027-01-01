@@ -310,20 +310,27 @@ links into post.json — the render layer guarantees them.
    Driven by the post's `planet_id`, `ruling_planet`, or `number`
    field. Numerology Life Path 1 bridges to Jyotish Surya pillar +
    Ruby gemstone listing. Jyotish planet posts bridge to the matching
-   Numerology life path + gemstone. Bridges are validated against
-   `getPostBySlug()` before render — broken targets degrade silently.
+   Numerology life path + gemstone. Bridges go through `withPage()`,
+   so one whose page does not exist is left out.
 
 3. **Auto prose linking** (`lib/auto-prose-linker.ts`
    `autoLinkProseHtml()`). Server-side post-processor that walks
    every prose / scannable-prose / pull-quote block and wraps the
    FIRST occurrence of every recognised taxonomy entity (planet
-   names, lagna names, sanskrit house names) in an `<a>` tag.
+   names, lagna names, sanskrit house names) in an `<a>` tag, when the
+   page it names exists.
    Subsequent occurrences stay plain text so prose doesn't sea-of-blue.
 
-4. **Hero tag fallback** (`PostHero.tsx` + `tagUrl()`). Every hero
-   tag chip is clickable: known entities resolve via
-   `resolveEntityLink()`; unknown labels fall through to the
-   `/tag/{slug}` listing page (`app/tag/[slug]/page.tsx`).
+4. **Hero tags** (`PostHero.tsx` + `labelHref()`). A chip links to
+   the guide it names, else to its `/tag/{slug}` page. A label with
+   neither stays a plain chip.
+
+**No link without a page.** `lib/internal-links.ts` says where a page
+would live; `lib/site-pages.ts` says whether it exists. Every link made
+from a name, label or reference goes through `labelHref()`,
+`withPage()` or `pageExists()`. Links to a guide appear by themselves
+once it is published. Never create a thin page to fill a gap. Guards:
+`npm run test:links`, and `npm run check:links` after a build.
 
 **The validator enforces the data fields** the auto-injection
 depends on (see `scripts/validate-post.ts` `enterprise_links` check,

@@ -1,0 +1,61 @@
+/* ============================================================================
+   VastuCart Blog — Heritage Noir Classical Sources Stylesheet
+   Applies to /classical-sources
+   ============================================================================ */
+
+.vc-cs-page {
+  --cs-ox: #4e0f13;
+  --cs-gold: #b08d57;
+  --cs-gold-aa: #7a5d2f;
+  --cs-ivory: #f5f0e7;
+  --cs-ink: #2c1618;
+  --cs-body: #3a2a24;
+  --cs-muted: #65554b;
+  --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--cs-ivory) url('/heritage/quatrefoil-linen-bg.webp') repeat 0 0 / 420px 420px;
+  color: var(--cs-ink);
+  overflow-x: clip;
+}
+.vc-cs-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+.vc-cs-hero { position: relative; min-height: 410px; display: flex; align-items: center; overflow: hidden; background: linear-gradient(180deg, #faf4e8 0%, #f5ece0 100%); border-bottom: 1px solid rgba(176, 141, 87, 0.36); }
+.vc-cs-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: 0; pointer-events: none; }
+.vc-cs-hero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(247, 239, 224, 0.96) 0%, rgba(247, 239, 224, 0.78) 38%, rgba(247, 239, 224, 0.16) 60%, rgba(247, 239, 224, 0) 76%), linear-gradient(180deg, rgba(247, 239, 224, 0.04) 0%, rgba(247, 239, 224, 0) 80%, rgba(245, 240, 231, 0.82) 100%); }
+.vc-cs-hero-in { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin: 0 auto; padding: 50px 28px 60px; }
+.vc-cs-hero-copy { max-width: 580px; }
+.vc-cs-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 12.5px; color: var(--cs-muted); }
+.vc-cs-crumb a { color: var(--cs-gold-aa); text-decoration: none; }
+.vc-cs-title { margin: 0; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: clamp(36px, 4.4vw, 54px); font-weight: 700; line-height: 1.06; color: var(--cs-ox); }
+.vc-cs-lotus { display: flex; align-items: center; gap: 10px; max-width: 280px; margin: 12px 0; color: var(--cs-gold); }
+.vc-cs-lotus::before, .vc-cs-lotus::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.72)); }
+.vc-cs-lotus::after { background: linear-gradient(90deg, rgba(176, 141, 87, 0.72), transparent); }
+.vc-cs-sub { margin: 0; font-size: 15.5px; line-height: 1.62; color: var(--cs-body); max-width: 50ch; }
+
+.vc-cs-body { padding: 34px 0 64px; }
+.vc-cs-sec-head { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: fit-content; margin: 0 auto 24px; padding: 12px 26px; border-radius: 16px; background: linear-gradient(180deg, #fffdf9 0%, #f6ecda 100%); border: 1px solid rgba(176, 141, 87, 0.54); box-shadow: 0 8px 22px rgba(44, 22, 16, 0.06); }
+.vc-cs-sec-head h2 { margin: 0; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: clamp(24px, 2.5vw, 32px); font-weight: 700; color: #4a0e12; }
+
+.vc-cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 42px; }
+.vc-cs-card { position: relative; scroll-margin-top: 90px; padding: 22px 24px; border-radius: 16px; background: linear-gradient(180deg, #fffdf8 0%, #f5ebd8 100%); border: 1px solid rgba(176, 141, 87, 0.54); box-shadow: 0 10px 24px rgba(44, 22, 16, 0.06); overflow: hidden; }
+.vc-cs-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4e0f13 0%, #c99e57 50%, #4e0f13 100%); }
+.vc-cs-card h3 { margin: 0 0 4px; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 22px; font-weight: 700; color: var(--cs-ox); line-height: 1.2; }
+.vc-cs-sa { display: inline-block; margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--cs-gold-aa); }
+.vc-cs-author { margin: 0 0 8px; font-size: 13px; font-style: italic; color: var(--cs-muted); }
+.vc-cs-sum { margin: 0; font-size: 14px; line-height: 1.62; color: var(--cs-body); }
+
+.vc-cs-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 28px 32px; border-radius: 18px; background: linear-gradient(90deg, #3c0c10 0%, #5a161c 100%); color: #fdf5e4; border: 1.25px solid #c99e57; box-shadow: 0 14px 32px rgba(44, 16, 18, 0.24); margin-top: 12px; }
+.vc-cs-banner h3 { margin: 0 0 12px; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 28px; color: #fdf5e4; }
+.vc-cs-banner ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.vc-cs-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px; border-radius: 999px; background: linear-gradient(180deg, #fdfaf2 0%, #f2e4ca 100%); color: var(--cs-ox); border: 1.25px solid var(--cs-gold); font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 15.5px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 1023.98px) {
+  .vc-cs-grid { grid-template-columns: 1fr; }
+  .vc-cs-banner { grid-template-columns: 1fr; }
+}
+@media (max-width: 639.98px) {
+  .vc-cs-container { padding: 0 16px; }
+  .vc-cs-hero { min-height: 360px; align-items: flex-end; }
+  .vc-cs-hero-scrim { background: linear-gradient(180deg, rgba(248, 241, 228, 0.36) 0%, rgba(248, 241, 228, 0.78) 38%, rgba(246, 238, 224, 0.94) 72%, rgba(245, 240, 231, 0.98) 100%), linear-gradient(90deg, rgba(248, 241, 228, 0.88) 0%, rgba(248, 241, 228, 0.44) 68%, rgba(248, 241, 228, 0.14) 100%); }
+  .vc-cs-hero-in { padding: 68px 16px 28px; }
+  .vc-cs-card { padding: 18px 16px; }
+  .vc-cs-banner { padding: 22px 18px; }
+}
