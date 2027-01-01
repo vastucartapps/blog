@@ -985,7 +985,7 @@ html, body {
   justify-content: center;
   flex-shrink: 0;
   border: 1px solid rgba(176, 141, 87, 0.55);
-  background: #fdfaf3;
+  background: var(--card-cream);
   color: var(--bl-ox);
   transition: transform 280ms var(--bl-ease);
 }

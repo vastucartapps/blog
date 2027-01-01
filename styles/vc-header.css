@@ -140,7 +140,7 @@
   top: 100%;
   right: 0;
   min-width: 130px;
-  background: var(--vc-pure-cream);
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.5);
   border-top: 2px solid var(--vc-champagne);
   border-radius: 0 0 10px 10px;
@@ -326,7 +326,7 @@
   height: 46px;
   padding: 0 18px;
   border-radius: 999px;
-  background: var(--vc-pure-cream);
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.48);
   box-shadow: var(--vc-shadow-soft);
 }
@@ -356,7 +356,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--vc-pure-cream);
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.45);
   color: var(--vc-oxblood);
   text-decoration: none;
@@ -392,7 +392,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--vc-pure-cream);
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.48);
   color: var(--vc-oxblood);
   cursor: pointer;
@@ -492,7 +492,7 @@
   top: 100%;
   left: 0;
   min-width: 220px;
-  background: var(--vc-pure-cream);
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.5);
   border-top: 2px solid var(--vc-champagne);
   border-radius: 0 0 12px 12px;
@@ -569,7 +569,7 @@
   height: 42px;
   padding: 0 14px;
   border-radius: 999px;
-  background: var(--vc-pure-cream);
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.55);
 }
 .vc-mob-search-box input {

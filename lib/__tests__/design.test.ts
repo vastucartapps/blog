@@ -82,3 +82,22 @@ test("the header and footer carry their own styles to every page", () => {
   assert.match(read("components/layout/HeaderClient.tsx"), /styles\/vc-header\.css/);
   assert.match(read("components/layout/FooterClient.tsx"), /styles\/vc-footer\.css/);
 });
+
+test("no card has a flat white or nearly white background", () => {
+  const white: string[] = [];
+  const nearWhite = (hex: string) => {
+    const full = hex.length === 3 ? hex.replace(/./g, "$&$&") : hex;
+    return [0, 2, 4].every((i) => parseInt(full.slice(i, i + 2), 16) >= 243);
+  };
+  const flat = /background(?:-color|Color)?["']?\s*:\s*["'`]?\s*(?:#([0-9a-f]{6}|[0-9a-f]{3})\b|(white)\b|rgba?\(\s*255\s*,\s*255\s*,\s*255\s*(?:,\s*(?:1|0?\.[3-9]\d*)\s*)?\))/gi;
+  for (const f of [...files("styles", /\.css$/), ...screens]) {
+    for (const m of read(f).matchAll(flat)) {
+      if (!m[1] || nearWhite(m[1])) white.push(`${f} ${m[0]}`);
+    }
+    for (const m of read(f).matchAll(/background[^;\n]*gradient\([^;\n]*(?:#fff\b|#ffffff\b)/gi)) white.push(`${f} ${m[0]}`);
+  }
+  for (const f of files("styles", /\.css$/)) {
+    if (/background[^;]*vc-pure-cream/.test(read(f))) white.push(`${f} --vc-pure-cream`);
+  }
+  assert.deepEqual(white, [], "use var(--card-cream) and var(--card-parchment)");
+});

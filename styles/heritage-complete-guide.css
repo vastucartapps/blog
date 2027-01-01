@@ -255,7 +255,7 @@
   width: 9px; height: 9px;
   border-radius: 50%;
   transform: translateY(-50%);
-  background: #fffdf8;
+  background: var(--card-cream);
   border: 1.5px solid var(--cg-gold);
 }
 .vc-cg-rail-link.is-active {
@@ -292,7 +292,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid rgba(176, 141, 87, 0.48);
-  background: #fffdf8;
+  background: var(--card-cream);
   color: var(--cg-ox);
   font-size: 11.5px;
   font-weight: 600;
@@ -327,7 +327,7 @@
   margin-top: 8px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: #fffdf8;
+  background: var(--card-cream);
   border: 1px solid rgba(176, 141, 87, 0.45);
 }
 
@@ -407,7 +407,7 @@
   padding: 0 34px 0 16px;
   border-radius: 999px;
   border: 1px solid rgba(176, 141, 87, 0.56);
-  background: #fffdf8;
+  background: var(--card-cream);
   color: var(--cg-ink);
   font-size: 13.5px;
   outline: none;
@@ -439,7 +439,7 @@
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid rgba(176, 141, 87, 0.48);
-  background: #fffdf8;
+  background: var(--card-cream);
   color: var(--cg-ox);
   font-size: 12px;
   font-weight: 600;
@@ -457,7 +457,7 @@
 
 /* Signature Hairline Editorial Ledger */
 .vc-cg-ledger {
-  background: linear-gradient(180deg, #fffdf8 0%, #faf3e5 100%);
+  background: linear-gradient(180deg, var(--card-cream) 0%, var(--card-parchment) 100%);
   border: 1px solid rgba(176, 141, 87, 0.5);
   border-radius: 16px;
   padding: 4px 24px;

@@ -190,7 +190,7 @@ export function VastuCompass({
                 marginBottom: 22,
                 padding: "1.4rem 1.5rem",
                 borderRadius: 14,
-                background: `linear-gradient(135deg, ${theme.accentPale} 0%, #ffffff 100%)`,
+                background: `linear-gradient(135deg, ${theme.accentPale} 0%, var(--card-cream) 100%)`,
                 border: `1px solid ${theme.accentMid}`,
               }}
             >

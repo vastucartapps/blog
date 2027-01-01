@@ -52,6 +52,9 @@
   --teal-light:     #cfa8a0;
   --teal-pale:      #f1e4e1;
   --cream:          #f5f0e7;
+  /* Every card: cream at the top, parchment at the foot. Never white. */
+  --card-cream:     #faf5eb;
+  --card-parchment: #f6ecda;
   --surface:        #faf6ee;
   --cream-2:        #f3eee3;
   --cream-3:        #ddd2c2;

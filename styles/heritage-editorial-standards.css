@@ -38,7 +38,7 @@
 .vc-es-row p { margin: 0; font-size: 14.8px; line-height: 1.68; color: var(--es-body); }
 .vc-es-row a { color: var(--es-ox); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .vc-es-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.vc-es-step { padding: 14px 12px; border-radius: 12px; text-align: center; background: #fffdf8; border: 1px solid rgba(176, 141, 87, 0.44); }
+.vc-es-step { padding: 14px 12px; border-radius: 12px; text-align: center; background: linear-gradient(180deg, var(--card-cream) 0%, var(--card-parchment) 100%); border: 1px solid rgba(176, 141, 87, 0.44); }
 .vc-es-step strong { display: block; font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif); font-size: 16px; color: var(--es-ox); margin-bottom: 4px; }
 .vc-es-step span { font-size: 12px; color: var(--es-muted); line-height: 1.4; }
 .vc-es-emails { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }

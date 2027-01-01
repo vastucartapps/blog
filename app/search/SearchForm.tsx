@@ -23,7 +23,7 @@ export function SearchForm({ initialQuery }: { initialQuery: string }) {
         alignItems: "center",
         gap: 10,
         maxWidth: 540,
-        background: "#fffdf8",
+        background: "var(--card-cream)",
         padding: "5px 5px 5px 18px",
         borderRadius: 999,
         border: "1.25px solid #b08d57",

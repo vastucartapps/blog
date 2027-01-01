@@ -129,7 +129,7 @@ export default async function SubcategoryPage({
               <h2>All Articles in {sub.label}</h2>
             </div>
             {posts.length === 0 ? (
-              <div style={{ padding: "36px 20px", textAlign: "center", borderRadius: 16, background: "#fffdf8", border: "1px solid rgba(176,141,87,0.5)" }}>
+              <div style={{ padding: "36px 20px", textAlign: "center", borderRadius: 16, background: "linear-gradient(180deg, var(--card-cream) 0%, var(--card-parchment) 100%)", border: "1px solid rgba(176,141,87,0.5)" }}>
                 <p style={{ margin: "0 0 16px", color: "#4d3d36" }}>
                   Articles for <strong>{sub.label}</strong> are being prepared by the VastuCart Editorial Desk.
                 </p>

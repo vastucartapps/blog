@@ -91,7 +91,7 @@
 }
 
 .vc-tg-list {
-  background: linear-gradient(180deg, #fffdf8 0%, #faf3e5 100%);
+  background: linear-gradient(180deg, var(--card-cream) 0%, var(--card-parchment) 100%);
   border: 1px solid rgba(176, 141, 87, 0.52);
   border-radius: 16px;
   padding: 4px 24px;
